@@ -931,7 +931,8 @@ main [data-part~="ui-acuc__img"][data-held]{position:relative;overflow:visible;o
 main [data-corner]{position:absolute;width:7px;height:7px;background:Canvas;border:1px solid currentColor;border-radius:2px;box-sizing:border-box;z-index:1}
 main [data-corner^="t"]{top:-4px}main [data-corner^="b"]{bottom:-4px}
 main [data-corner$="l"]{left:-4px}main [data-corner$="r"]{right:-4px}
-main [data-part~="ui-acuc__img"] [data-part~="ui-acuc__size"]{position:absolute;left:50%;right:auto;top:auto;bottom:8px;transform:translateX(-50%);border-radius:4px;padding:1px 6px;font:500 11px/16px Inter,sans-serif;background:#1c1c1e;color:white;white-space:nowrap}
+main [data-part~="ui-acuc__img"] [data-part~="ui-acuc__size"]{position:absolute;left:50%;right:auto;top:auto;bottom:10px;transform:none;translate:-50%;border-radius:4px;padding:0 7px;font:500 11px/18px Inter,sans-serif;font-variant-numeric:tabular-nums;background:#1f1f22;color:white;white-space:nowrap}
+.dark main [data-part~="ui-acuc__img"] [data-part~="ui-acuc__size"]{background:#e4e4e7}
 main [data-part~="ui-acuc__spent"]{font-weight:600;margin-left:6px;color:CanvasText}
 main [data-part~="ui-acuc__ins"],main [data-part~="ui-acuc__del"]{font:inherit;line-height:inherit}
 main [data-part~="ui-acuc__block--title"]{font-weight:500}
@@ -950,7 +951,9 @@ main [data-part~="ui-acuc__block"] [data-from]{font:inherit}
 main [data-part~="ui-acuc__cursor"]:nth-child(2){animation:none}
 @media(max-width:480px){
   main [data-part~="ui-acuc__figure"] [data-part~="ui-acuc__img"]{height:auto!important;aspect-ratio:16/9;max-height:88px}
-  main [data-part~="ui-acuc__flag-tag"],main [data-part~="ui-acuc__flag-tags"],main [data-part~="ui-acuc__flag-doing"]{font-size:10px;line-height:14px}
+  main [data-part~="ui-acuc__flag"]{height:36px;grid-template-rows:14px 15px}
+  main [data-part~="ui-acuc__flag-tags"],main [data-part~="ui-acuc__flag-doing"]{font-size:11px;line-height:14px}
+  main [data-part~="ui-acuc__flag-tag"]{font-size:10px;line-height:14px}
 }
 
 
@@ -964,6 +967,46 @@ main [data-part~="ui-acuc__pop-actions"] [data-decision="Accept"],.dark main [da
 .dark main [data-part~="ui-acuc__pop-actions"] [data-decision="Accept"]{color:#171718;background:#fafafa}
 
 main [data-block="beside"],main [data-block="hero"],main [data-block="ship"]{margin-top:16px}
+
+main [data-part~="ui-acuc__table"] th{width:auto}
+main [data-part~="ui-acuc__table"] th:first-child{width:38%}
+main [data-part~="ui-acuc__table"] tfoot td{padding:0 6px}
+main [data-part~="ui-acuc__table-card"]{transition:height 420ms cubic-bezier(.32,.72,.24,1)}
+@media(max-width:480px){
+  main [data-part~="ui-acuc__table"] :is(th,td){font-size:11px;line-height:16px;padding:8px 5px;height:auto}
+  main [data-part~="ui-acuc__table"] :is(th,td):first-child{padding-left:9px}
+  main [data-part~="ui-acuc__table"] th:first-child{width:28%}
+  main [data-part~="ui-acuc__table"] tfoot td{padding-block:0}
+  main [data-part~="ui-acuc__cell"]{white-space:normal;overflow-wrap:anywhere;font:inherit}
+}
+
+main{-webkit-font-smoothing:antialiased}
+
+/* Pin content measures itself independently of the animated shell. */
+main [data-part~="ui-acuc__pin-box"] > [data-part~="ui-acuc__pin-body"]{height:max-content;top:auto;bottom:0;right:auto}
+main [data-part~="ui-acuc__pin"][data-open] [data-part~="ui-acuc__pin-body"]{top:0;bottom:auto}
+main [data-part~="ui-acuc__code"] code{font:inherit}
+main [data-part~="ui-acuc__flag"][data-idle]{height:22px;grid-template-rows:14px}
+main [data-part~="ui-acuc__flag"][data-idle] [data-part~="ui-acuc__flag-doing"]{max-height:0;margin-top:0;opacity:0}
+@media(max-width:480px){
+  main [data-part~="ui-acuc__table"] :is(th,td){font-weight:400;white-space:normal;overflow-wrap:anywhere}
+  main [data-part~="ui-acuc__table"] [data-part~="ui-acuc__pill"]{display:inline-block;min-height:18px;height:auto;white-space:normal}
+}
+
+main [data-part~="ui-acuc__pin-hit"][aria-expanded="true"]{pointer-events:none}
+main [data-part~="ui-acuc__pin"][data-open] [data-part~="ui-acuc__pin-mark"]{top:10px;left:11px;width:12px;height:12px}
+main [data-part~="ui-acuc__pin"][data-comment="coder"] [data-part~="ui-acuc__pin-box"]{bottom:0;top:auto}
+@media(max-width:480px){
+  main [data-part~="ui-acuc__flag-doing"]{font-size:10.5px;font-weight:400}
+  main [data-part~="ui-acuc__text"]:has(table) [data-part~="ui-acuc__block--title"]{font-size:19px;line-height:26px}
+  main [data-part~="ui-acuc__table"]{font-size:11px;line-height:16px}
+  main [data-part~="ui-acuc__add"]{font-size:13px}
+  main [data-part~="ui-acuc__table"] tfoot td{height:40px}
+}
+
+@media(max-width:560px){
+  main [data-part~="ui-acuc__doc"]{margin-right:auto}
+}
 
 /* Shared Pro interaction styles */
 main [data-filtered-out],main [hidden]{display:none!important}

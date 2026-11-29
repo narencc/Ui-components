@@ -855,9 +855,27 @@ main [data-part~="ui-dbc__spend"]{margin-left:auto;white-space:nowrap}
 main [data-part~="ui-dbc__auto"][aria-checked="true"] [data-part~="ui-dbc__switch"]{background:rgba(0,96,226,.765)}
 main [data-part~="ui-dbc__auto"][aria-checked="true"] [data-part~="ui-dbc__switch"]>span{transform:translateX(12px)}
 main [data-part~="ui-dbc__agent"][data-target]{background-color:rgba(0,96,226,.05)}
-main [data-part~="ui-dbc__chip"]:not([data-running]){color:inherit;background:transparent}
+main [data-part~="ui-dbc__chip"]:not([data-running]){color:inherit;background:white}
+.dark main [data-part~="ui-dbc__chip"]:not([data-running]){background:#1d1d1f}
 main [data-part~="ui-dbc__load"]{align-self:start}
-main [data-part="ui-dbc"]{font-variant-numeric:tabular-nums}
+main [data-part~="ui-dbc__rate"],main [data-part~="ui-dbc__tag"]{font-variant-numeric:tabular-nums}
+main [data-part~="ui-dbc__agent"]:not([data-target]){background-color:transparent}
+main [data-part~="ui-dbc__task"]:not([data-picked]){background-color:white}
+.dark main [data-part~="ui-dbc__task"]:not([data-picked]){background-color:#1d1d1f}
+main [data-part~="ui-dbc__agent"]{transition:background-color 180ms ease}
+main [data-part~="ui-dbc__task"][data-picked]{background-color:rgb(0 144 254/.07)}
+.dark main [data-part~="ui-dbc__agent"][data-target],.dark main [data-part~="ui-dbc__task"][data-picked]{background-color:rgb(79 176 254/.08)}
+
+main [data-part~="ui-dbc__task"],main [data-part~="ui-dbc__chip"]{touch-action:none}
+main [data-part~="ui-dbc__ghost"]{position:fixed;z-index:20;pointer-events:none;opacity:.9;box-sizing:border-box;transform:rotate(-1deg);box-shadow:0 4px 14px rgb(0 0 0/.15);background:Canvas;color:CanvasText}
+
+main{-webkit-font-smoothing:antialiased}
+
+@media(pointer:coarse){
+  main [data-part~="ui-dbc__auto"]{min-height:34px}
+  main [data-part~="ui-dbc__chip"]{min-height:30px}
+}
+
 /* Shared Pro interaction styles */
 main [data-filtered-out],main [hidden]{display:none!important}
 main [data-local-range], main tr[data-local-selected]>td{background-color:color-mix(in srgb,#4c83e6 12%,transparent)}

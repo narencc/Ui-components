@@ -1,6 +1,6 @@
 function installNative(api) {
   const {one,all,selector}=componentParts(api,'ui-dbc');
-  let picked,target,auto,autoTimer,origin,spinner,chipTemplate,manualAuto;
+  let picked,target,auto,autoTimer,origin,spinner,chipTemplate,manualAuto,drag,ghost,consumeClick;
   const demoTimers=new Set(),minutes=new Map(),icons=new Map();
   const agents=()=>all('agent');
   const slots=()=>[...all('task-slot'),...all('chip-slot')];
@@ -13,17 +13,24 @@ function installNative(api) {
   function resetPick(){
     picked?.removeAttribute('aria-grabbed');picked?.removeAttribute('data-picked');picked=null;target=0;
     for(const agent of agents()){
-      agent.removeAttribute('data-target');one('price',agent)?.remove();
+      agent.removeAttribute('data-target');one('price',agent)?.remove();updateTag(agent);
     }
+  }
+  function updateTag(agent,extra=0){
+    const total=load(agent)+extra,tag=one('tag',agent);
+    const end=new Date(origin+total*60000).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});
+    api.setAttributes(tag,{'data-kind':extra?'preview':total?'busy':'free'});
+    tag.textContent=extra?'+'+extra+'m until '+end:total?'Busy until '+end:'Free';
   }
   function aim(index){
     target=(index+agents().length)%agents().length;
     agents().forEach((agent,i)=>{
       agent.toggleAttribute('data-target',i===target);
-      one('price',agent)?.remove();
+      one('price',agent)?.remove();updateTag(agent);
       if(i===target&&picked){
         const estimate=minutes.get(idOf(picked)),label=api.insert(['span',{p:'ui-dbc__price'}],one('load',agent));
-        label.textContent='+$'+(estimate*rate(agent)).toFixed(2);
+        one('tag',agent).before(label);
+        label.textContent='+$'+(estimate*rate(agent)).toFixed(2);updateTag(agent,estimate);
       }
     });
   }
@@ -31,11 +38,9 @@ function installNative(api) {
   function refresh(){
     let cost=0;
     for(const agent of agents()){
-      const chips=all('chip',agent),total=load(agent),tag=one('tag',agent);
+      const chips=all('chip',agent),total=load(agent);
       one('queue',agent).style.display=chips.length?'flex':'none';
-      api.setAttributes(tag,{'data-kind':total?'busy':'free'});
-      const end=new Date(origin+total*60000);
-      tag.textContent=total?'Busy until '+end.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'}):'Free';
+      updateTag(agent);
       for(const [i,chip] of chips.entries()){
         const id=idOf(chip),title=one('chip-title',chip);
         api.setAttributes(chip,{'data-running':i===0?'':null});
@@ -59,7 +64,7 @@ function installNative(api) {
     let slot=task.parentElement;
     if(!previous){
       slot=chipTemplate.cloneNode(true);const chip=one('chip',slot);
-      chip.dataset.chipId=id;chip.title=name+' · ~'+minutes.get(id)+' min';chip.draggable=true;
+      chip.dataset.chipId=id;chip.title=name+' · ~'+minutes.get(id)+' min';
       one('chip-title',chip).textContent=name;task.parentElement.remove();
     }
     const queue=one('queue',agent);if(prepend)queue.prepend(slot);else queue.append(slot);
@@ -76,9 +81,18 @@ function installNative(api) {
     clearInterval(autoTimer);auto=value;
     api.setAttributes(one('auto'),{'aria-checked':String(auto)});
     one('hint').textContent=auto?'New tasks go to whoever is free first':'Drag a task onto an agent';
-    if(auto)autoTimer=setInterval(()=>{
-      const task=one('task');if(!task){clearInterval(autoTimer);return;}
-      assign(task,agents().reduce((a,b)=>load(a)<=load(b)?a:b));
+    if(!auto)return;
+    // Reserve a place for each pending task as soon as Auto is enabled.
+    const roster=agents(),available=roster.map(load);
+    const assignments=all('task').map(task=>{
+      const destination=available.indexOf(Math.min(...available));
+      available[destination]+=minutes.get(idOf(task));
+      return [task,roster[destination]];
+    });
+    autoTimer=setInterval(()=>{
+      while(assignments.length&&!assignments[0][0].isConnected)assignments.shift();
+      if(assignments.length)assign(...assignments.shift());
+      if(!assignments.length)clearInterval(autoTimer);
     },920);
   }
   function openingDemo(){
@@ -97,16 +111,50 @@ function installNative(api) {
       cancelDemo();clearInterval(autoTimer);picked=null;manualAuto=false;origin=Date.now();
       minutes.clear();icons.clear();chipTemplate=one('chip-slot').cloneNode(true);spinner=one('spin').cloneNode(true);
       for(const button of [...all('task'),...all('chip')]){
+        button.removeAttribute('data-picked');button.removeAttribute('aria-grabbed');
         const id=idOf(button);minutes.set(id,Number((button.title+' '+button.textContent).match(/~(\d+)/)?.[1]||0));
-        const icon=one('tools',button);if(icon)icons.set(id,icon.cloneNode(true));button.draggable=true;
+        const icon=one('tools',button);if(icon)icons.set(id,icon.cloneNode(true));button.draggable=false;
       }
       resetPick();toggleAuto(false);refresh();openingDemo();
-      api.stage.ondragstart=e=>{const b=e.target.closest('[draggable=true]');if(b){cancelDemo();pick(b);e.dataTransfer.setData('text/plain',idOf(b));}};
-      api.stage.ondragover=e=>{if(picked){e.preventDefault();const agent=e.target.closest(selector('agent'));if(agent&&agents()[target]!==agent)aim(agents().indexOf(agent));}};
-      api.stage.ondrop=e=>{e.preventDefault();assign(picked,e.target.closest(selector('agent')));};
-      api.stage.ondragend=resetPick;
+      drag=null;ghost=null;consumeClick=false;
+      api.stage.onpointermove=e=>{
+        if(!drag||e.pointerId!==drag.pointer)return;
+        const dx=e.clientX-drag.x,dy=e.clientY-drag.y;
+        if(!ghost&&Math.hypot(dx,dy)<5)return;
+        if(!ghost){
+          cancelDemo();pick(drag.button);ghost=drag.button.cloneNode(true);
+          for(const attr of ['id','aria-label','aria-grabbed','data-task-id','data-chip-id','data-picked'])ghost.removeAttribute(attr);
+          ghost.dataset.part='ui-dbc__ghost';ghost.tabIndex=-1;ghost.ariaHidden='true';ghost.inert=true;
+          ghost.style.width=drag.button.offsetWidth+'px';api.stage.append(ghost);
+        }
+        ghost.style.left=drag.left+dx+'px';ghost.style.top=drag.top+dy+'px';
+        const agent=document.elementFromPoint(e.clientX,e.clientY)?.closest(selector('agent'));
+        if(!agent){if(picked)resetPick();return;}
+        const destination=agents().indexOf(agent);
+        if(!picked)pick(drag.button,destination);
+        else if(target!==destination)aim(destination);
+      };
+      api.stage.onpointerup=e=>{
+        if(!drag||e.pointerId!==drag.pointer)return;
+        if(ghost){
+          const agent=document.elementFromPoint(e.clientX,e.clientY)?.closest(selector('agent'));
+          ghost.remove();ghost=null;consumeClick=true;
+          if(agent)assign(drag.button,agent);else resetPick();
+          setTimeout(()=>{consumeClick=false;},0);
+        }
+        drag=null;
+      };
+      api.stage.onpointercancel=()=>{ghost?.remove();ghost=null;drag=null;resetPick();};
+    },
+    pointerdown(e){
+      const button=e.target.closest('[data-task-id],[data-chip-id]');
+      if(!button||e.button!==0||!e.isPrimary)return;
+      const rect=button.getBoundingClientRect();
+      drag={button,pointer:e.pointerId,x:e.clientX,y:e.clientY,left:rect.left,top:rect.top};
+      button.setPointerCapture(e.pointerId);
     },
     click(e){
+      if(consumeClick){consumeClick=false;return true;}
       if(e.target.closest(selector('auto'))){if(auto)cancelDemo();manualAuto=true;toggleAuto(!auto);return true;}
       const button=e.target.closest('[data-task-id],[data-chip-id]'),agent=e.target.closest(selector('agent'));
       if(!button&&!(picked&&agent))return;cancelDemo();
