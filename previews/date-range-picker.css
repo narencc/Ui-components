@@ -457,6 +457,8 @@ main [data-part~="ui-drpc__clip"]{transition:height 0.32s cubic-bezier(0.22, 1, 
 main [data-part~="ui-drpc__glyph"]:nth-child(3){transition:transform 0.26s cubic-bezier(0.22, 1, 0.36, 1)}
 }
 /* End Clean preview motion */
+[data-part~="ui-drpc__panel"], [data-part~="ui-drpc__foot"] {height:auto!important;max-height:none!important}
+[data-part~="ui-drpc__panel"] {bottom:auto!important} [data-part~="ui-drpc__clip"] {height:auto!important}
 /* Shared Pro interaction styles */
 main [data-filtered-out],main [hidden]{display:none!important}
 main [data-local-range], main tr[data-local-selected]>td{background-color:color-mix(in srgb,#4c83e6 12%,transparent)}

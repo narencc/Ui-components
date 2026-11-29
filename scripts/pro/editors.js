@@ -78,36 +78,3 @@ function installTable({stage,pause}) {
     }
   };
 }
-
-function installPlan({stage,pause,reset,quiet}) {
-  const find=(node,s)=>node.querySelector('[data-part~="ui-plc__'+s+'"]');
-  const steps=()=>[...stage.querySelectorAll('[data-part~="ui-plc__step"]')];
-  let timer,dragged,template,editing=false,running=false;
-  function refresh(){const rows=steps();rows.forEach((row,i)=>{find(row,'num').textContent=i+1;find(row,'remove')?.setAttribute('aria-label','Remove step '+(i+1)+': '+find(row,'name').textContent)});find(stage,'state-label').textContent='Plan · '+rows.length+' steps'}
-  function move(row,before){const old=row.getBoundingClientRect();row.parentNode.insertBefore(row,before);refresh();if(!quiet.matches)row.animate([{transform:'translateY('+(old.top-row.getBoundingClientRect().top)+'px)'},{transform:'none'}],{duration:180,easing:'ease-out'});row.focus()}
-  function rename(row){if(editing||running)return;pause();editing=true;const name=find(row,'name'),old=name.textContent,input=document.createElement('input');input.value=old;input.setAttribute('aria-label','Step name');name.replaceChildren(input);const finish=save=>{if(!editing)return;editing=false;name.textContent=(save&&input.value.trim())||old;refresh();row.focus()};input.onblur=()=>finish(true);input.onkeydown=e=>{if(['Enter','Escape'].includes(e.key)){e.preventDefault();e.stopPropagation();finish(e.key==='Enter')}};input.focus();input.select()}
-  function add(){const input=stage.querySelector('input[placeholder="Add step"]');if(!input?.value.trim()||running)return;
-    const row=(template||steps()[0]).cloneNode(true);find(row,'name').textContent=input.value.trim();find(row,'sub')?.replaceChildren();find(stage,'list').append(row);input.value='';refresh();input.focus()}
-  function run(){if(running||!steps().length)return;pause();running=true;let i=0;const rows=steps(),btn=find(stage,'run');btn.disabled=true;
-    function advance(){if(!running||!rows[0].isConnected){clearTimeout(timer);return}if(i>0){rows[i-1].removeAttribute('aria-current');find(rows[i-1],'num').textContent='✓'}
-      if(i===rows.length){find(stage,'state-label').textContent='Completed · '+i+' steps';btn.disabled=false;btn.textContent='Run again';running=false;return}
-      rows[i].setAttribute('aria-current','step');find(rows[i],'num').textContent='…';find(stage,'state-label').textContent='Running · Step '+(i+1)+' of '+rows.length;i++;timer=setTimeout(advance,1300)}advance()}
-  stage.addEventListener('dblclick',e=>{const row=e.target.closest('[data-part~="ui-plc__step"]');if(row)rename(row)});
-  stage.addEventListener('dragstart',e=>{dragged=e.target.closest('li');if(dragged)e.dataTransfer.setData('text/plain',find(dragged,'name').textContent)});
-  stage.addEventListener('dragover',e=>{if(dragged)e.preventDefault()});
-  stage.addEventListener('drop',e=>{if(!dragged)return;e.preventDefault();const row=e.target.closest('li');if(row&&row!==dragged)move(dragged,row);dragged=null});
-  return {
-    pointerdown(e){const row=e.target.closest('li');if(row&&!running){row.draggable=true;template??=row.cloneNode(true)}},
-    click(e){const row=e.target.closest('li'),b=e.target.closest('button');if(!b)return !!row;
-      if(row&&b===find(row,'remove')){if(!running){template??=row.cloneNode(true);const name=find(row,'name').textContent;row.remove();refresh();const sr=find(stage,'sr');if(sr)sr.textContent='Removed “'+name+'”'}return true}
-      if(b===find(stage,'run')){run();return true}
-      if(b.textContent.trim()==='Cancel'){clearTimeout(timer);running=false;reset();return true}
-    },
-    keydown(e){if(e.target.placeholder==='Add step'&&e.key==='Enter'){e.preventDefault();add();return true}
-      const row=e.target.closest('li');if(!row||editing||running)return false;
-      if(e.altKey&&['ArrowUp','ArrowDown'].includes(e.key)){e.preventDefault();if(e.key==='ArrowUp'&&row.previousElementSibling)move(row,row.previousElementSibling);else if(e.key==='ArrowDown'&&row.nextElementSibling)move(row,row.nextElementSibling.nextElementSibling);return true}
-      if(e.key==='Enter'){e.preventDefault();rename(row);return true}
-      if(e.key==='Delete'){template??=row.cloneNode(true);row.remove();refresh();return true}
-    }
-  };
-}

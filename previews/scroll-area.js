@@ -1,80 +1,94 @@
-// The exported document contains only the local markup, styles, and preview states.
+// A focused scrollport must accept keyboard input even on browsers that reserve arrow keys for the page.
+function enableScrollKeys(view) {
+  view.addEventListener('keydown', event => {
+    if (event.target !== view || event.metaKey || event.ctrlKey || event.altKey) return;
+    const horizontal = view.scrollWidth > view.clientWidth + 1;
+    const vertical = view.scrollHeight > view.clientHeight + 1;
+    const axes = {ArrowRight:['left',40],ArrowLeft:['left',-40],ArrowDown:['top',40],ArrowUp:['top',-40]};
+    const step = axes[event.key];
+    if (step && (step[0] === 'top' ? vertical : horizontal)) {
+      event.preventDefault();
+      view.scrollBy({[step[0]]:step[1]});
+    } else if ((vertical || horizontal) && ['Home','End','PageDown','PageUp'].includes(event.key)) {
+      event.preventDefault();
+      const axis = vertical ? 'top' : 'left';
+      if (event.key === 'Home' || event.key === 'End') {
+        view.scrollTo({[axis]:event.key === 'Home' ? 0 : vertical ? view.scrollHeight : view.scrollWidth});
+      } else {
+        view.scrollBy({[axis]:(event.key === 'PageDown' ? 1 : -1) * (vertical ? view.clientHeight : view.clientWidth) * .9});
+      }
+    }
+  });
+}
+
+function installDemo(root) {
+  const observers = [];
+  for (const area of root.querySelectorAll('[data-part~="ui-sac"]')) {
+    const view = area.querySelector('[data-part~="ui-sac__viewport"]');
+    enableScrollKeys(view);
+    const bar = area.querySelector('[data-axis]'), thumb = bar.firstElementChild;
+    const vertical = bar.dataset.axis === 'y';
+    const size = () => vertical ? view.clientHeight : view.clientWidth;
+    const full = () => vertical ? view.scrollHeight : view.scrollWidth;
+    const travel = () => vertical ? bar.clientHeight - thumb.offsetHeight : bar.clientWidth - thumb.offsetWidth;
+    const offset = () => vertical ? view.scrollTop : view.scrollLeft;
+    const point = e => vertical ? e.clientY : e.clientX;
+    const scroll = pos => { if (vertical) view.scrollTop = pos; else view.scrollLeft = pos; };
+    let idle;
+    function update() {
+      const track = vertical ? bar.clientHeight : bar.clientWidth;
+      const range = full() - size();
+      const length = Math.max(Math.min(24,track), Math.round(track * size() / Math.max(full(),1)));
+      const at = range > 0 ? (track-length) * offset()/range : 0;
+      if (vertical) thumb.style.height = length + 'px'; else thumb.style.width = length + 'px';
+      thumb.style.transform = vertical ? 'translateY('+at+'px)' : 'translateX('+at+'px)';
+      area.toggleAttribute('data-scroll-'+bar.dataset.axis, range > 1);
+      area.style.setProperty('--fade-start', Math.min(24,offset())+'px');
+      area.style.setProperty('--fade-end', Math.min(24,Math.max(0,range-offset()))+'px');
+    }
+    view.addEventListener('scroll', () => {
+      update(); area.setAttribute('data-scrolling','');
+      clearTimeout(idle); idle = setTimeout(()=>area.removeAttribute('data-scrolling'),650);
+    }, {passive:true});
+    bar.addEventListener('pointerdown', event => {
+      if (event.button !== 0) return;
+      event.preventDefault();
+      const from = point(event), start = offset();
+      if (!thumb.contains(event.target)) {
+        const box = thumb.getBoundingClientRect();
+        const step = from < (vertical ? box.top : box.left) ? -1 : 1;
+        scroll(start + step*size()*.9);
+        return;
+      }
+      thumb.setPointerCapture(event.pointerId);
+      area.setAttribute('data-dragging','');
+      const move = e => scroll(start + (point(e)-from)*(full()-size())/Math.max(1,travel()));
+      thumb.addEventListener('pointermove',move);
+      thumb.addEventListener('lostpointercapture',()=>{
+        thumb.removeEventListener('pointermove',move); area.removeAttribute('data-dragging');
+      },{once:true});
+    });
+    const observer = new ResizeObserver(update);
+    observers.push(observer);
+    observer.observe(view); observer.observe(view.firstElementChild);
+    update();
+  }
+  return () => observers.forEach(observer => observer.disconnect());
+}
+
+// Mount the matching example when the preview opens or crosses its compact breakpoint.
 (() => {
-  const settings = JSON.parse(document.getElementById('preview-settings').textContent);
   const stage = document.querySelector('main');
   const compact = matchMedia('(max-width:560px)');
   const theme = new URLSearchParams(location.search).get('theme') || document.documentElement.dataset.theme || 'light';
   document.documentElement.classList.toggle('dark', theme === 'dark');
-  let state = 'base';
-  let running = true;
-  const controls = 'button:not(:disabled),[role=button],[role=treeitem],[role=tab],[role=radio],[role=option],summary,[role=switch],[role=checkbox],input[type=checkbox],input[type=radio]';
-  function show(next) {
-    const prefix = next === 'base' && compact.matches ? 'mobile' : next;
-    const template = document.getElementById(prefix+'-'+theme) || document.getElementById(next+'-'+theme);
-    if (!template) return;
+  let cleanup;
+  function mount() {
+    cleanup?.();
+    const template = document.getElementById((compact.matches ? 'mobile-' : 'base-') + theme);
     stage.replaceChildren(template.content.cloneNode(true));
-    state = next;
+    cleanup = installDemo(stage.firstElementChild);
   }
-  function label(control) {
-    return (control.getAttribute('aria-label') || control.title || control.innerText || '').trim().slice(0,160);
-  }
-  function activate(event) {
-    const target=event.target.closest(controls);
-    if (!target) return;
-    running=false;
-    const key=label(target),index=[...stage.querySelectorAll(controls)].indexOf(target);
-    const match=settings.actions.find(a=>a.label===key&&a.index===index)||settings.actions.find(a=>a.label===key);
-    if(match && match.view!==state)show(match.view);
-    else if(state!=='base')show('base');
-    else return;
-    const replacement=[...stage.querySelectorAll(controls)].find(n=>label(n)===key);
-    replacement?.focus({preventScroll:true});
-  }
-  stage.addEventListener('click',activate);
-  if (settings.actions.some(action => action.hover)) {
-    const selector = '[data-part~="hvc-demo__link"]';
-    const cardSelector = '[data-part="ui-hvcc"]';
-    let closeTimer;
-    function closeCard() {
-      const card = stage.querySelector(cardSelector);
-      if (card) card.style.display = 'none';
-    }
-    function hover(event) {
-      const link = event.target.closest(selector);
-      clearTimeout(closeTimer);
-      if (!link) {
-        if (!event.target.closest(cardSelector)) closeTimer = setTimeout(closeCard, 120);
-        return;
-      }
-      const index = [...stage.querySelectorAll(selector)].indexOf(link);
-      const target = settings.actions.find(action => action.hover && action.index === index);
-      if (!target) return;
-      running = false;
-      if (state !== target.view) show(target.view);
-      const anchor = stage.querySelectorAll(selector)[index];
-      const card = stage.querySelector(cardSelector);
-      if (!card || !anchor) return;
-      card.style.display = 'block';
-      const rect = anchor.getBoundingClientRect();
-      Object.assign(card.style, {
-        position:'fixed', zIndex:'3', margin:'0', right:'auto', bottom:'auto',
-        top: (rect.bottom + 8 + card.offsetHeight <= innerHeight ? rect.bottom + 8 : Math.max(4, rect.top - card.offsetHeight - 8)) + 'px',
-        left: Math.max(4, Math.min(rect.left, innerWidth - card.offsetWidth - 4)) + 'px'
-      });
-      if (event.type === 'focusin' && document.activeElement !== anchor) anchor.focus();
-    }
-    stage.addEventListener('pointerover', hover);
-    stage.addEventListener('focusin', hover);
-    stage.addEventListener('pointerleave', closeCard);
-    document.addEventListener('keydown', event => {
-      if (event.key === 'Escape') requestAnimationFrame(closeCard);
-    });
-  }
-  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&state!=='base')show('base')});
-  stage.addEventListener('input',()=>running=false);
-  compact.addEventListener('change',()=>show('base'));
-  show('base');
-  if(settings.phases && !matchMedia('(prefers-reduced-motion: reduce)').matches){
-    let phase=0;setInterval(()=>{if(running&&!document.hidden){phase=(phase+1)%(settings.phases+1);show(phase?'phase'+phase:'base')}},3200);
-  }
+  compact.addEventListener('change', mount);
+  mount();
 })();

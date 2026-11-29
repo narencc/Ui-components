@@ -1,80 +1,66 @@
-// The exported document contains only the local markup, styles, and preview states.
+function installDemo(root) {
+  for(const field of root.querySelectorAll('[data-part~="ui-tagc"]')) {
+    const get=name=>field.querySelector('[data-part~="ui-tagc__'+name+'"]');
+    const input=get('input'), box=get('box'), message=get('message'), hint=message.textContent;
+    const sample=get('chip').cloneNode(true), count=get('count'), people=Boolean(count);
+    const chips=()=>[...box.querySelectorAll('[data-part~="ui-tagc__chip"]')];
+    const separator=people?/[\s,;]+/:/[,;\n]+/;
+    let armed=false;
+    function update(error='') {
+      const size=chips().length;
+      if(count)count.textContent=size+'/10';
+      input.disabled=people&&size>=10;input.placeholder=input.disabled?'':size?'Add more…':people?'Add an email…':'Add a label…';
+      input.setAttribute('aria-invalid',String(Boolean(error)));field.toggleAttribute('data-invalid',!!error);message.textContent=error||hint;
+    }
+    function commit(raw) {
+      const remaining=[];let error='';
+      for(let value of raw.split(separator).map(s=>s.trim()).filter(Boolean)){
+        if(people)value=value.toLowerCase();
+        if(people&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)){
+          remaining.push(value);error||='“'+value+'” doesn\'t look like an email address.';continue;
+        }
+        if(chips().some(chip=>chip.title===value))continue;
+        if(people&&chips().length>=10){remaining.push(value);error||='Up to 10 at a time.';continue}
+        const chip=sample.cloneNode(true);chip.title=value;chip.removeAttribute('data-armed');
+        chip.querySelector('[data-part~="ui-tagc__text"]').textContent=value;
+        const avatar=chip.querySelector('[data-part~="ui-tagc__avatar"]');if(avatar)avatar.textContent=value[0].toUpperCase();
+        chip.querySelector('button').ariaLabel='Remove '+value;input.before(chip);get('sr').textContent=value+' added';
+      }
+      input.value=remaining.join(people?' ':', ');update(error);
+    }
+    function remove(chip,next=input){get('sr').textContent=chip.title+' removed';chip.remove();armed=false;update();next.focus()}
+    box.onclick=e=>{const chip=e.target.closest('[data-part~="ui-tagc__chip"]');if(chip&&e.target.closest('button'))remove(chip);else if(!chip)input.focus()};
+    input.oninput=()=>{armed=false;chips().at(-1)?.removeAttribute('data-armed');update()};
+    input.onpaste=e=>{const text=e.clipboardData.getData('text');if(separator.test(text.trim())){e.preventDefault();commit(input.value+(input.value?',':'')+text)}};
+    box.onkeydown=e=>{
+      if(e.isComposing)return;
+      const list=chips(),chip=e.target.closest('[data-part~="ui-tagc__chip"]'),i=list.indexOf(chip);
+      if(i>=0){
+        if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();(e.key==='ArrowLeft'?list[Math.max(0,i-1)]:(list[i+1]||input)).focus()}
+        else if(['Delete','Backspace'].includes(e.key)){e.preventDefault();remove(chip,list[i+1]||input)}
+      }else if(e.target===input){
+        if(['Enter','Tab',',',';'].includes(e.key)||(people&&e.key===' ')){if(input.value.trim()||e.key!=='Tab'){e.preventDefault();commit(input.value)}}
+        else if(e.key==='Escape'){input.value='';update()}
+        else if(e.key==='ArrowLeft'&&input.selectionStart===0&&list.length){e.preventDefault();list.at(-1).focus()}
+        else if(e.key==='Backspace'&&!input.value&&list.length){e.preventDefault();if(armed)remove(list.at(-1));else{armed=true;list.at(-1).dataset.armed=''}}
+      }
+    };
+  }
+}
+
+// Mount the matching example when the preview opens or crosses its compact breakpoint.
 (() => {
-  const settings = JSON.parse(document.getElementById('preview-settings').textContent);
   const stage = document.querySelector('main');
   const compact = matchMedia('(max-width:560px)');
   const theme = new URLSearchParams(location.search).get('theme') || document.documentElement.dataset.theme || 'light';
   document.documentElement.classList.toggle('dark', theme === 'dark');
-  let state = 'base';
-  let running = true;
-  const controls = 'button:not(:disabled),[role=button],[role=treeitem],[role=tab],[role=radio],[role=option],summary,[role=switch],[role=checkbox],input[type=checkbox],input[type=radio]';
-  function show(next) {
-    const prefix = next === 'base' && compact.matches ? 'mobile' : next;
-    const template = document.getElementById(prefix+'-'+theme) || document.getElementById(next+'-'+theme);
-    if (!template) return;
+  let cleanup;
+  function mount() {
+    cleanup?.();
+    const template = document.getElementById((compact.matches ? 'mobile-' : 'base-') + theme);
     stage.replaceChildren(template.content.cloneNode(true));
-    state = next;
+    cleanup = installDemo(stage.firstElementChild);
   }
-  function label(control) {
-    return (control.getAttribute('aria-label') || control.title || control.innerText || '').trim().slice(0,160);
-  }
-  function activate(event) {
-    const target=event.target.closest(controls);
-    if (!target) return;
-    running=false;
-    const key=label(target),index=[...stage.querySelectorAll(controls)].indexOf(target);
-    const match=settings.actions.find(a=>a.label===key&&a.index===index)||settings.actions.find(a=>a.label===key);
-    if(match && match.view!==state)show(match.view);
-    else if(state!=='base')show('base');
-    else return;
-    const replacement=[...stage.querySelectorAll(controls)].find(n=>label(n)===key);
-    replacement?.focus({preventScroll:true});
-  }
-  stage.addEventListener('click',activate);
-  if (settings.actions.some(action => action.hover)) {
-    const selector = '[data-part~="hvc-demo__link"]';
-    const cardSelector = '[data-part="ui-hvcc"]';
-    let closeTimer;
-    function closeCard() {
-      const card = stage.querySelector(cardSelector);
-      if (card) card.style.display = 'none';
-    }
-    function hover(event) {
-      const link = event.target.closest(selector);
-      clearTimeout(closeTimer);
-      if (!link) {
-        if (!event.target.closest(cardSelector)) closeTimer = setTimeout(closeCard, 120);
-        return;
-      }
-      const index = [...stage.querySelectorAll(selector)].indexOf(link);
-      const target = settings.actions.find(action => action.hover && action.index === index);
-      if (!target) return;
-      running = false;
-      if (state !== target.view) show(target.view);
-      const anchor = stage.querySelectorAll(selector)[index];
-      const card = stage.querySelector(cardSelector);
-      if (!card || !anchor) return;
-      card.style.display = 'block';
-      const rect = anchor.getBoundingClientRect();
-      Object.assign(card.style, {
-        position:'fixed', zIndex:'3', margin:'0', right:'auto', bottom:'auto',
-        top: (rect.bottom + 8 + card.offsetHeight <= innerHeight ? rect.bottom + 8 : Math.max(4, rect.top - card.offsetHeight - 8)) + 'px',
-        left: Math.max(4, Math.min(rect.left, innerWidth - card.offsetWidth - 4)) + 'px'
-      });
-      if (event.type === 'focusin' && document.activeElement !== anchor) anchor.focus();
-    }
-    stage.addEventListener('pointerover', hover);
-    stage.addEventListener('focusin', hover);
-    stage.addEventListener('pointerleave', closeCard);
-    document.addEventListener('keydown', event => {
-      if (event.key === 'Escape') requestAnimationFrame(closeCard);
-    });
-  }
-  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&state!=='base')show('base')});
-  stage.addEventListener('input',()=>running=false);
-  compact.addEventListener('change',()=>show('base'));
-  show('base');
-  if(settings.phases && !matchMedia('(prefers-reduced-motion: reduce)').matches){
-    let phase=0;setInterval(()=>{if(running&&!document.hidden){phase=(phase+1)%(settings.phases+1);show(phase?'phase'+phase:'base')}},3200);
-  }
+  compact.addEventListener('change', mount);
+  mount();
 })();

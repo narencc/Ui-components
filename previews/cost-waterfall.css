@@ -528,6 +528,17 @@ main [data-part~="ui-cwfc__chev"] > svg{transition:transform 0.24s cubic-bezier(
 main [data-part~="ui-cwfc__out"]{transition:width 0.24s}
 }
 /* End Clean preview motion */
+main [data-part~="ui-cwfc__detail"] { display: grid; grid-template-rows: 1fr; }
+main [data-part~="ui-cwfc__detail-in"] { min-height: 0; }
+@media (max-width: 560px) {
+  main [data-part~="ui-cwfc__stats"] { grid-template-columns: repeat(2, minmax(0, 1fr)); padding-block: 10px; row-gap: 10px; }
+  main [data-part~="ui-cwfc__stat"] { padding-inline: 12px; min-width: 0; }
+  main [data-part~="ui-cwfc__stat"]:last-child { grid-column: 1 / -1; }
+  main [data-part~="ui-cwfc__cols"], main [data-part~="ui-cwfc__row"] { grid-template-columns: minmax(0, 1fr) 52px 50px; padding-right: 12px; }
+  main [data-part~="ui-cwfc__detail-in"] { padding-inline: 18px 12px; }
+  main [data-part~="ui-cwfc__io"] { grid-template-columns: minmax(0, 1fr); }
+}
+
 /* Shared Pro interaction styles */
 main [data-filtered-out],main [hidden]{display:none!important}
 main [data-local-range], main tr[data-local-selected]>td{background-color:color-mix(in srgb,#4c83e6 12%,transparent)}

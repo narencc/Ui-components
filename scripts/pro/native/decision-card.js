@@ -5,6 +5,11 @@ function installNative(api) {
   let index,waiting,small,choice,drafts;
   const message=text=>api.stage.querySelector('[data-part="dc-demo__text"]').textContent=text;
   const items=()=>[...one('box').querySelectorAll('[role=option]')];
+  function updateSend(field) {
+    const send=one('send'),disabled=!field.value.trim();
+    api.setAttributes(send,{'aria-disabled':String(disabled),tabindex:disabled?'-1':'0'});
+    send.disabled=disabled;
+  }
   function refresh(){
     const inner=one('inner');inner.replaceChildren();if(!waiting.length)return;
     const box=api.insert(small?t.mini:t.full,inner),id=waiting[index];
@@ -16,7 +21,7 @@ function installNative(api) {
     if(id===2)api.insert(t.facts,body);
     const opts=api.insert([t.rows,t.tiles,t.approve][id],body);opts.setAttribute('aria-labelledby',q.id);
     const own=api.insert(t['own'+id],body),field=one('input',own);
-    field.ariaLabel='Something else: '+questions[id];field.value=drafts[id]||'';one('send',own).disabled=!field.value.trim();
+    field.ariaLabel='Something else: '+questions[id];field.value=drafts[id]||'';updateSend(field);
     items().forEach((node,i)=>{node.tabIndex=i===choice?0:-1;api.setAttributes(node,{'aria-selected':String(i===choice)});});
     enter(body);
   }
@@ -41,7 +46,7 @@ function installNative(api) {
       else return;return true;
     },
     pointerover(e){composer.pointerover(e);},
-    input(e){if(e.target===one('input')){drafts[waiting[index]]=e.target.value;one('send').disabled=!e.target.value.trim();}},
+    input(e){if(e.target===one('input')){drafts[waiting[index]]=e.target.value;updateSend(e.target);}},
     keydown(e){
       if(composer.keydown(e))return true;
       if(!waiting.length||small||e.metaKey||e.ctrlKey||e.altKey)return;

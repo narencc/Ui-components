@@ -4,7 +4,20 @@ function installNative(api){
   const feed=[
     [0,'msg0'],[0,'system1'],[0,'system2'],[0,'msg1'],[.3,'msg2'],[1.8,'msg3'],[3.1,'msg4'],[4.2,'system3'],[5.3,'msg5'],[7.1,'msg6'],[8.2,'msg7'],[10.7,'msg8']
   ];
-  let timer,start,next,channel,to,option,records,serial,replies;
+  let timer,start,next,channel,to,option,records,serial,replies,unread;
+  function clearUnread(){
+    unread=0;one('new')?.remove();
+  }
+  function noteUnread(){
+    const scroll=one('scroll');
+    let button=one('new');
+    if(!button){button=api.insert(['button',{type:'button',p:'ui-crsc__new'}],scroll.parentElement);}
+    button.textContent=(++unread)+' new ↓';
+  }
+  api.stage.addEventListener('scroll',event=>{
+    const scroll=one('scroll');
+    if(event.target===scroll && scroll.scrollHeight-scroll.scrollTop-scroll.clientHeight<12)clearUnread();
+  },true);
   function tabs(){return all('tab');}
   function tab(label){let b=tabs().find(el=>el.textContent.trim()===label);if(!b){b=api.insert(t.tab,one('tabs'));one('tab-name',b).textContent=label;b.title=label;}return b;}
   function applyFilter(){
@@ -12,6 +25,7 @@ function installNative(api){
     records.forEach(({node,from,recipient})=>{node.style.display=channel==='Everyone'||channel===from||channel===recipient?'':'none';});
   }
   function append(template,from,recipient,custom){
+    const scroll=one('scroll'),follow=scroll.scrollHeight-scroll.scrollTop-scroll.clientHeight<32;
     const log=one('stream'),node=api.insert(template,log);node.dataset.id=++serial;
     const label=node.getAttribute('aria-label')||'';
     const match=/^(.+?) to (.+?),/.exec(label);const system=label.split(' started ');
@@ -22,7 +36,9 @@ function installNative(api){
       node.ariaLabel=from+' to '+recipient+', '+stamp+': '+custom;
     }
     records.push({node,from,recipient});if(recipient==='Coder'||from==='Coder')tab('Coder');
-    applyFilter();enter(node);const scroll=one('scroll');if(scroll.scrollHeight-scroll.scrollTop-scroll.clientHeight<165||custom)scroll.scrollTop=scroll.scrollHeight;
+    applyFilter();enter(node);
+    if(follow||from==='You'){scroll.scrollTop=scroll.scrollHeight;clearUnread();}
+    else if(node.style.display!=='none')noteUnread();
     return node;
   }
   function closeMenu(){one('menu')?.remove();one('field').setAttribute('aria-expanded','false');one('at-btn').setAttribute('aria-expanded','false');}
@@ -48,11 +64,12 @@ function installNative(api){
   }
   function tick(){const now=(performance.now()-start)/1000;while(next<feed.length&&feed[next][0]<=now){append(t[feed[next][1]]);next++;}if(next>=feed.length){clearInterval(timer);}}
   return {
-    mounted(){clearInterval(timer);(replies||[]).forEach(clearTimeout);replies=[];records=[];serial=next=0;start=performance.now();channel='Everyone';to=null;one('stream').replaceChildren();tick();timer=setInterval(tick,120);},
+    mounted(){clearInterval(timer);(replies||[]).forEach(clearTimeout);replies=[];records=[];clearUnread();serial=next=0;start=performance.now();channel='Everyone';to=null;one('stream').replaceChildren();tick();timer=setInterval(tick,120);},
     input(e){if(e.target!==one('field'))return;one('send').disabled=!e.target.value.trim();if(/@[\w-]*$/.test(e.target.value))openMenu();else closeMenu();},
     click(e){const opt=e.target.closest(selector('option'));if(opt){pick(names[all('option').indexOf(opt)]);return true;}
       const b=e.target.closest('button');if(!b)return;
-      if(tabs().includes(b)){channel=b.textContent.trim();applyFilter();}
+      if(b===one('new')){const scroll=one('scroll');scroll.scrollTop=scroll.scrollHeight;clearUnread();}
+      else if(tabs().includes(b)){channel=b.textContent.trim();applyFilter();clearUnread();}
       else if(b===one('preview-close'))one('preview').remove();
       else if(b===one('at-btn')){if(one('menu'))closeMenu();else openMenu();}
       else if(b===one('send'))send();

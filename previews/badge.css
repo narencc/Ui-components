@@ -151,4 +151,13 @@ html{color-scheme:light;background:#fafafa}html.dark{background:#202022;color-sc
 .p147{text-wrap:nowrap;list-style-type:none;display:block;box-sizing:border-box;overflow-x:hidden;overflow-y:hidden;border-top:0px none rgba(255, 255, 255, 0.9);border-right:0px none rgba(255, 255, 255, 0.9);border-bottom:0px none rgba(255, 255, 255, 0.9);border-left:0px none rgba(255, 255, 255, 0.9);outline:rgba(255, 255, 255, 0.9) none 3px;color:rgba(255, 255, 255, 0.9);font-weight:500;line-height:20px;text-overflow:ellipsis;white-space:nowrap;transform-origin:112.461px 10px;}
 .p148{text-wrap:nowrap;list-style-type:none;display:block;box-sizing:border-box;overflow-x:hidden;overflow-y:hidden;border-top:0px none rgba(255, 255, 255, 0.45);border-right:0px none rgba(255, 255, 255, 0.45);border-bottom:0px none rgba(255, 255, 255, 0.45);border-left:0px none rgba(255, 255, 255, 0.45);outline:rgba(255, 255, 255, 0.45) none 3px;color:rgba(255, 255, 255, 0.45);font-size:12px;line-height:16px;text-overflow:ellipsis;white-space:nowrap;transform-origin:112.461px 8px;}
 .p149{display:flex;box-sizing:border-box;height:44px;padding-right:16px;padding-left:16px;border-top:0px none rgba(255, 255, 255, 0.45);border-right:0px none rgba(255, 255, 255, 0.45);border-bottom:0px none rgba(255, 255, 255, 0.45);border-left:0px none rgba(255, 255, 255, 0.45);outline:rgba(255, 255, 255, 0.45) none 3px;box-shadow:rgba(255, 255, 255, 0.08) 0px 0.5px 0px 0px inset;color:rgba(255, 255, 255, 0.45);font-size:12px;line-height:16px;align-items:center;row-gap:8px;column-gap:8px;transform-origin:167px 22px;}
-main{display:block;min-height:100vh}main>[data-part="stage__look"]{height:auto;min-height:100vh;align-content:normal;box-sizing:border-box;}
+main{display:block;min-height:100vh}main>[data-part="stage__look"]{height:auto;min-height:100vh;align-content:normal;box-sizing:border-box;}@media (prefers-reduced-motion: no-preference) {
+  main [data-part~="ui-bdgc__dot"][data-live]::after {
+    content: ""; position: absolute; inset: 0; border-radius: inherit; background: inherit;
+    animation: badge-halo 1.8s cubic-bezier(.22,1,.36,1) infinite;
+  }
+}
+@keyframes badge-halo {
+  from { transform: scale(1); opacity: .5; }
+  70%, to { transform: scale(2.6); opacity: 0; }
+}

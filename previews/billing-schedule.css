@@ -446,6 +446,12 @@ main [data-part~="ui-bsc__inline"] > svg,
 main [data-part~="ui-bsc__select"] > svg{transition:transform 0.22s cubic-bezier(0.22, 1, 0.36, 1)}
 }
 /* End Clean preview motion */
+@media (max-width:560px) {
+  [data-part~="ui-bsc__price"] {grid-template-columns:minmax(0,1fr)}
+  [data-part~="ui-bsc__price-main"] {min-width:0}
+  [data-part~="ui-bsc__price-main"] > [data-part~="ui-bsc__remove"] {margin-left:auto;flex-shrink:0;width:36px;height:36px}
+}
+main [data-part="ui-bsc__menu"][data-menu="repeat"]{min-width:180px}
 /* Shared Pro interaction styles */
 main [data-filtered-out],main [hidden]{display:none!important}
 main [data-local-range], main tr[data-local-selected]>td{background-color:color-mix(in srgb,#4c83e6 12%,transparent)}

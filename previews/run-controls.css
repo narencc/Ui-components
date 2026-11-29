@@ -392,6 +392,9 @@ main [data-part~="ui-rclc__left"] > [data-part~="ui-rclc__perm-wrap"],
 main [data-part~="ui-rclc__write"] > [data-part~="ui-rclc__sr"]{left:auto;right:auto;top:auto;bottom:auto}
 }
 /* End fluid layout constraints */
+main [data-part="ui-rclc__btn"]{display:inline-flex;align-items:center;gap:4px;height:30px;border:1px solid color-mix(in srgb,currentColor 14%,transparent);border-radius:7px;background:transparent;color:inherit;cursor:pointer;padding:0 8px;font:inherit;font-size:12px}
+main [data-part="ui-rclc__btn"][data-solid]{background:#242427;color:#fff}.dark main [data-part="ui-rclc__btn"][data-solid]{background:#eee;color:#222}
+@media(max-width:560px){main [data-part="ui-rclc__tools"]{flex-wrap:wrap;row-gap:4px}main [data-part="ui-rclc__right"]{margin-left:auto}}
 /* Shared Pro interaction styles */
 main [data-filtered-out],main [hidden]{display:none!important}
 main [data-local-range], main tr[data-local-selected]>td{background-color:color-mix(in srgb,#4c83e6 12%,transparent)}

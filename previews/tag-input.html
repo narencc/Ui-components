@@ -228,7 +228,14 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 .p127{display:block;position:absolute;inset:282px 628px 239px 267px;box-sizing:border-box;overflow-x:hidden;overflow-y:hidden;width:1px;height:1px;margin-top:-1px;margin-right:-1px;margin-bottom:-1px;margin-left:-1px;border-top:0px none rgba(255, 255, 255, 0.9);border-right:0px none rgba(255, 255, 255, 0.9);border-bottom:0px none rgba(255, 255, 255, 0.9);border-left:0px none rgba(255, 255, 255, 0.9);outline:rgba(255, 255, 255, 0.9) none 3px;white-space:nowrap;transform-origin:0.5px 0.5px;}
 .p128{display:block;visibility:visible;height:24px;min-width:80px;padding-top:0px;padding-right:6px;padding-bottom:0px;padding-left:6px;border-top:0px none rgba(0, 0, 0, 0.88);border-right:0px none rgba(0, 0, 0, 0.88);border-bottom:0px none rgba(0, 0, 0, 0.88);border-left:0px none rgba(0, 0, 0, 0.88);outline:rgba(0, 0, 0, 0.88) none 0px;background-color:rgba(0, 0, 0, 0);color:rgba(0, 0, 0, 0.88);font-family:Inter, InterVariable, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;font-size:13px;font-weight:400;font-style:normal;line-height:20px;letter-spacing:normal;text-align:start;text-transform:none;white-space:normal;list-style:outside none disc;cursor:text;pointer-events:auto;flex-grow:1;flex-shrink:0;flex-basis:80px;transform-origin:122.266px 12px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;}
 .p129{display:block;visibility:visible;height:24px;min-width:80px;padding-top:0px;padding-right:6px;padding-bottom:0px;padding-left:6px;border-top:0px none rgba(255, 255, 255, 0.9);border-right:0px none rgba(255, 255, 255, 0.9);border-bottom:0px none rgba(255, 255, 255, 0.9);border-left:0px none rgba(255, 255, 255, 0.9);outline:rgba(255, 255, 255, 0.9) none 0px;background-color:rgba(0, 0, 0, 0);color:rgba(255, 255, 255, 0.9);font-family:Inter, InterVariable, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;font-size:13px;font-weight:400;font-style:normal;line-height:20px;letter-spacing:normal;text-align:start;text-transform:none;white-space:normal;list-style:outside none disc;cursor:text;pointer-events:auto;flex-grow:1;flex-shrink:0;flex-basis:80px;transform-origin:122.266px 12px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;}
-main{display:block;min-height:100vh}main>[data-part="stage__look"]{height:auto;min-height:100vh;align-content:normal;box-sizing:border-box;}</style></head><body><main class="component-demo" aria-label="Tag Input"></main>
+main{display:block;min-height:100vh}main>[data-part="stage__look"]{height:auto;min-height:100vh;align-content:normal;box-sizing:border-box;}main [data-part~="ui-tagc__box"] {flex-wrap:wrap; height:auto; min-width:0;}
+main [data-part~="ui-tagc__chip"] {max-width:100%; width:auto; min-width:0; box-sizing:border-box;}
+main [data-part~="ui-tagc__text"] {width:auto; min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+main [data-part~="ui-tagc__remove"] {flex-shrink:0;}
+main [data-part~="ui-tagc__input"] {max-width:100%; min-width:6ch;}
+main [data-part~="ui-tagc__chip"][data-armed] {outline:1px solid currentColor;}
+main [data-invalid] [data-part~="ui-tagc__message"] {color:#c34f49;overflow-wrap:anywhere;}
+</style></head><body><main class="component-demo" aria-label="Tag Input"></main>
 <template id="base-light"><div data-part="stage__look" class="p0"><div data-part="tag-demo" class="p1"><form data-part="tag-democ" class="p2"><div data-part="ui-tagc" class="p3"><div data-part="ui-tagc__head" class="p4"><label id="_r_5_-label" for="_r_5_-input" data-part="ui-tagc__label" class="p5">Invite people</label></div><div data-part="ui-tagc__box" class="p6"><span tabindex="-1" title="maya@acme.com" data-part="ui-tagc__chip" class="p7"><span aria-hidden="true" data-part="ui-tagc__avatar" class="p8">M</span><span data-part="ui-tagc__text" class="p9">maya@acme.com</span><button type="button" tabindex="-1" aria-label="Remove maya@acme.com" data-part="ui-tagc__remove" class="p10"><svg viewBox="0 0 12 12" width="10" height="10" aria-hidden="true" class="p11"><path d="M3 3l6 6M9 3l-6 6" class="p12"></path></svg></button></span><span tabindex="-1" title="jonas@acme.com" data-part="ui-tagc__chip" class="p13"><span aria-hidden="true" data-part="ui-tagc__avatar" class="p8">J</span><span data-part="ui-tagc__text" class="p14">jonas@acme.com</span><button type="button" tabindex="-1" aria-label="Remove jonas@acme.com" data-part="ui-tagc__remove" class="p10"><svg viewBox="0 0 12 12" width="10" height="10" aria-hidden="true" class="p11"><path d="M3 3l6 6M9 3l-6 6" class="p12"></path></svg></button></span><input id="_r_5_-input" placeholder="Add more…" dir="auto" autocomplete="off" spellcheck="false" aria-describedby="_r_5_-message _r_5_-live" value="" data-part="ui-tagc__input" class="p15"></div><div data-part="ui-tagc__foot" class="p16"><p id="_r_5_-message" data-part="ui-tagc__message" class="p17">Paste a whole list – commas, spaces or new lines.</p><span data-part="ui-tagc__count" class="p18">2/10</span></div><span id="_r_5_-live" role="status" data-part="ui-tagc__sr" class="p19"></span></div><div data-part="ui-tagc" class="p20"><div data-part="ui-tagc__head" class="p4"><label id="_r_6_-label" for="_r_6_-input" data-part="ui-tagc__label" class="p21">Labels</label><span data-part="ui-tagc__optional" class="p22">Optional</span></div><div data-part="ui-tagc__box" class="p23"><span tabindex="-1" title="Onboarding" data-part="ui-tagc__chip" class="p24"><span data-part="ui-tagc__text" class="p25">Onboarding</span><button type="button" tabindex="-1" aria-label="Remove Onboarding" data-part="ui-tagc__remove" class="p10"><svg viewBox="0 0 12 12" width="10" height="10" aria-hidden="true" class="p11"><path d="M3 3l6 6M9 3l-6 6" class="p12"></path></svg></button></span><span tabindex="-1" title="Q4 launch" data-part="ui-tagc__chip" class="p26"><span data-part="ui-tagc__text" class="p27">Q4 launch</span><button type="button" tabindex="-1" aria-label="Remove Q4 launch" data-part="ui-tagc__remove" class="p10"><svg viewBox="0 0 12 12" width="10" height="10" aria-hidden="true" class="p11"><path d="M3 3l6 6M9 3l-6 6" class="p12"></path></svg></button></span><input id="_r_6_-input" placeholder="Add more…" dir="auto" autocomplete="off" spellcheck="false" aria-describedby="_r_6_-message _r_6_-live" value="" data-part="ui-tagc__input" class="p28"></div><div data-part="ui-tagc__foot" class="p16"><p id="_r_6_-message" data-part="ui-tagc__message" class="p29">Press Enter or a comma after each one.</p></div><span id="_r_6_-live" role="status" data-part="ui-tagc__sr" class="p30"></span></div></form></div></div></template>
 <template id="base-dark"><div data-part="stage__look" class="p31"><div data-part="tag-demo" class="p32"><form data-part="tag-democ" class="p33"><div data-part="ui-tagc" class="p34"><div data-part="ui-tagc__head" class="p35"><label id="_r_5_-label" for="_r_5_-input" data-part="ui-tagc__label" class="p36">Invite people</label></div><div data-part="ui-tagc__box" class="p37"><span tabindex="-1" title="maya@acme.com" data-part="ui-tagc__chip" class="p38"><span aria-hidden="true" data-part="ui-tagc__avatar" class="p39">M</span><span data-part="ui-tagc__text" class="p40">maya@acme.com</span><button type="button" tabindex="-1" aria-label="Remove maya@acme.com" data-part="ui-tagc__remove" class="p41"><svg viewBox="0 0 12 12" width="10" height="10" aria-hidden="true" class="p42"><path d="M3 3l6 6M9 3l-6 6" class="p43"></path></svg></button></span><span tabindex="-1" title="jonas@acme.com" data-part="ui-tagc__chip" class="p44"><span aria-hidden="true" data-part="ui-tagc__avatar" class="p39">J</span><span data-part="ui-tagc__text" class="p45">jonas@acme.com</span><button type="button" tabindex="-1" aria-label="Remove jonas@acme.com" data-part="ui-tagc__remove" class="p41"><svg viewBox="0 0 12 12" width="10" height="10" aria-hidden="true" class="p42"><path d="M3 3l6 6M9 3l-6 6" class="p43"></path></svg></button></span><input id="_r_5_-input" placeholder="Add more…" dir="auto" autocomplete="off" spellcheck="false" aria-describedby="_r_5_-message _r_5_-live" value="" data-part="ui-tagc__input" class="p46"></div><div data-part="ui-tagc__foot" class="p47"><p id="_r_5_-message" data-part="ui-tagc__message" class="p48">Paste a whole list – commas, spaces or new lines.</p><span data-part="ui-tagc__count" class="p49">2/10</span></div><span id="_r_5_-live" role="status" data-part="ui-tagc__sr" class="p50"></span></div><div data-part="ui-tagc" class="p51"><div data-part="ui-tagc__head" class="p35"><label id="_r_6_-label" for="_r_6_-input" data-part="ui-tagc__label" class="p52">Labels</label><span data-part="ui-tagc__optional" class="p53">Optional</span></div><div data-part="ui-tagc__box" class="p54"><span tabindex="-1" title="Onboarding" data-part="ui-tagc__chip" class="p55"><span data-part="ui-tagc__text" class="p56">Onboarding</span><button type="button" tabindex="-1" aria-label="Remove Onboarding" data-part="ui-tagc__remove" class="p41"><svg viewBox="0 0 12 12" width="10" height="10" aria-hidden="true" class="p42"><path d="M3 3l6 6M9 3l-6 6" class="p43"></path></svg></button></span><span tabindex="-1" title="Q4 launch" data-part="ui-tagc__chip" class="p57"><span data-part="ui-tagc__text" class="p58">Q4 launch</span><button type="button" tabindex="-1" aria-label="Remove Q4 launch" data-part="ui-tagc__remove" class="p41"><svg viewBox="0 0 12 12" width="10" height="10" aria-hidden="true" class="p42"><path d="M3 3l6 6M9 3l-6 6" class="p43"></path></svg></button></span><input id="_r_6_-input" placeholder="Add more…" dir="auto" autocomplete="off" spellcheck="false" aria-describedby="_r_6_-message _r_6_-live" value="" data-part="ui-tagc__input" class="p59"></div><div data-part="ui-tagc__foot" class="p47"><p id="_r_6_-message" data-part="ui-tagc__message" class="p60">Press Enter or a comma after each one.</p></div><span id="_r_6_-live" role="status" data-part="ui-tagc__sr" class="p61"></span></div></form></div></div></template>
 <template id="mobile-light"><div data-part="stage__look" class="p62"><div data-part="tag-demo" class="p63"><form data-part="tag-democ" class="p64"><div data-part="ui-tagc" class="p65"><div data-part="ui-tagc__head" class="p66"><label id="_r_3_-label" for="_r_3_-input" data-part="ui-tagc__label" class="p5">Invite people</label></div><div data-part="ui-tagc__box" class="p67"><span tabindex="-1" title="maya@acme.com" data-part="ui-tagc__chip" class="p7"><span aria-hidden="true" data-part="ui-tagc__avatar" class="p8">M</span><span data-part="ui-tagc__text" class="p9">maya@acme.com</span><button type="button" tabindex="-1" aria-label="Remove maya@acme.com" data-part="ui-tagc__remove" class="p10"><svg viewBox="0 0 12 12" width="10" height="10" aria-hidden="true" class="p11"><path d="M3 3l6 6M9 3l-6 6" class="p12"></path></svg></button></span><span tabindex="-1" title="jonas@acme.com" data-part="ui-tagc__chip" class="p13"><span aria-hidden="true" data-part="ui-tagc__avatar" class="p8">J</span><span data-part="ui-tagc__text" class="p14">jonas@acme.com</span><button type="button" tabindex="-1" aria-label="Remove jonas@acme.com" data-part="ui-tagc__remove" class="p10"><svg viewBox="0 0 12 12" width="10" height="10" aria-hidden="true" class="p11"><path d="M3 3l6 6M9 3l-6 6" class="p12"></path></svg></button></span><input id="_r_3_-input" placeholder="Add more…" dir="auto" autocomplete="off" spellcheck="false" aria-describedby="_r_3_-message _r_3_-live" value="" data-part="ui-tagc__input" class="p68"></div><div data-part="ui-tagc__foot" class="p69"><p id="_r_3_-message" data-part="ui-tagc__message" class="p70">Paste a whole list – commas, spaces or new lines.</p><span data-part="ui-tagc__count" class="p18">2/10</span></div><span id="_r_3_-live" role="status" data-part="ui-tagc__sr" class="p71"></span></div><div data-part="ui-tagc" class="p72"><div data-part="ui-tagc__head" class="p66"><label id="_r_4_-label" for="_r_4_-input" data-part="ui-tagc__label" class="p21">Labels</label><span data-part="ui-tagc__optional" class="p22">Optional</span></div><div data-part="ui-tagc__box" class="p73"><span tabindex="-1" title="Onboarding" data-part="ui-tagc__chip" class="p24"><span data-part="ui-tagc__text" class="p25">Onboarding</span><button type="button" tabindex="-1" aria-label="Remove Onboarding" data-part="ui-tagc__remove" class="p10"><svg viewBox="0 0 12 12" width="10" height="10" aria-hidden="true" class="p11"><path d="M3 3l6 6M9 3l-6 6" class="p12"></path></svg></button></span><span tabindex="-1" title="Q4 launch" data-part="ui-tagc__chip" class="p26"><span data-part="ui-tagc__text" class="p27">Q4 launch</span><button type="button" tabindex="-1" aria-label="Remove Q4 launch" data-part="ui-tagc__remove" class="p10"><svg viewBox="0 0 12 12" width="10" height="10" aria-hidden="true" class="p11"><path d="M3 3l6 6M9 3l-6 6" class="p12"></path></svg></button></span><input id="_r_4_-input" placeholder="Add more…" dir="auto" autocomplete="off" spellcheck="false" aria-describedby="_r_4_-message _r_4_-live" value="" data-part="ui-tagc__input" class="p74"></div><div data-part="ui-tagc__foot" class="p75"><p id="_r_4_-message" data-part="ui-tagc__message" class="p76">Press Enter or a comma after each one.</p></div><span id="_r_4_-live" role="status" data-part="ui-tagc__sr" class="p77"></span></div></form></div></div></template>
@@ -242,84 +249,70 @@ main{display:block;min-height:100vh}main>[data-part="stage__look"]{height:auto;m
 <template id="active3-light"><div data-part="stage__look" class="p0"><div data-part="tag-demo" class="p1"><form data-part="tag-democ" class="p2"><div data-part="ui-tagc" class="p3"><div data-part="ui-tagc__head" class="p4"><label id="_r_b_-label" for="_r_b_-input" data-part="ui-tagc__label" class="p5">Invite people</label></div><div data-part="ui-tagc__box" class="p6"><span tabindex="-1" title="maya@acme.com" data-part="ui-tagc__chip" class="p7"><span aria-hidden="true" data-part="ui-tagc__avatar" class="p8">M</span><span data-part="ui-tagc__text" class="p116">maya@acme.com</span><button type="button" tabindex="-1" aria-label="Remove maya@acme.com" data-part="ui-tagc__remove" class="p98"><svg viewBox="0 0 12 12" width="10" height="10" aria-hidden="true" class="p11"><path d="M3 3l6 6M9 3l-6 6" class="p12"></path></svg></button></span><span tabindex="-1" title="jonas@acme.com" data-part="ui-tagc__chip" class="p13"><span aria-hidden="true" data-part="ui-tagc__avatar" class="p8">J</span><span data-part="ui-tagc__text" class="p97">jonas@acme.com</span><button type="button" tabindex="-1" aria-label="Remove jonas@acme.com" data-part="ui-tagc__remove" class="p98"><svg viewBox="0 0 12 12" width="10" height="10" aria-hidden="true" class="p11"><path d="M3 3l6 6M9 3l-6 6" class="p12"></path></svg></button></span><input id="_r_b_-input" placeholder="Add more…" dir="auto" autocomplete="off" spellcheck="false" aria-describedby="_r_b_-message _r_b_-live" value="" data-part="ui-tagc__input" class="p120"></div><div data-part="ui-tagc__foot" class="p16"><p id="_r_b_-message" data-part="ui-tagc__message" class="p17">Paste a whole list – commas, spaces or new lines.</p><span data-part="ui-tagc__count" class="p18">2/10</span></div><span id="_r_b_-live" role="status" data-part="ui-tagc__sr" class="p121"></span></div><div data-part="ui-tagc" class="p20"><div data-part="ui-tagc__head" class="p4"><label id="_r_c_-label" for="_r_c_-input" data-part="ui-tagc__label" class="p21">Labels</label><span data-part="ui-tagc__optional" class="p22">Optional</span></div><div data-part="ui-tagc__box" class="p96"><span tabindex="-1" title="Onboarding" data-part="ui-tagc__chip" class="p24"><span data-part="ui-tagc__text" class="p101">Onboarding</span><button type="button" tabindex="-1" aria-label="Remove Onboarding" data-part="ui-tagc__remove" class="p98"><svg viewBox="0 0 12 12" width="10" height="10" aria-hidden="true" class="p11"><path d="M3 3l6 6M9 3l-6 6" class="p12"></path></svg></button></span><input id="_r_c_-input" placeholder="Add more…" dir="auto" autocomplete="off" spellcheck="false" aria-describedby="_r_c_-message _r_c_-live" value="" data-part="ui-tagc__input" class="p128"></div><div data-part="ui-tagc__foot" class="p16"><p id="_r_c_-message" data-part="ui-tagc__message" class="p29">Press Enter or a comma after each one.</p></div><span id="_r_c_-live" role="status" data-part="ui-tagc__sr" class="p123">Q4 launch removed</span></div></form></div></div></template>
 <template id="active3-dark"><div data-part="stage__look" class="p31"><div data-part="tag-demo" class="p32"><form data-part="tag-democ" class="p33"><div data-part="ui-tagc" class="p34"><div data-part="ui-tagc__head" class="p35"><label id="_r_b_-label" for="_r_b_-input" data-part="ui-tagc__label" class="p36">Invite people</label></div><div data-part="ui-tagc__box" class="p37"><span tabindex="-1" title="maya@acme.com" data-part="ui-tagc__chip" class="p38"><span aria-hidden="true" data-part="ui-tagc__avatar" class="p39">M</span><span data-part="ui-tagc__text" class="p118">maya@acme.com</span><button type="button" tabindex="-1" aria-label="Remove maya@acme.com" data-part="ui-tagc__remove" class="p109"><svg viewBox="0 0 12 12" width="10" height="10" aria-hidden="true" class="p42"><path d="M3 3l6 6M9 3l-6 6" class="p43"></path></svg></button></span><span tabindex="-1" title="jonas@acme.com" data-part="ui-tagc__chip" class="p44"><span aria-hidden="true" data-part="ui-tagc__avatar" class="p39">J</span><span data-part="ui-tagc__text" class="p108">jonas@acme.com</span><button type="button" tabindex="-1" aria-label="Remove jonas@acme.com" data-part="ui-tagc__remove" class="p109"><svg viewBox="0 0 12 12" width="10" height="10" aria-hidden="true" class="p42"><path d="M3 3l6 6M9 3l-6 6" class="p43"></path></svg></button></span><input id="_r_b_-input" placeholder="Add more…" dir="auto" autocomplete="off" spellcheck="false" aria-describedby="_r_b_-message _r_b_-live" value="" data-part="ui-tagc__input" class="p124"></div><div data-part="ui-tagc__foot" class="p47"><p id="_r_b_-message" data-part="ui-tagc__message" class="p48">Paste a whole list – commas, spaces or new lines.</p><span data-part="ui-tagc__count" class="p49">2/10</span></div><span id="_r_b_-live" role="status" data-part="ui-tagc__sr" class="p125"></span></div><div data-part="ui-tagc" class="p51"><div data-part="ui-tagc__head" class="p35"><label id="_r_c_-label" for="_r_c_-input" data-part="ui-tagc__label" class="p52">Labels</label><span data-part="ui-tagc__optional" class="p53">Optional</span></div><div data-part="ui-tagc__box" class="p107"><span tabindex="-1" title="Onboarding" data-part="ui-tagc__chip" class="p55"><span data-part="ui-tagc__text" class="p112">Onboarding</span><button type="button" tabindex="-1" aria-label="Remove Onboarding" data-part="ui-tagc__remove" class="p109"><svg viewBox="0 0 12 12" width="10" height="10" aria-hidden="true" class="p42"><path d="M3 3l6 6M9 3l-6 6" class="p43"></path></svg></button></span><input id="_r_c_-input" placeholder="Add more…" dir="auto" autocomplete="off" spellcheck="false" aria-describedby="_r_c_-message _r_c_-live" value="" data-part="ui-tagc__input" class="p129"></div><div data-part="ui-tagc__foot" class="p47"><p id="_r_c_-message" data-part="ui-tagc__message" class="p60">Press Enter or a comma after each one.</p></div><span id="_r_c_-live" role="status" data-part="ui-tagc__sr" class="p127">Q4 launch removed</span></div></form></div></div></template>
 <script type="application/json" id="preview-settings">{"actions": [{"index": 0, "label": "Remove maya@acme.com", "visible": true, "open": false, "view": "active0"}, {"index": 1, "label": "Remove jonas@acme.com", "visible": true, "open": false, "view": "active1"}, {"index": 2, "label": "Remove Onboarding", "visible": true, "open": false, "view": "active2"}, {"index": 3, "label": "Remove Q4 launch", "visible": true, "open": false, "view": "active3"}], "phases": 0}</script>
-<script>// The exported document contains only the local markup, styles, and preview states.
+<script>function installDemo(root) {
+  for(const field of root.querySelectorAll('[data-part~="ui-tagc"]')) {
+    const get=name=>field.querySelector('[data-part~="ui-tagc__'+name+'"]');
+    const input=get('input'), box=get('box'), message=get('message'), hint=message.textContent;
+    const sample=get('chip').cloneNode(true), count=get('count'), people=Boolean(count);
+    const chips=()=>[...box.querySelectorAll('[data-part~="ui-tagc__chip"]')];
+    const separator=people?/[\s,;]+/:/[,;\n]+/;
+    let armed=false;
+    function update(error='') {
+      const size=chips().length;
+      if(count)count.textContent=size+'/10';
+      input.disabled=people&&size>=10;input.placeholder=input.disabled?'':size?'Add more…':people?'Add an email…':'Add a label…';
+      input.setAttribute('aria-invalid',String(Boolean(error)));field.toggleAttribute('data-invalid',!!error);message.textContent=error||hint;
+    }
+    function commit(raw) {
+      const remaining=[];let error='';
+      for(let value of raw.split(separator).map(s=>s.trim()).filter(Boolean)){
+        if(people)value=value.toLowerCase();
+        if(people&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)){
+          remaining.push(value);error||='“'+value+'” doesn\'t look like an email address.';continue;
+        }
+        if(chips().some(chip=>chip.title===value))continue;
+        if(people&&chips().length>=10){remaining.push(value);error||='Up to 10 at a time.';continue}
+        const chip=sample.cloneNode(true);chip.title=value;chip.removeAttribute('data-armed');
+        chip.querySelector('[data-part~="ui-tagc__text"]').textContent=value;
+        const avatar=chip.querySelector('[data-part~="ui-tagc__avatar"]');if(avatar)avatar.textContent=value[0].toUpperCase();
+        chip.querySelector('button').ariaLabel='Remove '+value;input.before(chip);get('sr').textContent=value+' added';
+      }
+      input.value=remaining.join(people?' ':', ');update(error);
+    }
+    function remove(chip,next=input){get('sr').textContent=chip.title+' removed';chip.remove();armed=false;update();next.focus()}
+    box.onclick=e=>{const chip=e.target.closest('[data-part~="ui-tagc__chip"]');if(chip&&e.target.closest('button'))remove(chip);else if(!chip)input.focus()};
+    input.oninput=()=>{armed=false;chips().at(-1)?.removeAttribute('data-armed');update()};
+    input.onpaste=e=>{const text=e.clipboardData.getData('text');if(separator.test(text.trim())){e.preventDefault();commit(input.value+(input.value?',':'')+text)}};
+    box.onkeydown=e=>{
+      if(e.isComposing)return;
+      const list=chips(),chip=e.target.closest('[data-part~="ui-tagc__chip"]'),i=list.indexOf(chip);
+      if(i>=0){
+        if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();(e.key==='ArrowLeft'?list[Math.max(0,i-1)]:(list[i+1]||input)).focus()}
+        else if(['Delete','Backspace'].includes(e.key)){e.preventDefault();remove(chip,list[i+1]||input)}
+      }else if(e.target===input){
+        if(['Enter','Tab',',',';'].includes(e.key)||(people&&e.key===' ')){if(input.value.trim()||e.key!=='Tab'){e.preventDefault();commit(input.value)}}
+        else if(e.key==='Escape'){input.value='';update()}
+        else if(e.key==='ArrowLeft'&&input.selectionStart===0&&list.length){e.preventDefault();list.at(-1).focus()}
+        else if(e.key==='Backspace'&&!input.value&&list.length){e.preventDefault();if(armed)remove(list.at(-1));else{armed=true;list.at(-1).dataset.armed=''}}
+      }
+    };
+  }
+}
+
+// Mount the matching example when the preview opens or crosses its compact breakpoint.
 (() => {
-  const settings = JSON.parse(document.getElementById('preview-settings').textContent);
   const stage = document.querySelector('main');
   const compact = matchMedia('(max-width:560px)');
   const theme = new URLSearchParams(location.search).get('theme') || document.documentElement.dataset.theme || 'light';
   document.documentElement.classList.toggle('dark', theme === 'dark');
-  let state = 'base';
-  let running = true;
-  const controls = 'button:not(:disabled),[role=button],[role=treeitem],[role=tab],[role=radio],[role=option],summary,[role=switch],[role=checkbox],input[type=checkbox],input[type=radio]';
-  function show(next) {
-    const prefix = next === 'base' && compact.matches ? 'mobile' : next;
-    const template = document.getElementById(prefix+'-'+theme) || document.getElementById(next+'-'+theme);
-    if (!template) return;
+  let cleanup;
+  function mount() {
+    cleanup?.();
+    const template = document.getElementById((compact.matches ? 'mobile-' : 'base-') + theme);
     stage.replaceChildren(template.content.cloneNode(true));
-    state = next;
+    cleanup = installDemo(stage.firstElementChild);
   }
-  function label(control) {
-    return (control.getAttribute('aria-label') || control.title || control.innerText || '').trim().slice(0,160);
-  }
-  function activate(event) {
-    const target=event.target.closest(controls);
-    if (!target) return;
-    running=false;
-    const key=label(target),index=[...stage.querySelectorAll(controls)].indexOf(target);
-    const match=settings.actions.find(a=>a.label===key&&a.index===index)||settings.actions.find(a=>a.label===key);
-    if(match && match.view!==state)show(match.view);
-    else if(state!=='base')show('base');
-    else return;
-    const replacement=[...stage.querySelectorAll(controls)].find(n=>label(n)===key);
-    replacement?.focus({preventScroll:true});
-  }
-  stage.addEventListener('click',activate);
-  if (settings.actions.some(action => action.hover)) {
-    const selector = '[data-part~="hvc-demo__link"]';
-    const cardSelector = '[data-part="ui-hvcc"]';
-    let closeTimer;
-    function closeCard() {
-      const card = stage.querySelector(cardSelector);
-      if (card) card.style.display = 'none';
-    }
-    function hover(event) {
-      const link = event.target.closest(selector);
-      clearTimeout(closeTimer);
-      if (!link) {
-        if (!event.target.closest(cardSelector)) closeTimer = setTimeout(closeCard, 120);
-        return;
-      }
-      const index = [...stage.querySelectorAll(selector)].indexOf(link);
-      const target = settings.actions.find(action => action.hover && action.index === index);
-      if (!target) return;
-      running = false;
-      if (state !== target.view) show(target.view);
-      const anchor = stage.querySelectorAll(selector)[index];
-      const card = stage.querySelector(cardSelector);
-      if (!card || !anchor) return;
-      card.style.display = 'block';
-      const rect = anchor.getBoundingClientRect();
-      Object.assign(card.style, {
-        position:'fixed', zIndex:'3', margin:'0', right:'auto', bottom:'auto',
-        top: (rect.bottom + 8 + card.offsetHeight <= innerHeight ? rect.bottom + 8 : Math.max(4, rect.top - card.offsetHeight - 8)) + 'px',
-        left: Math.max(4, Math.min(rect.left, innerWidth - card.offsetWidth - 4)) + 'px'
-      });
-      if (event.type === 'focusin' && document.activeElement !== anchor) anchor.focus();
-    }
-    stage.addEventListener('pointerover', hover);
-    stage.addEventListener('focusin', hover);
-    stage.addEventListener('pointerleave', closeCard);
-    document.addEventListener('keydown', event => {
-      if (event.key === 'Escape') requestAnimationFrame(closeCard);
-    });
-  }
-  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&state!=='base')show('base')});
-  stage.addEventListener('input',()=>running=false);
-  compact.addEventListener('change',()=>show('base'));
-  show('base');
-  if(settings.phases && !matchMedia('(prefers-reduced-motion: reduce)').matches){
-    let phase=0;setInterval(()=>{if(running&&!document.hidden){phase=(phase+1)%(settings.phases+1);show(phase?'phase'+phase:'base')}},3200);
-  }
+  compact.addEventListener('change', mount);
+  mount();
 })();
 </script></body></html>

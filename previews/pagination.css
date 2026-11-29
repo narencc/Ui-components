@@ -170,3 +170,9 @@ html{color-scheme:light;background:#fafafa}html.dark{background:#202022;color-sc
 .p168{display:flex;box-sizing:border-box;margin-top:0px;margin-bottom:0px;margin-left:37.7344px;padding-left:0px;border-top:0px none rgba(255, 255, 255, 0.45);border-right:0px none rgba(255, 255, 255, 0.45);border-bottom:0px none rgba(255, 255, 255, 0.45);border-left:0px none rgba(255, 255, 255, 0.45);outline:rgba(255, 255, 255, 0.45) none 3px;list-style:outside none none;align-items:center;row-gap:2px;column-gap:2px;transform-origin:137.594px 14px;}
 main{display:block;min-height:100vh}main>[data-part="stage__look"]{height:auto;min-height:100vh;align-content:normal;box-sizing:border-box;}
 main [data-part~="ui-pgnc__pages"] { margin-left: auto; }
+main [data-part~="ui-pgnc__step"][aria-disabled="true"] { opacity: .45; cursor: default; }
+main [data-part~="ui-pgnc__step"][aria-disabled="false"] { opacity: 1; cursor: pointer; }
+main [data-part~="ui-pgnc"] { min-width: 0; flex-wrap: wrap; row-gap: 6px; }
+main [data-part~="ui-pgnc__pages"] { max-width: 100%; flex-wrap: wrap; }
+
+@media (max-width: 560px) { main [data-part~="ui-pgnc__pages"] { margin-inline: 0; } }

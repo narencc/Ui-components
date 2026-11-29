@@ -104,4 +104,8 @@ html{color-scheme:light;background:#fafafa}html.dark{background:#202022;color-sc
 .p102{display:block;box-sizing:border-box;width:14px;height:14px;border-top:0px none rgba(255, 255, 255, 0.46);border-right:0px none rgba(255, 255, 255, 0.46);border-bottom:0px none rgba(255, 255, 255, 0.46);border-left:0px none rgba(255, 255, 255, 0.46);outline:rgba(255, 255, 255, 0.46) none 3px;vertical-align:middle;flex-shrink:0;transform-origin:7px 7px;}
 .p103{display:block;box-sizing:border-box;width:16px;height:16px;border-top:0px none rgba(255, 255, 255, 0.46);border-right:0px none rgba(255, 255, 255, 0.46);border-bottom:0px none rgba(255, 255, 255, 0.46);border-left:0px none rgba(255, 255, 255, 0.46);outline:rgba(255, 255, 255, 0.46) none 3px;vertical-align:middle;flex-shrink:0;transform-origin:8px 8px;}
 .p104{display:block;box-sizing:border-box;width:20px;height:20px;border-top:0px none rgba(255, 255, 255, 0.46);border-right:0px none rgba(255, 255, 255, 0.46);border-bottom:0px none rgba(255, 255, 255, 0.46);border-left:0px none rgba(255, 255, 255, 0.46);outline:rgba(255, 255, 255, 0.46) none 3px;vertical-align:middle;flex-shrink:0;transform-origin:10px 10px;}
-main{display:block;min-height:100vh}main>[data-part="stage__look"]{height:auto;min-height:100vh;align-content:normal;box-sizing:border-box;}
+main{display:block;min-height:100vh}main>[data-part="stage__look"]{height:auto;min-height:100vh;align-content:normal;box-sizing:border-box;}main [data-part~="ui-spnc"] { animation: check-progress-turn 800ms linear infinite; }
+@keyframes check-progress-turn { to { rotate: 360deg; } }
+@media (prefers-reduced-motion: reduce) {
+  main [data-part~="ui-spnc"] { animation-duration: 2400ms; }
+}

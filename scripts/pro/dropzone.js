@@ -3,12 +3,12 @@ function installDropzone({stage,insert,model,setAttributes,pause}) {
   const mb=1024*1024;
   let files=[],demoTimer,progressTimer,last;
   const cancelDemo=()=>clearTimeout(demoTimer);
-  function idle(){const area=q('area');if(area){area.removeAttribute('data-dragging');q('title').textContent='Drop files here or browse'}}
+  function idle(){const area=q('area');if(area){area.removeAttribute('data-dragging');q('title').textContent=matchMedia('(pointer: coarse)').matches?'Tap to choose files':'Drop files here or browse'}}
   function update(){
     const foot=q('foot'),active=files.filter(f=>f.status==='uploading');
     foot.replaceChildren();
     if(!files.length){foot.textContent='No files yet';return}
-    foot.append(active.length?'Uploading '+active.length+' of '+files.length:files.length+(files.length===1?' file':' files'));
+    foot.append(active.length?'Uploading '+active.length+' of '+files.length:files.filter(file=>file.status==='done').length+' of '+files.length+' uploaded');
     if(!active.length){const clear=document.createElement('button');clear.type='button';clear.textContent='Clear';clear.onclick=()=>{files=[];q('list').replaceChildren();update()};foot.append(clear)}
   }
   function paint(f){
@@ -27,7 +27,7 @@ function installDropzone({stage,insert,model,setAttributes,pause}) {
     const remove=q('icon-btn',row);remove.ariaLabel='Remove '+name;remove.title=remove.ariaLabel;remove.onclick=()=>{files=files.filter(x=>x!==f);row.remove();update()};
     files.push(f);
     if(size>25*mb)error(f,'Too large – max 25 MB',false);
-    else if(!stage.querySelector('input[type=file]').accept.split(',').some(ext=>name.toLowerCase().endsWith(ext)))error(f,'Unsupported file type',false);
+    else if(!stage.querySelector('input[type=file]').accept.split(',').some(ext=>name.toLowerCase().endsWith(ext)))error(f,(name.includes('.')?'.'+name.split('.').pop():'These')+" files aren't supported",false);
     else paint(f);
     update();
   }

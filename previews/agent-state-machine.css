@@ -924,12 +924,14 @@ main [data-part~="ui-asmc__track"] > [data-part~="ui-asmc__canvas"]{left:auto;ri
 main [data-part~="ui-asmc__card-top"] > [data-part~="ui-asmc__card-close"],
 main [data-part~="ui-asmc__head"] > [data-part~="ui-asmc__sum"],
 main [data-part~="ui-asmc__state-bottom"] > [data-part~="ui-asmc__tiles"]{margin-left:auto}
-main [data-part~="ui-asmc__canvas"] > [data-part~="ui-asmc__count"],
-main [data-part~="ui-asmc__canvas"] > [data-part~="ui-asmc__state"]{right:auto;bottom:auto}
 }
 /* End fluid layout constraints */
 main [data-part~="ui-asmc__sum"] { margin-left: auto; }
 main [data-part~="ui-asmc__tiles"] { margin-left: auto; }
+
+/* Keep each diagram button anchored to its own coordinates when its state changes. */
+main [data-part~="ui-asmc__canvas"] > [data-part~="ui-asmc__count"],
+main [data-part~="ui-asmc__canvas"] > [data-part~="ui-asmc__state"]{right:auto;bottom:auto}
 
 /* Shared Pro interaction styles */
 main [data-filtered-out],main [hidden]{display:none!important}

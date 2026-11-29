@@ -172,90 +172,58 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 .p75{display:flex;box-sizing:border-box;min-width:0px;border-top:0px none rgba(255, 255, 255, 0.9);border-right:0px none rgba(255, 255, 255, 0.9);border-bottom:0px none rgba(255, 255, 255, 0.9);border-left:0px none rgba(255, 255, 255, 0.9);outline:rgba(255, 255, 255, 0.9) none 3px;color:rgba(255, 255, 255, 0.9);font-family:Inter, InterVariable, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;line-height:20px;flex-direction:column;row-gap:6px;column-gap:6px;transform-origin:151px 50px;}
 .p76{visibility:visible;display:block;width:100%;padding-top:6px;padding-right:10px;padding-bottom:6px;padding-left:10px;border-top:0px none rgba(255, 255, 255, 0.9);border-right:0px none rgba(255, 255, 255, 0.9);border-bottom:0px none rgba(255, 255, 255, 0.9);border-left:0px none rgba(255, 255, 255, 0.9);border-radius:7px;outline:rgba(255, 255, 255, 0.9) none 0px;box-shadow:rgba(255, 255, 255, 0.14) 0px 0px 0px 0.5px, rgba(0, 0, 0, 0.4) 0px 1px 2px 0px;background-color:rgb(28, 28, 30);color:rgba(255, 255, 255, 0.9);font-family:Inter, InterVariable, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;font-size:13px;font-weight:400;font-style:normal;line-height:20px;letter-spacing:normal;text-align:start;text-transform:none;white-space:pre-wrap;list-style:outside none disc;cursor:text;pointer-events:auto;transform-origin:151px 26px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;}
 .p77{box-sizing:border-box;min-width:0px;margin-top:0px;margin-bottom:0px;border-top:0px none rgba(255, 255, 255, 0.46);border-right:0px none rgba(255, 255, 255, 0.46);border-bottom:0px none rgba(255, 255, 255, 0.46);border-left:0px none rgba(255, 255, 255, 0.46);outline:rgba(255, 255, 255, 0.46) none 3px;color:rgba(255, 255, 255, 0.46);font-size:12px;line-height:16px;overflow-wrap:anywhere;flex-grow:1;flex-basis:0%;transform-origin:123.383px 0px;}
-main{display:block;min-height:100vh}main>[data-part="stage__look"]{height:auto;min-height:100vh;align-content:normal;box-sizing:border-box;}</style></head><body><main class="component-demo" aria-label="Form Field"></main>
+main{display:block;min-height:100vh}main>[data-part="stage__look"]{height:auto;min-height:100vh;align-content:normal;box-sizing:border-box;}main [data-part~="ui-fldc"]:not([data-invalid]) [inputmode="decimal"] {
+  box-shadow: 0 0 0 .5px rgba(110,110,115,.38);
+}
+main [data-part~="ui-fldc"]:has([inputmode="decimal"]):not([data-invalid]) [data-part~="ui-fldc__message"] { color: inherit; opacity: .65; }
+</style></head><body><main class="component-demo" aria-label="Form Field"></main>
 <template id="base-light"><div data-part="stage__look" class="p0"><div data-part="fld-demo" class="p1"><form novalidate="" data-part="fld-democ" class="p2"><div data-part="ui-fldc" class="p3"><div data-part="ui-fldc__head" class="p4"><label id="_r_d_-label" for="_r_d_-control" data-part="ui-fldc__label" class="p5">Agent name<span aria-hidden="true" data-part="ui-fldc__required" class="p6">*</span></label></div><input maxlength="40" id="_r_d_-control" aria-describedby="_r_d_-count" aria-required="true" required="" value="Release notes writer" data-part="fld-democ__input" class="p7"><div data-part="ui-fldc__foot" class="p8"><p id="_r_d_-message" dir="auto" data-part="ui-fldc__message" class="p9"></p><span id="_r_d_-count" data-part="ui-fldc__count" class="p10">20/40</span></div></div><div data-part="ui-fldc" class="p3"><div data-part="ui-fldc__head" class="p4"><label id="_r_e_-label" for="_r_e_-control" data-part="ui-fldc__label" class="p11">Model</label></div><select id="_r_e_-control" aria-describedby="_r_e_-message" data-part="fld-democ__input fld-democ__select" class="p12"><option selected="" class="p13">Claude Sonnet</option><option class="p13">Claude Opus</option><option class="p13">Claude Haiku</option></select><div data-part="ui-fldc__foot" class="p8"><p id="_r_e_-message" dir="auto" data-part="ui-fldc__message" class="p14">Opus thinks longer and costs more.</p></div></div><div data-invalid="true" data-part="ui-fldc" class="p3"><div data-part="ui-fldc__head" class="p4"><label id="_r_f_-label" for="_r_f_-control" data-part="ui-fldc__label" class="p15">Budget per run</label></div><input inputmode="decimal" id="_r_f_-control" aria-describedby="_r_f_-message" aria-invalid="true" value="140" data-part="fld-democ__input" class="p16"><div data-part="ui-fldc__foot" class="p8"><p id="_r_f_-message" dir="auto" aria-live="polite" data-part="ui-fldc__message" class="p17">Your plan allows up to $100 per run.</p></div></div><div data-part="ui-fldc" class="p18"><div data-part="ui-fldc__head" class="p4"><label id="_r_g_-label" for="_r_g_-control" data-part="ui-fldc__label" class="p19">Brief</label><span data-part="ui-fldc__optional" class="p20">Optional</span></div><textarea rows="2" maxlength="280" id="_r_g_-control" aria-describedby="_r_g_-count" value="Summarise merged pull requests for the changelog." data-part="fld-democ__input fld-democ__area" class="p21">Summarise merged pull requests for the changelog.</textarea><div data-part="ui-fldc__foot" class="p8"><p id="_r_g_-message" dir="auto" data-part="ui-fldc__message" class="p22"></p><span id="_r_g_-count" data-part="ui-fldc__count" class="p23">49/280</span></div></div></form></div></div></template>
 <template id="base-dark"><div data-part="stage__look" class="p24"><div data-part="fld-demo" class="p25"><form novalidate="" data-part="fld-democ" class="p26"><div data-part="ui-fldc" class="p27"><div data-part="ui-fldc__head" class="p28"><label id="_r_d_-label" for="_r_d_-control" data-part="ui-fldc__label" class="p29">Agent name<span aria-hidden="true" data-part="ui-fldc__required" class="p30">*</span></label></div><input maxlength="40" id="_r_d_-control" aria-describedby="_r_d_-count" aria-required="true" required="" value="Release notes writer" data-part="fld-democ__input" class="p31"><div data-part="ui-fldc__foot" class="p32"><p id="_r_d_-message" dir="auto" data-part="ui-fldc__message" class="p33"></p><span id="_r_d_-count" data-part="ui-fldc__count" class="p34">20/40</span></div></div><div data-part="ui-fldc" class="p27"><div data-part="ui-fldc__head" class="p28"><label id="_r_e_-label" for="_r_e_-control" data-part="ui-fldc__label" class="p35">Model</label></div><select id="_r_e_-control" aria-describedby="_r_e_-message" data-part="fld-democ__input fld-democ__select" class="p36"><option selected="" class="p37">Claude Sonnet</option><option class="p37">Claude Opus</option><option class="p37">Claude Haiku</option></select><div data-part="ui-fldc__foot" class="p32"><p id="_r_e_-message" dir="auto" data-part="ui-fldc__message" class="p38">Opus thinks longer and costs more.</p></div></div><div data-invalid="true" data-part="ui-fldc" class="p27"><div data-part="ui-fldc__head" class="p28"><label id="_r_f_-label" for="_r_f_-control" data-part="ui-fldc__label" class="p39">Budget per run</label></div><input inputmode="decimal" id="_r_f_-control" aria-describedby="_r_f_-message" aria-invalid="true" value="140" data-part="fld-democ__input" class="p40"><div data-part="ui-fldc__foot" class="p32"><p id="_r_f_-message" dir="auto" aria-live="polite" data-part="ui-fldc__message" class="p41">Your plan allows up to $100 per run.</p></div></div><div data-part="ui-fldc" class="p42"><div data-part="ui-fldc__head" class="p28"><label id="_r_g_-label" for="_r_g_-control" data-part="ui-fldc__label" class="p43">Brief</label><span data-part="ui-fldc__optional" class="p44">Optional</span></div><textarea rows="2" maxlength="280" id="_r_g_-control" aria-describedby="_r_g_-count" value="Summarise merged pull requests for the changelog." data-part="fld-democ__input fld-democ__area" class="p45">Summarise merged pull requests for the changelog.</textarea><div data-part="ui-fldc__foot" class="p32"><p id="_r_g_-message" dir="auto" data-part="ui-fldc__message" class="p46"></p><span id="_r_g_-count" data-part="ui-fldc__count" class="p47">49/280</span></div></div></form></div></div></template>
 <template id="mobile-light"><div data-part="stage__look" class="p48"><div data-part="fld-demo" class="p49"><form novalidate="" data-part="fld-democ" class="p50"><div data-part="ui-fldc" class="p51"><div data-part="ui-fldc__head" class="p52"><label id="_r_3_-label" for="_r_3_-control" data-part="ui-fldc__label" class="p5">Agent name<span aria-hidden="true" data-part="ui-fldc__required" class="p6">*</span></label></div><input maxlength="40" id="_r_3_-control" aria-describedby="_r_3_-count" aria-required="true" required="" value="Release notes writer" data-part="fld-democ__input" class="p53"><div data-part="ui-fldc__foot" class="p54"><p id="_r_3_-message" dir="auto" data-part="ui-fldc__message" class="p55"></p><span id="_r_3_-count" data-part="ui-fldc__count" class="p10">20/40</span></div></div><div data-part="ui-fldc" class="p51"><div data-part="ui-fldc__head" class="p52"><label id="_r_4_-label" for="_r_4_-control" data-part="ui-fldc__label" class="p11">Model</label></div><select id="_r_4_-control" aria-describedby="_r_4_-message" data-part="fld-democ__input fld-democ__select" class="p56"><option selected="" class="p13">Claude Sonnet</option><option class="p13">Claude Opus</option><option class="p13">Claude Haiku</option></select><div data-part="ui-fldc__foot" class="p54"><p id="_r_4_-message" dir="auto" data-part="ui-fldc__message" class="p57">Opus thinks longer and costs more.</p></div></div><div data-invalid="true" data-part="ui-fldc" class="p51"><div data-part="ui-fldc__head" class="p52"><label id="_r_5_-label" for="_r_5_-control" data-part="ui-fldc__label" class="p15">Budget per run</label></div><input inputmode="decimal" id="_r_5_-control" aria-describedby="_r_5_-message" aria-invalid="true" value="140" data-part="fld-democ__input" class="p58"><div data-part="ui-fldc__foot" class="p54"><p id="_r_5_-message" dir="auto" aria-live="polite" data-part="ui-fldc__message" class="p59">Your plan allows up to $100 per run.</p></div></div><div data-part="ui-fldc" class="p60"><div data-part="ui-fldc__head" class="p52"><label id="_r_6_-label" for="_r_6_-control" data-part="ui-fldc__label" class="p19">Brief</label><span data-part="ui-fldc__optional" class="p20">Optional</span></div><textarea rows="2" maxlength="280" id="_r_6_-control" aria-describedby="_r_6_-count" value="Summarise merged pull requests for the changelog." data-part="fld-democ__input fld-democ__area" class="p61">Summarise merged pull requests for the changelog.</textarea><div data-part="ui-fldc__foot" class="p54"><p id="_r_6_-message" dir="auto" data-part="ui-fldc__message" class="p62"></p><span id="_r_6_-count" data-part="ui-fldc__count" class="p23">49/280</span></div></div></form></div></div></template>
 <template id="mobile-dark"><div data-part="stage__look" class="p63"><div data-part="fld-demo" class="p64"><form novalidate="" data-part="fld-democ" class="p65"><div data-part="ui-fldc" class="p66"><div data-part="ui-fldc__head" class="p67"><label id="_r_3_-label" for="_r_3_-control" data-part="ui-fldc__label" class="p29">Agent name<span aria-hidden="true" data-part="ui-fldc__required" class="p30">*</span></label></div><input maxlength="40" id="_r_3_-control" aria-describedby="_r_3_-count" aria-required="true" required="" value="Release notes writer" data-part="fld-democ__input" class="p68"><div data-part="ui-fldc__foot" class="p69"><p id="_r_3_-message" dir="auto" data-part="ui-fldc__message" class="p70"></p><span id="_r_3_-count" data-part="ui-fldc__count" class="p34">20/40</span></div></div><div data-part="ui-fldc" class="p66"><div data-part="ui-fldc__head" class="p67"><label id="_r_4_-label" for="_r_4_-control" data-part="ui-fldc__label" class="p35">Model</label></div><select id="_r_4_-control" aria-describedby="_r_4_-message" data-part="fld-democ__input fld-democ__select" class="p71"><option selected="" class="p37">Claude Sonnet</option><option class="p37">Claude Opus</option><option class="p37">Claude Haiku</option></select><div data-part="ui-fldc__foot" class="p69"><p id="_r_4_-message" dir="auto" data-part="ui-fldc__message" class="p72">Opus thinks longer and costs more.</p></div></div><div data-invalid="true" data-part="ui-fldc" class="p66"><div data-part="ui-fldc__head" class="p67"><label id="_r_5_-label" for="_r_5_-control" data-part="ui-fldc__label" class="p39">Budget per run</label></div><input inputmode="decimal" id="_r_5_-control" aria-describedby="_r_5_-message" aria-invalid="true" value="140" data-part="fld-democ__input" class="p73"><div data-part="ui-fldc__foot" class="p69"><p id="_r_5_-message" dir="auto" aria-live="polite" data-part="ui-fldc__message" class="p74">Your plan allows up to $100 per run.</p></div></div><div data-part="ui-fldc" class="p75"><div data-part="ui-fldc__head" class="p67"><label id="_r_6_-label" for="_r_6_-control" data-part="ui-fldc__label" class="p43">Brief</label><span data-part="ui-fldc__optional" class="p44">Optional</span></div><textarea rows="2" maxlength="280" id="_r_6_-control" aria-describedby="_r_6_-count" value="Summarise merged pull requests for the changelog." data-part="fld-democ__input fld-democ__area" class="p76">Summarise merged pull requests for the changelog.</textarea><div data-part="ui-fldc__foot" class="p69"><p id="_r_6_-message" dir="auto" data-part="ui-fldc__message" class="p77"></p><span id="_r_6_-count" data-part="ui-fldc__count" class="p47">49/280</span></div></div></form></div></div></template>
 <script type="application/json" id="preview-settings">{"actions": [], "phases": 0}</script>
-<script>// The exported document contains only the local markup, styles, and preview states.
+<script>function installDemo(root) {
+  const fields = root.querySelectorAll('[data-part~="ui-fldc"]');
+  for (const field of fields) {
+    const count = field.querySelector('[data-part~="ui-fldc__count"]');
+    const input = field.querySelector('input, textarea');
+    if (count) {
+      input.addEventListener('input', () => {
+        count.textContent = input.value.length + '/' + input.maxLength;
+        count.toggleAttribute('data-full', input.value.length === input.maxLength);
+      });
+    }
+  }
+  const budget = root.querySelector('[inputmode="decimal"]');
+  const field = budget.closest('[data-part~="ui-fldc"]');
+  const message = field.querySelector('[data-part~="ui-fldc__message"]');
+  budget.addEventListener('input', () => {
+    const text = budget.value.trim(), value = Number(text);
+    let error = '';
+    if (!text) error = 'Enter an amount.';
+    else if (!Number.isFinite(value) || value < 0) error = 'Use a number, like 40.';
+    else if (value > 100) error = 'Your plan allows up to $100 per run.';
+    field.toggleAttribute('data-invalid', Boolean(error));
+    if (error) budget.setAttribute('aria-invalid', 'true'); else budget.removeAttribute('aria-invalid');
+    if (error) message.setAttribute('aria-live','polite'); else message.removeAttribute('aria-live');
+    message.textContent = error || "In US dollars – the run stops once it's spent.";
+  });
+}
+
+// Mount the matching example when the preview opens or crosses its compact breakpoint.
 (() => {
-  const settings = JSON.parse(document.getElementById('preview-settings').textContent);
   const stage = document.querySelector('main');
   const compact = matchMedia('(max-width:560px)');
   const theme = new URLSearchParams(location.search).get('theme') || document.documentElement.dataset.theme || 'light';
   document.documentElement.classList.toggle('dark', theme === 'dark');
-  let state = 'base';
-  let running = true;
-  const controls = 'button:not(:disabled),[role=button],[role=treeitem],[role=tab],[role=radio],[role=option],summary,[role=switch],[role=checkbox],input[type=checkbox],input[type=radio]';
-  function show(next) {
-    const prefix = next === 'base' && compact.matches ? 'mobile' : next;
-    const template = document.getElementById(prefix+'-'+theme) || document.getElementById(next+'-'+theme);
-    if (!template) return;
+  let cleanup;
+  function mount() {
+    cleanup?.();
+    const template = document.getElementById((compact.matches ? 'mobile-' : 'base-') + theme);
     stage.replaceChildren(template.content.cloneNode(true));
-    state = next;
+    cleanup = installDemo(stage.firstElementChild);
   }
-  function label(control) {
-    return (control.getAttribute('aria-label') || control.title || control.innerText || '').trim().slice(0,160);
-  }
-  function activate(event) {
-    const target=event.target.closest(controls);
-    if (!target) return;
-    running=false;
-    const key=label(target),index=[...stage.querySelectorAll(controls)].indexOf(target);
-    const match=settings.actions.find(a=>a.label===key&&a.index===index)||settings.actions.find(a=>a.label===key);
-    if(match && match.view!==state)show(match.view);
-    else if(state!=='base')show('base');
-    else return;
-    const replacement=[...stage.querySelectorAll(controls)].find(n=>label(n)===key);
-    replacement?.focus({preventScroll:true});
-  }
-  stage.addEventListener('click',activate);
-  if (settings.actions.some(action => action.hover)) {
-    const selector = '[data-part~="hvc-demo__link"]';
-    const cardSelector = '[data-part="ui-hvcc"]';
-    let closeTimer;
-    function closeCard() {
-      const card = stage.querySelector(cardSelector);
-      if (card) card.style.display = 'none';
-    }
-    function hover(event) {
-      const link = event.target.closest(selector);
-      clearTimeout(closeTimer);
-      if (!link) {
-        if (!event.target.closest(cardSelector)) closeTimer = setTimeout(closeCard, 120);
-        return;
-      }
-      const index = [...stage.querySelectorAll(selector)].indexOf(link);
-      const target = settings.actions.find(action => action.hover && action.index === index);
-      if (!target) return;
-      running = false;
-      if (state !== target.view) show(target.view);
-      const anchor = stage.querySelectorAll(selector)[index];
-      const card = stage.querySelector(cardSelector);
-      if (!card || !anchor) return;
-      card.style.display = 'block';
-      const rect = anchor.getBoundingClientRect();
-      Object.assign(card.style, {
-        position:'fixed', zIndex:'3', margin:'0', right:'auto', bottom:'auto',
-        top: (rect.bottom + 8 + card.offsetHeight <= innerHeight ? rect.bottom + 8 : Math.max(4, rect.top - card.offsetHeight - 8)) + 'px',
-        left: Math.max(4, Math.min(rect.left, innerWidth - card.offsetWidth - 4)) + 'px'
-      });
-      if (event.type === 'focusin' && document.activeElement !== anchor) anchor.focus();
-    }
-    stage.addEventListener('pointerover', hover);
-    stage.addEventListener('focusin', hover);
-    stage.addEventListener('pointerleave', closeCard);
-    document.addEventListener('keydown', event => {
-      if (event.key === 'Escape') requestAnimationFrame(closeCard);
-    });
-  }
-  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&state!=='base')show('base')});
-  stage.addEventListener('input',()=>running=false);
-  compact.addEventListener('change',()=>show('base'));
-  show('base');
-  if(settings.phases && !matchMedia('(prefers-reduced-motion: reduce)').matches){
-    let phase=0;setInterval(()=>{if(running&&!document.hidden){phase=(phase+1)%(settings.phases+1);show(phase?'phase'+phase:'base')}},3200);
-  }
+  compact.addEventListener('change', mount);
+  mount();
 })();
 </script></body></html>

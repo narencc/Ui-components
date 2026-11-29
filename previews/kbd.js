@@ -20,7 +20,7 @@
   }
   function activate(event) {
     const target=event.target.closest(controls);
-    if (!target) return;
+    if (!target || target.getAttribute('aria-pressed') === 'true') return;
     running=false;
     const key=label(target),index=[...stage.querySelectorAll(controls)].indexOf(target);
     const match=settings.actions.find(a=>a.label===key&&a.index===index)||settings.actions.find(a=>a.label===key);

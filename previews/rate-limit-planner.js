@@ -19,12 +19,22 @@ function componentParts(api, prefix) {
 
 function installNative(api){
   const {one,all,selector,enter}=componentParts(api,'ui-rlpc'),t=api.model.native.templates;
-  const initial=[['Inbox triage',150,46,35,65],['Lead research',300,82,60,90],['Report writer',570,74,55,100],['Code review',750,36,30,60]];
+  const initial=[['Inbox triage',120,46,45,70],['Lead research',300,82,60,90],['Report writer',570,74,55,100],['Code review',750,36,30,60]];
   let runs,selected,edit,drag,serial;
   const clock=x=>{const m=(Math.round(x)+360+1440)%1440;return String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0');};
   const clamp=(x,min,max)=>Math.min(max,Math.max(min,x));
-  function load(r,m){const age=m-r.start;return age<0?0:age<r.rise?r.peak*age/r.rise:r.peak*2**(-(age-r.rise)/r.half);}
-  function close(){one('editor')?.remove();edit=null;}
+  function load(r,m){
+    const age=m-r.start;
+    if(age<0)return 0;
+    if(age<r.rise)return r.peak*(1-Math.cos(Math.PI*age/r.rise))/2;
+    // Ease into the exponential tail so overlapping runs peak smoothly.
+    return r.peak*2**((28-Math.hypot(age-r.rise,28))/r.half);
+  }
+  function close(){
+    const editor=one('editor');
+    if(editor){const trigger=all('square',editor.closest(selector('lane'))).at(-1);trigger.ariaExpanded='false';editor.remove();trigger.focus({preventScroll:true});}
+    edit=null;
+  }
   function draw(){
     const list=one('lanes'),add=one('add-row')||one('add').parentElement.parentElement;
     all('lane').forEach(el=>{if(!runs.some(r=>r.id===el.dataset.run))el.remove();});
@@ -33,16 +43,16 @@ function installNative(api){
       if(!row){row=api.insert(t.lane,list);add.before(row);row.dataset.run=r.id;enter(row);}
       api.setAttributes(row,{'data-on':r.id===selected?'':null});one('name',row).textContent=r.name;one('at',row).textContent=i?clock(r.start):'Running';
       const bar=one('bar',row);bar.ariaLabel=r.name;bar.setAttribute('aria-valuenow',r.start);bar.setAttribute('aria-valuetext',r.name+' starts at '+clock(r.start)+', up to '+r.peak+'k tokens a minute');
-      bar.style.left=(100*r.start/1440)+'%';bar.style.width=(100*Math.min(1440-r.start,r.rise+r.half*3.4)/1440)+'%';one('bar-peak',row).textContent=r.peak+'k';
+      bar.style.left=(100*r.start/1440)+'%';bar.style.width=(100*Math.min(1440-r.start,r.rise+r.half*3.5)/1440)+'%';one('bar-peak',row).textContent=r.peak+'k';
       let tools=one('row-tools',row);if(i&&!tools)tools=api.insert(t.tools,one('slot',row));if(tools){all('square',tools).forEach((b,j)=>b.ariaLabel=(j?'Edit ':'Remove ')+r.name);}
     });
     const samples=[];let peak=0,peakAt=0,volume=0;const chosen=runs.find(r=>r.id===selected);
-    for(let m=0;m<=1440;m+=3){const val=runs.reduce((n,r)=>n+load(r,m),0);volume+=val*3;if(val>peak){peak=val;peakAt=m;}samples.push({m,val,sel:chosen?load(chosen,m):0});}
+    for(let m=0;m<=1440;m++){const val=runs.reduce((n,r)=>n+load(r,m),0);volume+=val;if(val>peak){peak=val;peakAt=m;}if(m%4===0)samples.push({m,val,sel:chosen?load(chosen,m):0});}
     const percent=Math.round(100*peak/120),state=percent>100?'over':percent>=80?'near':'ok';
     const badge=one('badge');badge.textContent=(state==='over'?'Over limit':state==='near'?'Close to limit':'Under limit')+' · peak '+percent+'%';api.setAttributes(badge,{'data-state':state});
     one('sub').textContent=runs.length+' runs · '+Math.round(volume/1000)+'M tokens · 120k / min';
     one('peak').textContent='Peak '+Math.round(peak)+'k · '+clock(peakAt);one('peak').style.left=(100*peakAt/1440)+'%';
-    const svg=one('svg'),w=Number(svg.getAttribute('width'))||548,h=131,scale=Math.max(132,peak*1.08);svg.setAttribute('viewBox','0 0 '+w+' '+h);
+    const svg=one('svg'),w=Number(svg.getAttribute('width'))||548,h=131,scale=Math.max(156,peak*1.12);svg.setAttribute('viewBox','0 0 '+w+' '+h);
     const path=key=>samples.map((s,i)=>(i?'L':'M')+(s.m/1440*w).toFixed(1)+' '+(h-h*s[key]/scale).toFixed(1)).join(' ');
     all('line',svg).forEach(line=>line.setAttribute('d',path(line.hasAttribute('data-sel')?'sel':'val')));
     svg.querySelectorAll('path[fill^="url"]').forEach(n=>{if(!n.closest('defs'))n.setAttribute('d',path('val')+' L '+w+' '+h+' H 0 Z');});
@@ -50,9 +60,10 @@ function installNative(api){
   }
   function select(r){selected=r.id;draw();}
   function open(r){
-    close();select(r);edit=r;const row=all('lane').find(el=>el.dataset.run===r.id),el=api.insert(t.editor,row);el.ariaLabel='Edit '+r.name;
+    close();select(r);edit=r;const row=all('lane').find(el=>el.dataset.run===r.id),el=api.insert(t.editor,one('slot',row));el.ariaLabel='Edit '+r.name;
     const inputs=[...el.querySelectorAll('input')];[r.name,clock(r.start),r.peak,r.rise,r.half].forEach((v,i)=>inputs[i].value=v);
-    Object.assign(el.style,{position:'relative',left:'auto',top:'auto',gridColumn:'1 / -1',width:'100%',zIndex:3});inputs[0].focus();enter(el);
+    const trigger=all('square',row).at(-1);trigger.ariaExpanded='true';
+    inputs[0].focus({preventScroll:true});enter(el);
   }
   function read(){
     if(!edit)return;const [name,at,peak,rise,half]=[...one('editor').querySelectorAll('input')].map(n=>n.value);
@@ -70,7 +81,7 @@ function installNative(api){
   api.stage.addEventListener('pointermove',e=>{if(!drag)return;const shift=(e.clientX-drag.x)/drag.width*1440;drag.r.start=clamp(Math.round((drag.start+shift)/15)*15,270,1380);draw();});
   api.stage.addEventListener('pointerup',()=>drag=null);api.stage.addEventListener('pointercancel',()=>drag=null);
   return {
-    mounted(){runs=initial.map(([name,start,peak,rise,half],i)=>({id:['inbox','research','report','review'][i],name,start,peak,rise,half}));const original=all('lane');if(original[0])runs[0].id=original[0].dataset.run;edit=drag=null;serial=0;selected=null;draw();},
+    mounted(){runs=initial.map(([name,start,peak,rise,half],i)=>({id:['inbox','research','report','review'][i],name,start,peak,rise,half}));const original=all('lane');if(original[0])runs[0].id=original[0].dataset.run;edit=drag=null;serial=0;selected=runs[1].id;draw();},
     click(e){const b=e.target.closest('button'),row=e.target.closest(selector('lane')),r=row&&runs.find(v=>v.id===row.dataset.run);if(!b)return;
       if(b===one('add')){close();const item={id:'run-'+(++serial),name:'New run',start:Math.min(1380,Math.max(...runs.map(x=>x.start))+135),peak:74,rise:40,half:80};runs.push(item);select(item);}
       else if(b===one('done')){read();close();}

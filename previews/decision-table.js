@@ -84,7 +84,19 @@ function installNative(api){
     step();
   }
   return {
-    mounted(){run(0,false);for(const [i,row] of rows().entries()){
+    mounted(){run(0,false);
+      // Closing a row tooltip on blur may move the history before the synthesized click arrives.
+      for (const [i,button] of all('hist-btn').entries()) {
+        let start;
+        button.addEventListener('touchstart',e=>{const t=e.touches[0];start=[t.clientX,t.clientY]},{passive:true});
+        button.addEventListener('touchcancel',()=>{start=null});
+        button.addEventListener('touchend',e=>{
+          const t=e.changedTouches[0];
+          if(start&&Math.hypot(t.clientX-start[0],t.clientY-start[1])<8){e.preventDefault();run(i,true);button.focus({preventScroll:true})}
+          start=null;
+        },{passive:false});
+      }
+      for(const [i,row] of rows().entries()){
       row.addEventListener('pointerenter',()=>inspect(i));row.addEventListener('pointerleave',hide);
       row.addEventListener('focus',()=>inspect(i));row.addEventListener('blur',hide);
     }},

@@ -1,10 +1,10 @@
 function installNative(api){
   const {one,all,selector,enter}=componentParts(api,'ui-agfc'),teams=api.model.native.data,t=api.model.native.templates;
   const decisions=new Map();
-  let team,active,started,timer,box;
+  let team,active,started,timer,box,unposition;
   const defs=name=>teams[team][name][0].split('\n');
   const status=name=>decisions.get(name)?.status||defs(name)[2];
-  function clear(){if(box)box.remove();box=null;active=null;all('sub').forEach(card=>card.ariaExpanded='false');}
+  function clear(){unposition?.();unposition=null;if(box)box.remove();box=null;active=null;all('sub').forEach(card=>card.ariaExpanded='false');}
   function summarize(){
     const sum=one('sum'),wait=!decisions.has('Writer');
     const needs=sum.querySelector('[data-kind="waiting"],[data-kind="needs"]');if(needs){needs.textContent=wait?'1 needs you':'';needs.hidden=!wait;}
@@ -48,10 +48,12 @@ function installNative(api){
   function details(name){
     const was=active;clear();if(was===name)return;
     active=name;const card=all('sub').find(el=>el.dataset.person===name),source=teams[team][name][1][0]||'Tasks\n0/0 done';card.ariaExpanded='true';
-    box=api.insert(t.pop,card.parentElement);box.ariaLabel='Tasks of '+name;card.after(box);
-    Object.assign(box.style,{position:'relative',inset:'auto',transform:'none',width:'100%',maxWidth:'100%',height:'auto',zIndex:2});
+    box=api.insert(t.pop,card);box.ariaLabel='Tasks of '+name;
+    box.style.width=(one('side')?312:card.offsetWidth)+'px';
     const lines=(source.split('Tasks\n').at(-1)||'').split('\n'),summary=lines.shift();
-    one('pop-head',box).textContent='Tasks   '+summary;const steps=one('steps',box);steps.replaceChildren();
+    const heading=one('pop-head',box);
+    heading.firstElementChild.textContent='Tasks';heading.lastElementChild.textContent=summary;
+    const steps=one('steps',box);steps.replaceChildren();
     for(let i=0;i<lines.length;){
       const name=lines[i++],state=lines[i++]||'',duration=state.endsWith(',')?lines[i++]:'';
       const item=api.insert(t.step,steps);one('step-title',item).textContent=name;const end=one('step-end',item),sr=one('sr',item);sr.textContent=state;end.replaceChildren(sr,document.createTextNode(duration||state));item.dataset.status=state.replace(',','').toLowerCase();
@@ -60,6 +62,7 @@ function installNative(api){
     if(!decisions.has(name)&&(state==='Needs you'||state==='Failed')){
       const ask=api.insert(state==='Failed'?t.failed:t.ask,box);box.prepend(ask);
     }
+    unposition=anchorPreviewPanel(box,card,{gap:6});
     enter(box);
   }
   function act(name,answer){
@@ -67,10 +70,11 @@ function installNative(api){
     selectTeam(team);
   }
   return {
-    mounted(){clearInterval(timer);decisions.clear();box=null;started=performance.now();selectTeam('Launch lead');timer=setInterval(summarize,650);},
+    mounted(){clearInterval(timer);decisions.clear();clear();started=performance.now();selectTeam('Launch lead');timer=setInterval(summarize,650);},
     click(e){const el=e.target.closest('button'),sub=e.target.closest(selector('sub'));
       if(el&&all('btn').includes(el)){act(active,el.textContent.trim());return true;}
       if(el&&all('main').includes(el)){const name=one('name',el).textContent;selectTeam(team===name?null:name);return true;}
+      if(box?.contains(e.target))return true;
       if(sub){details(sub.dataset.person);return true;}
       if(!e.target.closest(selector('pop')))clear();
     },

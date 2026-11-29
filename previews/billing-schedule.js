@@ -1,3 +1,55 @@
+// Position an open panel inside its own preview viewport, including after its contents change.
+function anchorPreviewPanel(panel, anchor, {align = 'start', side = 'bottom', gap = 4, point, measure = anchor, maxHeight = Infinity} = {}) {
+  const pad = 4;
+  const clamp = (n, min, max) => Math.max(min, Math.min(n, max));
+  const style = panel.style;
+  Object.assign(style, {position:'fixed', inset:'auto', margin:'0', transform:'none', boxSizing:'border-box',
+    maxWidth:'calc(100vw - 8px)', minWidth:'min(' + getComputedStyle(panel).minWidth.replace(/^auto$/, '0px') + ', calc(100vw - 8px))'});
+  if (panel.showPopover) {
+    panel.setAttribute('popover','manual');
+    panel.showPopover();
+  }
+  let frame;
+  function place() {
+    if (!panel.isConnected || !anchor.isConnected) return;
+    const r = measure.getBoundingClientRect(), width = panel.offsetWidth;
+    const left = point?.x ?? r.left, top = point?.y ?? r.top;
+    const right = point?.x ?? r.right, bottom = point?.y ?? r.bottom;
+    const above = top - gap - pad, below = innerHeight - bottom - gap - pad;
+    let x = align === 'end' ? right - width : align === 'center' ? (left + right - width) / 2 : left;
+    let y, available, placed;
+    if (side === 'right' && (innerWidth - right >= width + gap + pad || left >= width + gap + pad)) {
+      placed = innerWidth - right >= width + gap + pad ? 'right' : 'left';
+      x = placed === 'right' ? right + gap : left - gap - width;
+      available = innerHeight - pad * 2;
+      y = top;
+    } else {
+      const wanted = Math.min(maxHeight, Math.max(panel.offsetHeight, panel.scrollHeight));
+      const up = side === 'top' ? above >= wanted || above > below : below < wanted && above > below;
+      placed = up ? 'top' : 'bottom';
+      available = Math.max(1, up ? above : below);
+      style.maxHeight = Math.min(maxHeight, available) + 'px';
+      y = up ? top - gap - panel.offsetHeight : bottom + gap;
+    }
+    style.maxHeight = Math.min(maxHeight, available) + 'px';
+    style.overflowY = 'auto';
+    style.left = clamp(x, pad, innerWidth - width - pad) + 'px';
+    style.top = clamp(y, pad, innerHeight - panel.offsetHeight - pad) + 'px';
+    panel.dataset.side = placed;
+  }
+  function schedule() { cancelAnimationFrame(frame); frame = requestAnimationFrame(place); }
+  const observer = new ResizeObserver(schedule);
+  observer.observe(measure); observer.observe(panel);
+  window.addEventListener('resize', schedule);
+  window.addEventListener('scroll', schedule, true);
+  place();
+  return () => {
+    cancelAnimationFrame(frame); observer.disconnect();
+    window.removeEventListener('resize', schedule);
+    window.removeEventListener('scroll', schedule, true);
+  };
+}
+
 // Component parts keep their captured theme styles. Controllers own all mutable state.
 function componentParts(api, prefix) {
   const selector = name => '[data-part~="'+prefix+'__'+name+'"]';
@@ -24,7 +76,7 @@ function installNative(api) {
   const cycles={Once:0,Monthly:1,Quarterly:3,Yearly:12};
   const money=n=>n.toLocaleString('en-US',{style:'currency',currency:'USD'});
   const short=d=>d.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});
-  let duration=0,start,view,menu,trigger,kind,empty;
+  let duration=0,start,view,menu,trigger,kind,empty,unposition;
   const rows=()=>all('row').filter(r=>r.dataset.kind);
   const body=()=>one('rows-outer').firstElementChild;
   function total(){
@@ -59,7 +111,7 @@ function installNative(api) {
     const outer=one('rows-outer');outer.style.height=body().scrollHeight+'px';
   }
   function close(focus=false){
-    if(!menu)return;menu.remove();menu=null;trigger.setAttribute('aria-expanded','false');if(focus)trigger.focus();
+    if(!menu)return;unposition?.();menu.remove();menu=null;trigger.setAttribute('aria-expanded','false');if(focus)trigger.focus();
   }
   function calendar(){
     const y=view.getFullYear(),m=view.getMonth(),base=new Date(y,m,1),offset=(base.getDay()+6)%7;
@@ -75,17 +127,19 @@ function installNative(api) {
   function show(button,type){
     const again=trigger===button&&menu;close();if(again)return;
     trigger=button;kind=type;menu=api.insert(templates[type],button.parentElement);
+    menu.dataset.menu=type;
     button.setAttribute('aria-expanded','true');Object.assign(menu.style,{visibility:'visible',opacity:'1',pointerEvents:'auto',zIndex:'10'});
     if(type==='calendar'){view=new Date(start);calendar();}
     else for(const option of menu.querySelectorAll('[role=option]')){
       api.setAttributes(option,{'aria-selected':String(type!=='products'&&option.textContent.trim()===button.textContent.trim())});
     }
+    unposition=anchorPreviewPanel(menu,button,{align:menu.dataset.align || 'start'});
     enter(menu);
   }
   function add(template){
     empty?.remove();empty=null;const row=api.insert(templates[template],body());
     // Keep discounts and minimum commitments after all product lines.
-    const later=rows().find(r=>r!==row&&(r.dataset.kind==='minimum'||template.startsWith('product')&&r.dataset.kind==='discount'));
+    const later=template.startsWith('product') && rows().find(r=>r!==row&&r.dataset.kind!=='product');
     if(later)later.before(row);enter(row);total();resize();
   }
   function option(b){

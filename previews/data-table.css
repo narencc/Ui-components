@@ -445,6 +445,7 @@ main [data-part~="ui-dtc__th"] > [data-part~="ui-dtc__sort"]{margin-left:auto}
 main [data-part~="ui-dtc__select"] > [data-part~="ui-dtc__check"]{margin-left:auto;margin-right:auto}
 }
 /* End fluid layout constraints */
+[data-part~="ui-dtc__morph"] {height:auto!important} [data-part~="ui-dtc__name-text"]:has(input) {flex:1;min-width:0} [data-part~="ui-dtc__name-text"] input {max-width:100%;width:100%;min-width:0;box-sizing:border-box}
 /* Shared Pro interaction styles */
 main [data-filtered-out],main [hidden]{display:none!important}
 main [data-local-range], main tr[data-local-selected]>td{background-color:color-mix(in srgb,#4c83e6 12%,transparent)}

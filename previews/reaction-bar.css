@@ -87,4 +87,14 @@ html{color-scheme:light;background:#fafafa}html.dark{background:#202022;color-sc
 .p85{box-sizing:border-box;border-top:0px none rgba(0, 96, 226, 0.765);border-right:0px none rgba(0, 96, 226, 0.765);border-bottom:0px none rgba(0, 96, 226, 0.765);border-left:0px none rgba(0, 96, 226, 0.765);outline:rgba(0, 96, 226, 0.765) none 2.30769px;}
 .p86{display:flex;box-sizing:border-box;max-width:100%;border-top:0px none rgba(255, 255, 255, 0.62);border-right:0px none rgba(255, 255, 255, 0.62);border-bottom:0px none rgba(255, 255, 255, 0.62);border-left:0px none rgba(255, 255, 255, 0.62);outline:rgba(255, 255, 255, 0.62) none 2.30769px;color:rgba(255, 255, 255, 0.62);font-family:Inter, InterVariable, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;font-weight:500;line-height:20px;align-items:center;flex-wrap:wrap;row-gap:4px;column-gap:4px;transform-origin:111.448px 13.9964px;}
 .p87{box-sizing:border-box;border-top:0px none rgb(79, 176, 254);border-right:0px none rgb(79, 176, 254);border-bottom:0px none rgb(79, 176, 254);border-left:0px none rgb(79, 176, 254);outline:rgb(79, 176, 254) none 2.30769px;}
-main{display:block;min-height:100vh}main>[data-part="stage__look"]{height:auto;min-height:100vh;align-content:normal;box-sizing:border-box;}@media(min-width:561px){[data-part="ui-rbc"]{zoom:1.3}}
+main{display:block;min-height:100vh}main>[data-part="stage__look"]{height:auto;min-height:100vh;align-content:normal;box-sizing:border-box;}@media(min-width:561px){[data-part="ui-rbc"]{zoom:1.3}}main [data-part~="ui-rbc__btn"] { width:auto; }
+main [data-part~="ui-rbc__count"], main [data-part~="ui-rbc__digits"] { width:auto; min-width:0; }
+main [data-part~="ui-rbc__btn"][aria-pressed=true] {
+  color:rgba(0,96,226,.765); background-color:rgba(0,96,226,.05); box-shadow:inset 0 0 0 .5px rgba(0,96,226,.35);
+}
+.dark main [data-part~="ui-rbc__btn"][aria-pressed=true] {
+  color:#4fb0fe; background-color:rgba(77,141,255,.14); box-shadow:inset 0 0 0 .5px rgba(77,141,255,.4);
+}
+main [data-part~="ui-rbc__btn"][aria-pressed=true] :is(span,svg,path) { color:inherit; }
+main [data-part~="ui-rbc__btn"][aria-pressed=true] svg path { stroke:currentColor; }
+main [data-part~="ui-rbc__btn"][aria-pressed=true] [data-part~="ui-rbc__fill"] { fill:currentColor; }

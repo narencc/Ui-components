@@ -50,7 +50,12 @@ function installChatComposer(api){
     const width=Math.min(i===0?body.clientWidth:i===1?468:260,body.clientWidth);
     Object.assign(menu.style,{display:'block',visibility:'visible',opacity:'1',pointerEvents:'auto',transform:'none',width:width+'px',maxHeight:'min(50vh,350px)',overflowY:'auto',zIndex:20});
     const left=i===0?0:Math.max(0,Math.min(body.clientWidth-width,(button.left-container.left)/scale));
-    Object.assign(menu.style,{left:left+'px',top:((button.top-container.top)/scale-menu.offsetHeight-6)+'px'});
+    const above=(button.top-6)/scale, below=(innerHeight-button.bottom-6)/scale;
+    const opensAbove=menu.offsetHeight+6<=above || above>=below;
+    const available=Math.max(48,(opensAbove?above:below)-6);
+    menu.style.maxHeight=Math.min(350,available)+'px';
+    const top=opensAbove?(button.top-container.top)/scale-menu.offsetHeight-6:(button.bottom-container.top)/scale+6;
+    Object.assign(menu.style,{left:left+'px',top:top+'px'});
     const panel=one('menu-panel',menu);panel.focus({preventScroll:true});highlight(Math.max(0,options().findIndex(opt=>opt.getAttribute('aria-selected')==='true')));enter(menu);
   }
   function pick(opt){
@@ -135,6 +140,11 @@ function installNative(api) {
   let index,waiting,small,choice,drafts;
   const message=text=>api.stage.querySelector('[data-part="dc-demo__text"]').textContent=text;
   const items=()=>[...one('box').querySelectorAll('[role=option]')];
+  function updateSend(field) {
+    const send=one('send'),disabled=!field.value.trim();
+    api.setAttributes(send,{'aria-disabled':String(disabled),tabindex:disabled?'-1':'0'});
+    send.disabled=disabled;
+  }
   function refresh(){
     const inner=one('inner');inner.replaceChildren();if(!waiting.length)return;
     const box=api.insert(small?t.mini:t.full,inner),id=waiting[index];
@@ -146,7 +156,7 @@ function installNative(api) {
     if(id===2)api.insert(t.facts,body);
     const opts=api.insert([t.rows,t.tiles,t.approve][id],body);opts.setAttribute('aria-labelledby',q.id);
     const own=api.insert(t['own'+id],body),field=one('input',own);
-    field.ariaLabel='Something else: '+questions[id];field.value=drafts[id]||'';one('send',own).disabled=!field.value.trim();
+    field.ariaLabel='Something else: '+questions[id];field.value=drafts[id]||'';updateSend(field);
     items().forEach((node,i)=>{node.tabIndex=i===choice?0:-1;api.setAttributes(node,{'aria-selected':String(i===choice)});});
     enter(body);
   }
@@ -171,7 +181,7 @@ function installNative(api) {
       else return;return true;
     },
     pointerover(e){composer.pointerover(e);},
-    input(e){if(e.target===one('input')){drafts[waiting[index]]=e.target.value;one('send').disabled=!e.target.value.trim();}},
+    input(e){if(e.target===one('input')){drafts[waiting[index]]=e.target.value;updateSend(e.target);}},
     keydown(e){
       if(composer.keydown(e))return true;
       if(!waiting.length||small||e.metaKey||e.ctrlKey||e.altKey)return;

@@ -40,7 +40,7 @@ function installNative(api) {
         one('item-label',el).textContent=item[0];
         const meta=one('item-meta',el)||api.insert(['span',{p:'ui-prc__item-meta'}],el);meta.textContent=item[1];
       });
-      if(request.count>request.items.length)api.insert(['span',{p:'ui-prc__more'},'37 more'],one('preview',root));
+      if(request.count>request.items.length)api.insert(['button',{type:'button',p:'ui-prc__more','aria-expanded':'false'},'37 more'],one('preview',root));
       if(index===2){
         all('scope',root).find(el=>el.dataset.scope==='always')?.remove();
         api.insert(['span',{p:'ui-prc__hint'},"Destructive actions can't be allowed for always"],one('answer',root));
@@ -93,7 +93,18 @@ function installNative(api) {
     click(e){
       const button=e.target.closest('button');if(!button)return;
       const record=[...cards.values()].find(r=>r.root.contains(button));if(!record)return;
-      if(button.dataset.scope){if(button.dataset.scope===record.scope)return true;stopDemo();choose(record,button.dataset.scope);}
+      if(button===one('more',record.root)){
+        stopDemo();
+        const expanded=button.getAttribute('aria-expanded')==='true';
+        const list=one('item',record.root).parentElement;
+        list.querySelectorAll('[data-extra-recipient]').forEach(el=>el.remove());
+        if(!expanded)for(let i=record.request.items.length+1;i<=record.request.count;i++){
+          const row=one('item',record.root).cloneNode(true);row.dataset.extraRecipient='';
+          one('item-label',row).textContent='customer'+i+'@example.com';one('item-meta',row)?.remove();list.append(row);
+        }
+        button.ariaExpanded=String(!expanded);button.textContent=expanded?'37 more':'Show less';
+      }
+      else if(button.dataset.scope){if(button.dataset.scope===record.scope)return true;stopDemo();choose(record,button.dataset.scope);}
       else if(button===one('ghost',record.root)){stopDemo();restore(record);}
       else if(all('btn',record.root).includes(button)){stopDemo();decide(record,button.contains(one('btn-label',record.root)),true);}
       return true;

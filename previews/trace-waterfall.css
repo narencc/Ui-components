@@ -609,7 +609,7 @@ main [data-part~="ui-trwc__chev"] > svg{transition:transform 0.24s cubic-bezier(
 /* End Clean preview motion */
 /* Fluid layout constraints */
 @media(min-width:561px){
-main [data-part~="ui-trwc__track"] > [data-part~="ui-trwc__tag"]{bottom:auto}
+main [data-part~="ui-trwc__track"] > [data-part~="ui-trwc__tag"]{right:auto;bottom:auto;width:max-content;max-width:100%}
 main [data-part~="ui-trwc__body"] > [data-part~="ui-trwc__rows"],
 main [data-part~="ui-trwc__card"] > [data-part~="ui-trwc__body"],
 main [data-part~="ui-trwc__row"] > [data-part~="ui-trwc__track"]{left:auto;right:auto;top:auto;bottom:auto}

@@ -449,6 +449,9 @@ main [data-part~="ui-cbxc__pill"]{transition:transform 0.09s ease-out, height 0.
 main [data-part~="ui-cbxc__glyph"]:nth-child(1){transition:transform 0.26s cubic-bezier(0.22, 1, 0.36, 1)}
 }
 /* End Clean preview motion */
+
+main [data-part="ui-cbxc__field-inner"]{min-width:0}
+@media(max-width:560px){main [data-part="ui-cbxc__chips"] [data-part="ui-cbxc__chip-x"]{width:26px;height:26px;flex:none}main [data-part="ui-cbxc__chips"] [data-part="ui-cbxc__chip-body"]{height:32px}}
 /* Shared Pro interaction styles */
 main [data-filtered-out],main [hidden]{display:none!important}
 main [data-local-range], main tr[data-local-selected]>td{background-color:color-mix(in srgb,#4c83e6 12%,transparent)}

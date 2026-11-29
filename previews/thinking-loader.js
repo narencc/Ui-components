@@ -1,80 +1,50 @@
-// The exported document contains only the local markup, styles, and preview states.
+function installDemo(root) {
+  const part = name => '[data-part~="ui-tlc__' + name + '"]';
+  const status = root.querySelector('[role=status]'), text = status.querySelector(part('text'));
+  const theme = document.documentElement.classList.contains('dark') ? 'dark' : 'light';
+  const sample = state => document.getElementById(state + '-' + theme).content.querySelector('[role=status]');
+  const waiting = sample('base'), finished = sample('phase3');
+  const phases = ['Thinking','Searching the web','Reading 12 sources','Comparing pricing','Writing response','Thought for 10s'];
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  let timer;
+  function paint(index) {
+    if (!root.isConnected) return;
+    const done = index === phases.length - 1, example = done ? finished : waiting;
+    status.toggleAttribute('data-done',done);
+    if (index === 0 || done) {
+      const icon = status.querySelector(part('icon'));
+      icon.replaceChildren(...example.querySelector(part('icon')).cloneNode(true).childNodes);
+      icon.querySelectorAll('line').forEach((ray,i) => ray.style.animationDelay = (i - 8) * 100 + 'ms');
+    }
+    const previous = text.lastElementChild;
+    const next = example.querySelector(part('label')).cloneNode(true);
+    next.title = next.dataset.text = next.textContent = phases[index];
+    text.append(next);
+    text.style.width = Math.ceil(next.getBoundingClientRect().width + 1) + 'px';
+    if (previous && index && !reduced.matches) {
+      previous.setAttribute('aria-hidden','true');
+      previous.animate([{opacity:1,transform:'translateY(0)'},{opacity:0,transform:'translateY(-6px)'}],{duration:320,fill:'forwards'}).finished.then(()=>previous.remove());
+      next.animate([{opacity:0,transform:'translateY(6px)'},{opacity:1,transform:'none'}],{duration:460,easing:'ease-out'});
+    } else previous?.remove();
+    timer = setTimeout(() => paint((index + 1) % phases.length), done ? 2600 : 2000);
+  }
+  paint(0);
+  return () => clearTimeout(timer);
+}
+
+// Mount the matching example when the preview opens or crosses its compact breakpoint.
 (() => {
-  const settings = JSON.parse(document.getElementById('preview-settings').textContent);
   const stage = document.querySelector('main');
   const compact = matchMedia('(max-width:560px)');
   const theme = new URLSearchParams(location.search).get('theme') || document.documentElement.dataset.theme || 'light';
   document.documentElement.classList.toggle('dark', theme === 'dark');
-  let state = 'base';
-  let running = true;
-  const controls = 'button:not(:disabled),[role=button],[role=treeitem],[role=tab],[role=radio],[role=option],summary,[role=switch],[role=checkbox],input[type=checkbox],input[type=radio]';
-  function show(next) {
-    const prefix = next === 'base' && compact.matches ? 'mobile' : next;
-    const template = document.getElementById(prefix+'-'+theme) || document.getElementById(next+'-'+theme);
-    if (!template) return;
+  let cleanup;
+  function mount() {
+    cleanup?.();
+    const template = document.getElementById((compact.matches ? 'mobile-' : 'base-') + theme);
     stage.replaceChildren(template.content.cloneNode(true));
-    state = next;
+    cleanup = installDemo(stage.firstElementChild);
   }
-  function label(control) {
-    return (control.getAttribute('aria-label') || control.title || control.innerText || '').trim().slice(0,160);
-  }
-  function activate(event) {
-    const target=event.target.closest(controls);
-    if (!target) return;
-    running=false;
-    const key=label(target),index=[...stage.querySelectorAll(controls)].indexOf(target);
-    const match=settings.actions.find(a=>a.label===key&&a.index===index)||settings.actions.find(a=>a.label===key);
-    if(match && match.view!==state)show(match.view);
-    else if(state!=='base')show('base');
-    else return;
-    const replacement=[...stage.querySelectorAll(controls)].find(n=>label(n)===key);
-    replacement?.focus({preventScroll:true});
-  }
-  stage.addEventListener('click',activate);
-  if (settings.actions.some(action => action.hover)) {
-    const selector = '[data-part~="hvc-demo__link"]';
-    const cardSelector = '[data-part="ui-hvcc"]';
-    let closeTimer;
-    function closeCard() {
-      const card = stage.querySelector(cardSelector);
-      if (card) card.style.display = 'none';
-    }
-    function hover(event) {
-      const link = event.target.closest(selector);
-      clearTimeout(closeTimer);
-      if (!link) {
-        if (!event.target.closest(cardSelector)) closeTimer = setTimeout(closeCard, 120);
-        return;
-      }
-      const index = [...stage.querySelectorAll(selector)].indexOf(link);
-      const target = settings.actions.find(action => action.hover && action.index === index);
-      if (!target) return;
-      running = false;
-      if (state !== target.view) show(target.view);
-      const anchor = stage.querySelectorAll(selector)[index];
-      const card = stage.querySelector(cardSelector);
-      if (!card || !anchor) return;
-      card.style.display = 'block';
-      const rect = anchor.getBoundingClientRect();
-      Object.assign(card.style, {
-        position:'fixed', zIndex:'3', margin:'0', right:'auto', bottom:'auto',
-        top: (rect.bottom + 8 + card.offsetHeight <= innerHeight ? rect.bottom + 8 : Math.max(4, rect.top - card.offsetHeight - 8)) + 'px',
-        left: Math.max(4, Math.min(rect.left, innerWidth - card.offsetWidth - 4)) + 'px'
-      });
-      if (event.type === 'focusin' && document.activeElement !== anchor) anchor.focus();
-    }
-    stage.addEventListener('pointerover', hover);
-    stage.addEventListener('focusin', hover);
-    stage.addEventListener('pointerleave', closeCard);
-    document.addEventListener('keydown', event => {
-      if (event.key === 'Escape') requestAnimationFrame(closeCard);
-    });
-  }
-  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&state!=='base')show('base')});
-  stage.addEventListener('input',()=>running=false);
-  compact.addEventListener('change',()=>show('base'));
-  show('base');
-  if(settings.phases && !matchMedia('(prefers-reduced-motion: reduce)').matches){
-    let phase=0;setInterval(()=>{if(running&&!document.hidden){phase=(phase+1)%(settings.phases+1);show(phase?'phase'+phase:'base')}},3200);
-  }
+  compact.addEventListener('change', mount);
+  mount();
 })();

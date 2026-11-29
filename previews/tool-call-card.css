@@ -280,3 +280,12 @@ main [data-part~="ui-tclc__body"] { display: grid; grid-template-rows: 1fr; opac
 main [data-part~="ui-tclc__body"][inert] { grid-template-rows: 0fr; opacity: 0; }
 main [data-part~="ui-tclc__clip"] { min-height: 0; overflow: hidden; }
 main [data-part~="ui-tclc__section"]:has([aria-expanded="true"]) [data-part~="ui-tclc__code"] { max-height: none; height: auto; }
+main [data-part~="ui-tclc__section"]:has([aria-expanded="true"]) pre[data-part~="ui-tclc__code"] {
+  max-height: 640px; overflow: auto; overscroll-behavior: contain;
+}
+main [data-part~="ui-tclc__copy"][data-copied] [data-part~="ui-tclc__copy-icon"] { opacity: 0; }
+main [data-part~="ui-tclc__copy"][data-copied] [data-part~="ui-tclc__copy-done"] { opacity: 1; transform: none; }
+
+@media (max-width: 560px) {
+  main [data-part~="ui-tclc-group__head"] { margin-inline-start: 0; }
+}

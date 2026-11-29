@@ -34,7 +34,7 @@ function installNative(api){
       const bar=rail?.firstElementChild;if(bar)bar.style.width=(i===active?ratio*100:rec.done?100:0)+'%';
       b.ariaLabel=names[i]+', step '+(i+1)+' of 5: '+state[0].toUpperCase()+state.slice(1)+', '+one('step-model',b).title+'. '+rec.note;
     });
-    all('count').forEach((b,i)=>{one('count-n',b).textContent=counts[i]+'×';});
+    all('count').forEach((b,i)=>{one('count-n',b).textContent=counts[i]+'×';b.toggleAttribute('data-never',!counts[i]);b.ariaLabel=b.ariaLabel.split(',')[0]+', '+(counts[i]?counts[i]+'×':'never');if(counts[i])b.style.pointerEvents='auto';});
     all('art').forEach((b,i)=>{
       const who=i<3?2:i===3?1:4,ready=infos[who].completed>0,sub=one('art-step',b);
       const label=ready?(i<3?'Screenshot':'Log'):'Pending';sub.textContent=label+' · '+names[who];
@@ -56,13 +56,18 @@ function installNative(api){
   }
   return {
     mounted(){
+      // The state palette also contains coordinates for other diagram nodes.
+      for (const part of ['count', 'step']) for (const node of all(part)) {
+        const position=getComputedStyle(node);
+        if(position.position==='absolute'){node.style.left=position.left;node.style.top=position.top;}
+      }
       clearInterval(timer);dialog.close();pinned=null;active=iteration=0;spent=total=0;started=performance.now();counts=[0,0,0];
       infos=names.map((_,i)=>({visits:i?0:1,sec:0,tokens:0,done:false,completed:0,note:i?'Waiting for its turn':activity[0]}));
       draw(started);timer=setInterval(()=>draw(performance.now()),100);
     },
     click(e){
       const b=e.target.closest('button');if(!b)return;
-      const key=all('step').includes(b)?one('step-name',b).textContent:all('count').includes(b)?one('count-label',b).textContent:all('art').includes(b)?one('art-title',b).textContent:null;
+      const key=all('step').includes(b)?one('step-name',b).textContent:all('count').includes(b)?b.ariaLabel.split(':')[0]:all('art').includes(b)?one('art-title',b).textContent:null;
       if(!key||t[key]===undefined)return;
       pinned=key;dialog.open(b,t[key]);updateCard();return true;
     }

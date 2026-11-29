@@ -293,6 +293,27 @@ function init(el) {
   sync();
 }
 
+  const clear = root.querySelector('[aria-label="Clear"]');
+  clear.closest('.ui-tf').dataset.clearable = '';
+  root.querySelector('[aria-label="Show password"]').dataset.action = 'reveal';
+  root.querySelector('[aria-label="Copy"]').dataset.action = 'copy';
+  const fields = root.querySelectorAll('.ui-tf__input');
+  function validate(field, invalid, text) {
+    const group = field.closest('.ui-tf');
+    group.toggleAttribute('data-invalid', invalid);
+    if (invalid) field.setAttribute('aria-invalid', 'true'); else field.removeAttribute('aria-invalid');
+    group.querySelector('.ui-tf__message').textContent = text;
+  }
+  const slug = fields[1], email = fields[2];
+  slug.addEventListener('input', () => {
+    const invalid = Boolean(slug.value) && !/^[a-z0-9-]+$/.test(slug.value);
+    validate(slug, invalid, invalid ? 'Only lowercase letters, numbers and dashes.' : 'Lowercase letters, numbers and dashes.');
+  });
+  email.addEventListener('input', () => {
+    const invalid = Boolean(email.value) && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value);
+    validate(email, invalid, invalid ? 'Enter a full email, like maya@acme.com' : 'Invoices go here.');
+  });
+
 root.querySelectorAll(".ui-tf").forEach(init);
 
 })(stage.firstElementChild);

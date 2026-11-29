@@ -6,6 +6,9 @@ function installNative(api) {
   const spans = api.model.native.data, templates = api.model.native.templates;
   const total = Math.max(...spans.map(span => span.until));
   const nodes = new Map(), folded = new Set();
+  // Each trace axis leaves room for the live duration and advances to the next labeled range.
+  const traceAxes = [[10000,2000],[15000,3000],[20000,5000],[30000,10000],
+    [45000,10000],[60000,15000],[90000,20000],[120000,30000]];
   const compact = n => n >= 100000 ? Math.round(n / 1000) + 'k' : n >= 1000 ? (n / 1000).toFixed(1) + 'k' : String(Math.round(n));
   const dollars = n => n ? '$' + n.toFixed(2) : '$0';
   const millis = n => n >= 60000 ? Math.floor(n / 60000) + 'm ' + Math.round(n % 60000 / 1000) + 's' : n >= 10000 ? Math.round(n / 1000) + 's' : n >= 1000 ? (n / 1000).toFixed(1) + 's' : Math.floor(n) + 'ms';
@@ -24,7 +27,7 @@ function installNative(api) {
     const row = nodes.get(i)?.row;
     if (!row) return;
     const span = spans[i];
-    const box = api.insert(templates.detail, cost ? nodes.get(i).wrap : one('body'));
+    const box = api.insert(templates.detail, cost ? row.parentElement : one('body'));
     box.ariaLabel = span.name + ' details';
     const sections = sectionText(span.detail);
     if (cost) {
@@ -99,9 +102,16 @@ function installNative(api) {
       }
       if (progress*s.cost>maxCost) {best=i; maxCost=progress*s.cost;}
     });
-    const range = cost ? (mode==='cost' ? Math.max(.1,Math.ceil(spent*10)/10) : Math.max(10000,Math.ceil((input+output)/25000)*25000)) : Math.max(10000,Math.ceil(now/10000)*10000);
-    const step = cost ? (mode==='cost' ? range>.3 ? .2 : .05 : range>50000 ? 50000 : 10000) : range>60000 ? 30000 : range>25000 ? 10000 : 2000;
-    const ticks=[]; for(let n=0;n<=range+1e-8;n+=step)ticks.push(n);
+    let range, step;
+    if (cost) {
+      range = mode==='cost' ? Math.max(.1,Math.ceil(spent*10)/10) : Math.max(10000,Math.ceil((input+output)/25000)*25000);
+      step = mode==='cost' ? (range>.3 ? .2 : .05) : (range>50000 ? 50000 : 10000);
+    } else {
+      const needed=now*1.2;
+      [range,step] = traceAxes.find(([limit]) => needed<=limit) || [Math.ceil(needed/30000)*30000,30000];
+    }
+    const ticks=[];
+    for(let n=0;cost ? n<=range+1e-8 : n<range;n+=step)ticks.push(n);
     scale(range,root,ticks,cost ? mode==='cost' ? dollars : compact : n => n===0?'0s':millis(n).replace(/ 0s$/,''));
     root.style.setProperty('--'+prefix+'-at',now);
     const empty=one('empty');if(empty)empty.hidden=now>=spans[0].at;
@@ -142,7 +152,14 @@ function installNative(api) {
       }else{
         const label=progress===1?s.text||s.label.split(', ').at(-1):millis(now-s.at);
         all('amount',row).forEach(n=>n.textContent=label);
-        const tag=one('tag',row);if(tag)tag.style.left=Math.min(98,100*(offset+length)/range)+'%';
+        const tag=one('tag',row);
+        if(tag && tag.offsetWidth){
+          const trackWidth=tag.parentElement.clientWidth;
+          const end=trackWidth*(offset+length)/range;
+          const inside=end+2+tag.offsetWidth>trackWidth;
+          tag.dataset.side=inside?'inside':'after';
+          tag.style.left=Math.max(0,inside ? end-tag.offsetWidth-2 : end+2)+'px';
+        }
       }
     });
     if(cost){

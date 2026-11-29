@@ -1209,7 +1209,6 @@ function installNative(api){
     if(icon)one('pin-mark',pin).replaceChildren(icon.cloneNode(true));
     one('note-head',pin).firstElementChild.textContent=name;
     const messageNode=document.createElement('span');messageNode.dataset.messageBody='';messageNode.textContent=message;one('note-text',pin).replaceChildren(messageNode);
-    for(const reply of active().replies[id]||[])one('note-text',pin).append(document.createElement('br'),reply);
     const hit=one('pin-hit',pin);hit.ariaLabel='Comment from '+name+': '+message;hit.ariaExpanded='false';hit.tabIndex=0;
     one('reply',pin).ariaLabel='Reply to '+name;
     const auto=id!=='coder';pin.toggleAttribute('data-open',auto);hit.ariaExpanded=String(auto);
@@ -1429,7 +1428,8 @@ function installNative(api){
   function draw(){
     const now=performance.now();
     elapsed=Math.max(0,(now-start)/1000-(view==='Doc'?.1:0));
-    if(elapsed>=14.4&&!one('pop')&&!active().edited&&following===null&&!document.activeElement?.matches(selector('reply'))){
+    const readingComment = all('pin').some(pin => pin.hasAttribute('data-open') && !pin.dataset.autoUntil);
+    if(elapsed>=14.4&&!one('pop')&&!readingComment&&!active().edited&&following===null&&!document.activeElement?.matches(selector('reply'))){
       select(view);return;
     }
     updateSpending(now);
@@ -1525,7 +1525,7 @@ function installNative(api){
   function select(next){
     const changed=view&&view!==next;
     clearTimeout(closeTimer);one('pop')?.remove();view=next;following=null;painted=new Set();start=performance.now();
-    session={costs:config().names.map(()=>0),billedTick:0,accepted:new Set(),rejected:new Set(),resolved:new Set(),replies:{}};
+    session={costs:config().names.map(()=>0),billedTick:0,accepted:new Set(),rejected:new Set(),resolved:new Set()};
     const text=api.replace(one('text'),t.doc);
     if(next==='Table'){text.replaceChildren();api.insert(t.tableTitle,text);api.insert(t.table,text);}
     const faces=all('face').filter(el=>el.matches('button'));
@@ -1549,7 +1549,13 @@ function installNative(api){
       const anchor=e.target.closest('[data-sug]');
       if(anchor)showSuggestion(anchor);
       else if(e.target.closest(selector('pop')))clearTimeout(closeTimer);
-      else if(one('pop')){clearTimeout(closeTimer);closeTimer=setTimeout(()=>{if(!one('pop')?.contains(document.activeElement))one('pop')?.remove();},160);}
+      else if(one('pop')){
+        clearTimeout(closeTimer);
+        closeTimer=setTimeout(()=>{
+          const pop=one('pop'), focus=document.activeElement;
+          if(pop && !pop.contains(focus) && focus?.closest('[data-sug]')?.dataset.sug!==pop.dataset.suggestion)pop.remove();
+        },160);
+      }
     },
     click(e){
       for(const pin of all('pin')){
@@ -1576,7 +1582,13 @@ function installNative(api){
         const pin=e.target.closest(selector('pin'));
         if(pin){delete pin.dataset.autoUntil;expand(pin,false);one('pin-hit',pin).focus();e.preventDefault();return true;}
       }
-      if(e.target.matches(selector('reply'))&&e.key==='Enter'&&e.target.value.trim()){const pin=e.target.closest(selector('pin')),v=e.target.value.trim();active().edited=true;(active().replies[pin.dataset.comment]||=[]).push(v);one('note-text',pin).append(document.createElement('br'),v);e.target.value='';e.preventDefault();return true;}
+      if(e.target.matches(selector('reply')) && e.key==='Enter' && e.target.value.trim()){
+        // Submitting clears the composer. The pinned card continues to show the original comment.
+        active().edited=true;
+        e.target.value='';
+        e.preventDefault();
+        return true;
+      }
       if(all('tab').includes(e.target)&&['ArrowLeft','ArrowRight'].includes(e.key)){select(view==='Doc'?'Table':'Doc');all('tab').find(b=>b.ariaSelected==='true').focus();e.preventDefault();return true;}}
   };
 }

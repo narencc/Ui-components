@@ -1019,12 +1019,14 @@ main [data-part~="ui-asmc__track"] > [data-part~="ui-asmc__canvas"]{left:auto;ri
 main [data-part~="ui-asmc__card-top"] > [data-part~="ui-asmc__card-close"],
 main [data-part~="ui-asmc__head"] > [data-part~="ui-asmc__sum"],
 main [data-part~="ui-asmc__state-bottom"] > [data-part~="ui-asmc__tiles"]{margin-left:auto}
-main [data-part~="ui-asmc__canvas"] > [data-part~="ui-asmc__count"],
-main [data-part~="ui-asmc__canvas"] > [data-part~="ui-asmc__state"]{right:auto;bottom:auto}
 }
 /* End fluid layout constraints */
 main [data-part~="ui-asmc__sum"] { margin-left: auto; }
 main [data-part~="ui-asmc__tiles"] { margin-left: auto; }
+
+/* Keep each diagram button anchored to its own coordinates when its state changes. */
+main [data-part~="ui-asmc__canvas"] > [data-part~="ui-asmc__count"],
+main [data-part~="ui-asmc__canvas"] > [data-part~="ui-asmc__state"]{right:auto;bottom:auto}
 
 /* Shared Pro interaction styles */
 main [data-filtered-out],main [hidden]{display:none!important}
@@ -1173,6 +1175,11 @@ function installNative(api){
   function select(button,key){pinned=key;const el=dialog.open(button,t[key]);if(el)details();else pinned=null;}
   return {
     mounted(){
+      // The state palette also contains coordinates for other diagram nodes.
+      for (const part of ['state', 'count']) for (const node of all(part)) {
+        const position=getComputedStyle(node);
+        if(position.position==='absolute'){node.style.left=position.left;node.style.top=position.top;}
+      }
       clearTimeout(timer);dialog.close();pinned=null;names=all('state').map(b=>one('state-name',b).textContent);
       edges=all('count').map(b=>{
         const label=b.ariaLabel,split=label.indexOf(': '),route=label.slice(split+2,label.lastIndexOf(', ')).split(' to ');

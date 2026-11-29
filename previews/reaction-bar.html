@@ -182,7 +182,18 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 .p85{box-sizing:border-box;border-top:0px none rgba(0, 96, 226, 0.765);border-right:0px none rgba(0, 96, 226, 0.765);border-bottom:0px none rgba(0, 96, 226, 0.765);border-left:0px none rgba(0, 96, 226, 0.765);outline:rgba(0, 96, 226, 0.765) none 2.30769px;}
 .p86{display:flex;box-sizing:border-box;max-width:100%;border-top:0px none rgba(255, 255, 255, 0.62);border-right:0px none rgba(255, 255, 255, 0.62);border-bottom:0px none rgba(255, 255, 255, 0.62);border-left:0px none rgba(255, 255, 255, 0.62);outline:rgba(255, 255, 255, 0.62) none 2.30769px;color:rgba(255, 255, 255, 0.62);font-family:Inter, InterVariable, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;font-weight:500;line-height:20px;align-items:center;flex-wrap:wrap;row-gap:4px;column-gap:4px;transform-origin:111.448px 13.9964px;}
 .p87{box-sizing:border-box;border-top:0px none rgb(79, 176, 254);border-right:0px none rgb(79, 176, 254);border-bottom:0px none rgb(79, 176, 254);border-left:0px none rgb(79, 176, 254);outline:rgb(79, 176, 254) none 2.30769px;}
-main{display:block;min-height:100vh}main>[data-part="stage__look"]{height:auto;min-height:100vh;align-content:normal;box-sizing:border-box;}@media(min-width:561px){[data-part="ui-rbc"]{zoom:1.3}}</style></head><body><main class="component-demo" aria-label="Reaction Bar"></main>
+main{display:block;min-height:100vh}main>[data-part="stage__look"]{height:auto;min-height:100vh;align-content:normal;box-sizing:border-box;}@media(min-width:561px){[data-part="ui-rbc"]{zoom:1.3}}main [data-part~="ui-rbc__btn"] { width:auto; }
+main [data-part~="ui-rbc__count"], main [data-part~="ui-rbc__digits"] { width:auto; min-width:0; }
+main [data-part~="ui-rbc__btn"][aria-pressed=true] {
+  color:rgba(0,96,226,.765); background-color:rgba(0,96,226,.05); box-shadow:inset 0 0 0 .5px rgba(0,96,226,.35);
+}
+.dark main [data-part~="ui-rbc__btn"][aria-pressed=true] {
+  color:#4fb0fe; background-color:rgba(77,141,255,.14); box-shadow:inset 0 0 0 .5px rgba(77,141,255,.4);
+}
+main [data-part~="ui-rbc__btn"][aria-pressed=true] :is(span,svg,path) { color:inherit; }
+main [data-part~="ui-rbc__btn"][aria-pressed=true] svg path { stroke:currentColor; }
+main [data-part~="ui-rbc__btn"][aria-pressed=true] [data-part~="ui-rbc__fill"] { fill:currentColor; }
+</style></head><body><main class="component-demo" aria-label="Reaction Bar"></main>
 <template id="base-light"><div data-part="stage__look" class="p0"><div data-part="reaction-demo" class="p1"><div role="group" aria-label="Reactions" data-part="ui-rbc" class="p2"><button type="button" data-kind="like" aria-pressed="false" aria-label="Like, 128 likes" data-part="ui-rbc__btn" class="p3"><span data-part="ui-rbc__icon" class="p4"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="p5"><path d="M19.46 4c-2.68-1.65-5.02-.99-6.43.07-.57.43-.86.65-1.03.65s-.46-.22-1.03-.65C9.56 3.01 7.22 2.35 4.54 4 1.02 6.15.22 13.27 8.34 19.28 9.89 20.43 10.66 21 12 21s2.11-.57 3.66-1.72C23.78 13.27 22.98 6.15 19.46 4Z" data-part="ui-rbc__fill" class="p6"></path></svg></span><span aria-hidden="true" data-smooth="" data-part="ui-rbc__count" class="p7"><span data-part="ui-rbc__digits" class="p8"><span data-part="ui-rbc__digit" class="p9">1</span><span data-part="ui-rbc__digit" class="p9">2</span><span data-part="ui-rbc__digit" class="p9">8</span></span></span></button><button type="button" data-kind="comment" aria-pressed="false" aria-label="Comment, 24 comments" data-part="ui-rbc__btn" class="p10"><span data-part="ui-rbc__icon" class="p4"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="p5"><path d="M12 21.5c5.52 0 10-4.25 10-9.5S17.52 2.5 12 2.5 2 6.75 2 12c0 1.36.3 2.65.84 3.82.15.31.2.66.1 1l-.6 2.23a1.08 1.08 0 0 0 1.6 1.59l2.22-.6c.34-.09.69-.04 1 .1 1.17.55 2.46.86 4.84.86Z" data-part="ui-rbc__fill" class="p6"></path></svg></span><span aria-hidden="true" data-smooth="" data-part="ui-rbc__count" class="p11"><span data-part="ui-rbc__digits" class="p12"><span data-part="ui-rbc__digit" class="p9">2</span><span data-part="ui-rbc__digit" class="p9">4</span></span></span></button><button type="button" data-kind="repost" aria-pressed="false" aria-label="Repost, 9 reposts" data-part="ui-rbc__btn" class="p13"><span data-part="ui-rbc__icon" class="p4"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="p5"><path d="M16.5 3.5 19 6l-2.5 2.5" class="p14"></path><path d="M19 6H8a4 4 0 0 0-4 4v1" class="p14"></path><path d="M7.5 20.5 5 18l2.5-2.5" class="p14"></path><path d="M5 18h11a4 4 0 0 0 4-4v-1" class="p14"></path></svg></span><span aria-hidden="true" data-smooth="" data-part="ui-rbc__count" class="p15"><span data-part="ui-rbc__digits" class="p16"><span data-part="ui-rbc__digit" class="p9">9</span></span></span></button><button type="button" data-kind="share" aria-pressed="false" aria-label="Share" data-part="ui-rbc__btn" class="p17"><span data-part="ui-rbc__icon" class="p4"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="p5"><path d="M21 3 10.5 13.5" class="p14"></path><path d="M21 3 14.6 20.6a.5.5 0 0 1-.93.05L10.5 13.5 3.35 10.33a.5.5 0 0 1 .05-.93Z" class="p14"></path></svg></span><span aria-hidden="true" data-smooth="" data-part="ui-rbc__count" class="p18"><span data-part="ui-rbc__digits" class="p19"></span></span></button></div></div></div></template>
 <template id="base-dark"><div data-part="stage__look" class="p20"><div data-part="reaction-demo" class="p21"><div role="group" aria-label="Reactions" data-part="ui-rbc" class="p22"><button type="button" data-kind="like" aria-pressed="false" aria-label="Like, 128 likes" data-part="ui-rbc__btn" class="p23"><span data-part="ui-rbc__icon" class="p24"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="p25"><path d="M19.46 4c-2.68-1.65-5.02-.99-6.43.07-.57.43-.86.65-1.03.65s-.46-.22-1.03-.65C9.56 3.01 7.22 2.35 4.54 4 1.02 6.15.22 13.27 8.34 19.28 9.89 20.43 10.66 21 12 21s2.11-.57 3.66-1.72C23.78 13.27 22.98 6.15 19.46 4Z" data-part="ui-rbc__fill" class="p26"></path></svg></span><span aria-hidden="true" data-smooth="" data-part="ui-rbc__count" class="p27"><span data-part="ui-rbc__digits" class="p28"><span data-part="ui-rbc__digit" class="p29">1</span><span data-part="ui-rbc__digit" class="p29">2</span><span data-part="ui-rbc__digit" class="p29">8</span></span></span></button><button type="button" data-kind="comment" aria-pressed="false" aria-label="Comment, 24 comments" data-part="ui-rbc__btn" class="p30"><span data-part="ui-rbc__icon" class="p24"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="p25"><path d="M12 21.5c5.52 0 10-4.25 10-9.5S17.52 2.5 12 2.5 2 6.75 2 12c0 1.36.3 2.65.84 3.82.15.31.2.66.1 1l-.6 2.23a1.08 1.08 0 0 0 1.6 1.59l2.22-.6c.34-.09.69-.04 1 .1 1.17.55 2.46.86 4.84.86Z" data-part="ui-rbc__fill" class="p26"></path></svg></span><span aria-hidden="true" data-smooth="" data-part="ui-rbc__count" class="p31"><span data-part="ui-rbc__digits" class="p32"><span data-part="ui-rbc__digit" class="p29">2</span><span data-part="ui-rbc__digit" class="p29">4</span></span></span></button><button type="button" data-kind="repost" aria-pressed="false" aria-label="Repost, 9 reposts" data-part="ui-rbc__btn" class="p33"><span data-part="ui-rbc__icon" class="p24"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="p25"><path d="M16.5 3.5 19 6l-2.5 2.5" class="p34"></path><path d="M19 6H8a4 4 0 0 0-4 4v1" class="p34"></path><path d="M7.5 20.5 5 18l2.5-2.5" class="p34"></path><path d="M5 18h11a4 4 0 0 0 4-4v-1" class="p34"></path></svg></span><span aria-hidden="true" data-smooth="" data-part="ui-rbc__count" class="p35"><span data-part="ui-rbc__digits" class="p36"><span data-part="ui-rbc__digit" class="p29">9</span></span></span></button><button type="button" data-kind="share" aria-pressed="false" aria-label="Share" data-part="ui-rbc__btn" class="p37"><span data-part="ui-rbc__icon" class="p24"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="p25"><path d="M21 3 10.5 13.5" class="p34"></path><path d="M21 3 14.6 20.6a.5.5 0 0 1-.93.05L10.5 13.5 3.35 10.33a.5.5 0 0 1 .05-.93Z" class="p34"></path></svg></span><span aria-hidden="true" data-smooth="" data-part="ui-rbc__count" class="p38"><span data-part="ui-rbc__digits" class="p39"></span></span></button></div></div></div></template>
 <template id="mobile-light"><div data-part="stage__look" class="p40"><div data-part="reaction-demo" class="p41"><div role="group" aria-label="Reactions" data-part="ui-rbc" class="p2"><button type="button" data-kind="like" aria-pressed="false" aria-label="Like, 128 likes" data-part="ui-rbc__btn" class="p3"><span data-part="ui-rbc__icon" class="p4"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="p5"><path d="M19.46 4c-2.68-1.65-5.02-.99-6.43.07-.57.43-.86.65-1.03.65s-.46-.22-1.03-.65C9.56 3.01 7.22 2.35 4.54 4 1.02 6.15.22 13.27 8.34 19.28 9.89 20.43 10.66 21 12 21s2.11-.57 3.66-1.72C23.78 13.27 22.98 6.15 19.46 4Z" data-part="ui-rbc__fill" class="p6"></path></svg></span><span aria-hidden="true" data-smooth="" data-part="ui-rbc__count" class="p7"><span data-part="ui-rbc__digits" class="p8"><span data-part="ui-rbc__digit" class="p9">1</span><span data-part="ui-rbc__digit" class="p9">2</span><span data-part="ui-rbc__digit" class="p9">8</span></span></span></button><button type="button" data-kind="comment" aria-pressed="false" aria-label="Comment, 24 comments" data-part="ui-rbc__btn" class="p10"><span data-part="ui-rbc__icon" class="p4"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="p5"><path d="M12 21.5c5.52 0 10-4.25 10-9.5S17.52 2.5 12 2.5 2 6.75 2 12c0 1.36.3 2.65.84 3.82.15.31.2.66.1 1l-.6 2.23a1.08 1.08 0 0 0 1.6 1.59l2.22-.6c.34-.09.69-.04 1 .1 1.17.55 2.46.86 4.84.86Z" data-part="ui-rbc__fill" class="p6"></path></svg></span><span aria-hidden="true" data-smooth="" data-part="ui-rbc__count" class="p11"><span data-part="ui-rbc__digits" class="p12"><span data-part="ui-rbc__digit" class="p9">2</span><span data-part="ui-rbc__digit" class="p9">4</span></span></span></button><button type="button" data-kind="repost" aria-pressed="false" aria-label="Repost, 9 reposts" data-part="ui-rbc__btn" class="p13"><span data-part="ui-rbc__icon" class="p4"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="p5"><path d="M16.5 3.5 19 6l-2.5 2.5" class="p14"></path><path d="M19 6H8a4 4 0 0 0-4 4v1" class="p14"></path><path d="M7.5 20.5 5 18l2.5-2.5" class="p14"></path><path d="M5 18h11a4 4 0 0 0 4-4v-1" class="p14"></path></svg></span><span aria-hidden="true" data-smooth="" data-part="ui-rbc__count" class="p15"><span data-part="ui-rbc__digits" class="p16"><span data-part="ui-rbc__digit" class="p9">9</span></span></span></button><button type="button" data-kind="share" aria-pressed="false" aria-label="Share" data-part="ui-rbc__btn" class="p17"><span data-part="ui-rbc__icon" class="p4"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="p5"><path d="M21 3 10.5 13.5" class="p14"></path><path d="M21 3 14.6 20.6a.5.5 0 0 1-.93.05L10.5 13.5 3.35 10.33a.5.5 0 0 1 .05-.93Z" class="p14"></path></svg></span><span aria-hidden="true" data-smooth="" data-part="ui-rbc__count" class="p18"><span data-part="ui-rbc__digits" class="p19"></span></span></button></div></div></div></template>
@@ -194,84 +205,40 @@ main{display:block;min-height:100vh}main>[data-part="stage__look"]{height:auto;m
 <template id="active2-light"><div data-part="stage__look" class="p0"><div data-part="reaction-demo" class="p1"><div role="group" aria-label="Reactions" data-part="ui-rbc" class="p84"><button type="button" data-kind="like" aria-pressed="false" aria-label="Like, 128 likes" data-part="ui-rbc__btn" class="p74"><span data-part="ui-rbc__icon" class="p4"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="p5"><path d="M19.46 4c-2.68-1.65-5.02-.99-6.43.07-.57.43-.86.65-1.03.65s-.46-.22-1.03-.65C9.56 3.01 7.22 2.35 4.54 4 1.02 6.15.22 13.27 8.34 19.28 9.89 20.43 10.66 21 12 21s2.11-.57 3.66-1.72C23.78 13.27 22.98 6.15 19.46 4Z" data-part="ui-rbc__fill" class="p6"></path></svg></span><span aria-hidden="true" data-smooth="" data-part="ui-rbc__count" class="p7"><span data-part="ui-rbc__digits" class="p75"><span data-part="ui-rbc__digit" class="p54">1</span><span data-part="ui-rbc__digit" class="p54">2</span><span data-part="ui-rbc__digit" class="p54">8</span></span></span></button><button type="button" data-kind="comment" aria-pressed="false" aria-label="Comment, 24 comments" data-part="ui-rbc__btn" class="p52"><span data-part="ui-rbc__icon" class="p4"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="p5"><path d="M12 21.5c5.52 0 10-4.25 10-9.5S17.52 2.5 12 2.5 2 6.75 2 12c0 1.36.3 2.65.84 3.82.15.31.2.66.1 1l-.6 2.23a1.08 1.08 0 0 0 1.6 1.59l2.22-.6c.34-.09.69-.04 1 .1 1.17.55 2.46.86 4.84.86Z" data-part="ui-rbc__fill" class="p6"></path></svg></span><span aria-hidden="true" data-smooth="" data-part="ui-rbc__count" class="p11"><span data-part="ui-rbc__digits" class="p53"><span data-part="ui-rbc__digit" class="p54">2</span><span data-part="ui-rbc__digit" class="p54">4</span></span></span></button><button type="button" data-kind="repost" aria-pressed="true" aria-label="Repost, 10 reposts" data-part="ui-rbc__btn" class="p76"><span data-pop="true" data-part="ui-rbc__icon" class="p46"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="p47"><path d="M16.5 3.5 19 6l-2.5 2.5" class="p85"></path><path d="M19 6H8a4 4 0 0 0-4 4v1" class="p85"></path><path d="M7.5 20.5 5 18l2.5-2.5" class="p85"></path><path d="M5 18h11a4 4 0 0 0 4-4v-1" class="p85"></path></svg></span><span aria-hidden="true" data-smooth="" data-part="ui-rbc__count" class="p77"><span data-part="ui-rbc__digits" class="p78"><span data-part="ui-rbc__digit" class="p51">1</span><span data-part="ui-rbc__digit" class="p51">0</span></span></span></button><button type="button" data-kind="share" aria-pressed="false" aria-label="Share" data-part="ui-rbc__btn" class="p57"><span data-part="ui-rbc__icon" class="p4"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="p5"><path d="M21 3 10.5 13.5" class="p14"></path><path d="M21 3 14.6 20.6a.5.5 0 0 1-.93.05L10.5 13.5 3.35 10.33a.5.5 0 0 1 .05-.93Z" class="p14"></path></svg></span><span aria-hidden="true" data-smooth="" data-part="ui-rbc__count" class="p18"><span data-part="ui-rbc__digits" class="p58"></span></span></button></div></div></div></template>
 <template id="active2-dark"><div data-part="stage__look" class="p20"><div data-part="reaction-demo" class="p21"><div role="group" aria-label="Reactions" data-part="ui-rbc" class="p86"><button type="button" data-kind="like" aria-pressed="false" aria-label="Like, 128 likes" data-part="ui-rbc__btn" class="p79"><span data-part="ui-rbc__icon" class="p24"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="p25"><path d="M19.46 4c-2.68-1.65-5.02-.99-6.43.07-.57.43-.86.65-1.03.65s-.46-.22-1.03-.65C9.56 3.01 7.22 2.35 4.54 4 1.02 6.15.22 13.27 8.34 19.28 9.89 20.43 10.66 21 12 21s2.11-.57 3.66-1.72C23.78 13.27 22.98 6.15 19.46 4Z" data-part="ui-rbc__fill" class="p26"></path></svg></span><span aria-hidden="true" data-smooth="" data-part="ui-rbc__count" class="p27"><span data-part="ui-rbc__digits" class="p80"><span data-part="ui-rbc__digit" class="p69">1</span><span data-part="ui-rbc__digit" class="p69">2</span><span data-part="ui-rbc__digit" class="p69">8</span></span></span></button><button type="button" data-kind="comment" aria-pressed="false" aria-label="Comment, 24 comments" data-part="ui-rbc__btn" class="p67"><span data-part="ui-rbc__icon" class="p24"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="p25"><path d="M12 21.5c5.52 0 10-4.25 10-9.5S17.52 2.5 12 2.5 2 6.75 2 12c0 1.36.3 2.65.84 3.82.15.31.2.66.1 1l-.6 2.23a1.08 1.08 0 0 0 1.6 1.59l2.22-.6c.34-.09.69-.04 1 .1 1.17.55 2.46.86 4.84.86Z" data-part="ui-rbc__fill" class="p26"></path></svg></span><span aria-hidden="true" data-smooth="" data-part="ui-rbc__count" class="p31"><span data-part="ui-rbc__digits" class="p68"><span data-part="ui-rbc__digit" class="p69">2</span><span data-part="ui-rbc__digit" class="p69">4</span></span></span></button><button type="button" data-kind="repost" aria-pressed="true" aria-label="Repost, 10 reposts" data-part="ui-rbc__btn" class="p81"><span data-pop="true" data-part="ui-rbc__icon" class="p61"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="p62"><path d="M16.5 3.5 19 6l-2.5 2.5" class="p87"></path><path d="M19 6H8a4 4 0 0 0-4 4v1" class="p87"></path><path d="M7.5 20.5 5 18l2.5-2.5" class="p87"></path><path d="M5 18h11a4 4 0 0 0 4-4v-1" class="p87"></path></svg></span><span aria-hidden="true" data-smooth="" data-part="ui-rbc__count" class="p82"><span data-part="ui-rbc__digits" class="p83"><span data-part="ui-rbc__digit" class="p66">1</span><span data-part="ui-rbc__digit" class="p66">0</span></span></span></button><button type="button" data-kind="share" aria-pressed="false" aria-label="Share" data-part="ui-rbc__btn" class="p72"><span data-part="ui-rbc__icon" class="p24"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="p25"><path d="M21 3 10.5 13.5" class="p34"></path><path d="M21 3 14.6 20.6a.5.5 0 0 1-.93.05L10.5 13.5 3.35 10.33a.5.5 0 0 1 .05-.93Z" class="p34"></path></svg></span><span aria-hidden="true" data-smooth="" data-part="ui-rbc__count" class="p38"><span data-part="ui-rbc__digits" class="p73"></span></span></button></div></div></div></template>
 <script type="application/json" id="preview-settings">{"actions": [{"index": 0, "label": "Like, 128 likes", "visible": true, "open": false, "view": "active0"}, {"index": 1, "label": "Comment, 24 comments", "visible": true, "open": false, "view": "active1"}, {"index": 2, "label": "Repost, 9 reposts", "visible": true, "open": false, "view": "active2"}], "phases": 0}</script>
-<script>// The exported document contains only the local markup, styles, and preview states.
+<script>function installDemo(root) {
+  const nouns={like:'like',comment:'comment',repost:'repost',share:'share'};
+  const digit=root.querySelector('[data-part~="ui-rbc__digit"]').cloneNode(false);
+  root.addEventListener('click',event=>{
+    const button=event.target.closest('button[data-kind]');
+    if(!button)return;
+    const [verb,number]=button.ariaLabel.split(', '), active=button.getAttribute('aria-pressed')==='false';
+    const count=Math.max(0,(parseInt(number,10)||0)+(active?1:-1));
+    button.setAttribute('aria-pressed',String(active));
+    button.ariaLabel=verb+(count?', '+count+' '+nouns[button.dataset.kind]+(count===1?'':'s'):'');
+    const digits=button.querySelector('[data-part~="ui-rbc__digits"]');
+    const characters=count?String(count):'';
+    digits.replaceChildren(...Array.from(characters,char=>{
+      const node=digit.cloneNode(false); node.textContent=char; return node;
+    }));
+    if(!matchMedia('(prefers-reduced-motion: reduce)').matches)
+      button.firstElementChild.animate([{transform:'scale(.86)'},{transform:'scale(1.14)'},{transform:'none'}],{duration:230});
+  });
+}
+
+// Mount the matching example when the preview opens or crosses its compact breakpoint.
 (() => {
-  const settings = JSON.parse(document.getElementById('preview-settings').textContent);
   const stage = document.querySelector('main');
   const compact = matchMedia('(max-width:560px)');
   const theme = new URLSearchParams(location.search).get('theme') || document.documentElement.dataset.theme || 'light';
   document.documentElement.classList.toggle('dark', theme === 'dark');
-  let state = 'base';
-  let running = true;
-  const controls = 'button:not(:disabled),[role=button],[role=treeitem],[role=tab],[role=radio],[role=option],summary,[role=switch],[role=checkbox],input[type=checkbox],input[type=radio]';
-  function show(next) {
-    const prefix = next === 'base' && compact.matches ? 'mobile' : next;
-    const template = document.getElementById(prefix+'-'+theme) || document.getElementById(next+'-'+theme);
-    if (!template) return;
+  let cleanup;
+  function mount() {
+    cleanup?.();
+    const template = document.getElementById((compact.matches ? 'mobile-' : 'base-') + theme);
     stage.replaceChildren(template.content.cloneNode(true));
-    state = next;
+    cleanup = installDemo(stage.firstElementChild);
   }
-  function label(control) {
-    return (control.getAttribute('aria-label') || control.title || control.innerText || '').trim().slice(0,160);
-  }
-  function activate(event) {
-    const target=event.target.closest(controls);
-    if (!target) return;
-    running=false;
-    const key=label(target),index=[...stage.querySelectorAll(controls)].indexOf(target);
-    const match=settings.actions.find(a=>a.label===key&&a.index===index)||settings.actions.find(a=>a.label===key);
-    if(match && match.view!==state)show(match.view);
-    else if(state!=='base')show('base');
-    else return;
-    const replacement=[...stage.querySelectorAll(controls)].find(n=>label(n)===key);
-    replacement?.focus({preventScroll:true});
-  }
-  stage.addEventListener('click',activate);
-  if (settings.actions.some(action => action.hover)) {
-    const selector = '[data-part~="hvc-demo__link"]';
-    const cardSelector = '[data-part="ui-hvcc"]';
-    let closeTimer;
-    function closeCard() {
-      const card = stage.querySelector(cardSelector);
-      if (card) card.style.display = 'none';
-    }
-    function hover(event) {
-      const link = event.target.closest(selector);
-      clearTimeout(closeTimer);
-      if (!link) {
-        if (!event.target.closest(cardSelector)) closeTimer = setTimeout(closeCard, 120);
-        return;
-      }
-      const index = [...stage.querySelectorAll(selector)].indexOf(link);
-      const target = settings.actions.find(action => action.hover && action.index === index);
-      if (!target) return;
-      running = false;
-      if (state !== target.view) show(target.view);
-      const anchor = stage.querySelectorAll(selector)[index];
-      const card = stage.querySelector(cardSelector);
-      if (!card || !anchor) return;
-      card.style.display = 'block';
-      const rect = anchor.getBoundingClientRect();
-      Object.assign(card.style, {
-        position:'fixed', zIndex:'3', margin:'0', right:'auto', bottom:'auto',
-        top: (rect.bottom + 8 + card.offsetHeight <= innerHeight ? rect.bottom + 8 : Math.max(4, rect.top - card.offsetHeight - 8)) + 'px',
-        left: Math.max(4, Math.min(rect.left, innerWidth - card.offsetWidth - 4)) + 'px'
-      });
-      if (event.type === 'focusin' && document.activeElement !== anchor) anchor.focus();
-    }
-    stage.addEventListener('pointerover', hover);
-    stage.addEventListener('focusin', hover);
-    stage.addEventListener('pointerleave', closeCard);
-    document.addEventListener('keydown', event => {
-      if (event.key === 'Escape') requestAnimationFrame(closeCard);
-    });
-  }
-  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&state!=='base')show('base')});
-  stage.addEventListener('input',()=>running=false);
-  compact.addEventListener('change',()=>show('base'));
-  show('base');
-  if(settings.phases && !matchMedia('(prefers-reduced-motion: reduce)').matches){
-    let phase=0;setInterval(()=>{if(running&&!document.hidden){phase=(phase+1)%(settings.phases+1);show(phase?'phase'+phase:'base')}},3200);
-  }
+  compact.addEventListener('change', mount);
+  mount();
 })();
 </script></body></html>

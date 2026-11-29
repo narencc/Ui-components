@@ -816,7 +816,15 @@ main [data-part~="ui-mdpc"][data-open] [data-part~="ui-mdpc__pop"]{visibility:vi
   return {
     mounted(){
       api.pause();release();close();filter=null;ghost=false;
-      for (const slot of all('slot')) if (slot.dataset.gone === 'true') slot.remove();
+      // Compact previews can start partway through auto-scheduling. Restore moved jobs to their queue slots.
+      const available=stage.querySelector('[data-card][data-movable=true]');
+      for (const slot of all('slot')) {
+        if(slot.dataset.gone!=='true')continue;
+        const tile=slot.querySelector('[data-card]');
+        for (const chip of stage.querySelectorAll('[data-chip^="'+tile.dataset.card+'#"]'))chip.remove();
+        slot.removeAttribute('data-gone');slot.className=available.parentElement.className;
+        tile.className=available.className;tile.tabIndex=0;tile.dataset.movable='true';
+      }
       refresh();
       for(const tile of tiles())tile.draggable=tile.dataset.movable==='true';
       mode(true);

@@ -4,6 +4,11 @@ function installNative(api) {
   const reminder='Write a friendly reminder that the report is due this Friday.';
   let speech,reply,dictating,turn;
   const field=()=>api.stage.querySelector('textarea');
+  function updateSend() {
+    if (!field().value.trim()) { one('send')?.remove(); return; }
+    if (!one('send')) api.insert(['button',{type:'submit',p:'ui-wac__send','aria-label':'Send'},'↑'],one('row'));
+  }
+  api.stage.addEventListener('submit',event=>{event.preventDefault();submit(field().value);});
   function microphone(on) {
     dictating=on;const button=one('mic');clearInterval(speech);
     api.setAttributes(button,{'aria-pressed':String(on),'aria-label':on?'Stop dictation':'Dictate'});
@@ -29,7 +34,7 @@ function installNative(api) {
     cancelAnimationFrame(reply);
     const user=api.insert(templates.user,list);user.textContent=text;enter(user);
     const typing=api.insert(templates.typing,list),answer=replies[text] || (fromVoice?replies.default:api.model.native.fallback);
-    field().value='';field().focus();const start=performance.now();turn={row:typing,answer};
+    field().value='';updateSend();field().focus();const start=performance.now();turn={row:typing,answer};
     let row=null;
     function tick(now) {
       if(!list.isConnected)return;
@@ -43,6 +48,7 @@ function installNative(api) {
   }
   return {
     mounted(){clearInterval(speech);cancelAnimationFrame(reply);turn=null;dictating=false;},
+    input(e){if(e.target===field())updateSend();},
     click(e){
       const b=e.target.closest('button');if(!b)return;
       if(b===one('new'))api.reset();

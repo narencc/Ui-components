@@ -1065,8 +1065,9 @@ function installCriticalPath({stage,pause,reset,setAttributes}) {
       const current=Math.max(...node.parents.map(p=>p.x+p.w+p.shift+p.extra));
       node.shift=node.parents.length?current-original:0;
       node.el.style.translate=node.shift+'px 0';node.el.style.width=node.w+node.extra+'px';
-      const time=Math.max(.1,(node.w+node.extra)/graph.scale);
-      node.el.setAttribute('aria-label',node.description.replace(/, [\d.]+ s,/,', '+time.toFixed(1)+' s,'));
+      const time=Math.max(.1,node.seconds+node.extra/graph.scale);
+      const duration=time.toFixed(1)+' s'+(node.extra?', was '+node.seconds+' s':'');
+      node.el.setAttribute('aria-label',node.description.replace(/, [\d.]+ s,/,', '+duration+','));
     }
     for(const edge of graph.edges){
       const p=edge.parent,c=edge.child,x=p.x+p.w+p.shift+p.extra,y=p.y+p.h/2,to=c.x+c.shift,ty=c.y+c.h/2;
@@ -1075,6 +1076,7 @@ function installCriticalPath({stage,pause,reset,setAttributes}) {
     }
     const end=Math.max(...graph.nodes.map(node=>node.x+node.w+node.shift+node.extra)),delta=(end-graph.end)/graph.scale;
     const marker=stage.querySelector(part('end'));if(marker)marker.style.transform='translateX('+end+'px)';
+    stage.querySelector(part('reset')).disabled=!graph.nodes.some(node=>Math.abs(node.extra)>.01);
     const result=stage.querySelector(part('pill'));
     if(result){result.textContent=Math.abs(delta)<.2?'Run ends at the same time':'Run ends '+Math.abs(delta).toFixed(1)+'s '+(delta>0?'later':'earlier');result.setAttribute('aria-hidden','false')}
     const hint=stage.querySelector(part('hint'));if(hint)hint.textContent=n.el.textContent.trim()+' · '+((n.w+n.extra)/graph.scale).toFixed(1)+' s';
@@ -1089,7 +1091,7 @@ function installCriticalPath({stage,pause,reset,setAttributes}) {
       const n=active,x=e.clientX,initial=n.extra;el.focus();el.setPointerCapture?.(e.pointerId);
       const move=event=>update(n,initial+event.clientX-x);el.addEventListener('pointermove',move);const finish=()=>{el.removeEventListener('pointermove',move);el.removeEventListener('pointercancel',finish)};el.addEventListener('pointerup',finish,{once:true});el.addEventListener('pointercancel',finish,{once:true});
     },
-    keydown(e){const el=e.target.closest(part('span'));if(el&&['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();pick(el);update(active,active.extra+(e.key==='ArrowRight'?1:-1)*graph.scale*(e.shiftKey?5:1));return true}}
+    keydown(e){const el=e.target.closest(part('span'));if(el&&['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();pick(el);update(active,active.extra+(e.key==='ArrowRight'?1:-1)*graph.scale*(e.shiftKey ? 0.5 : 0.1));return true}}
   };
 }
 

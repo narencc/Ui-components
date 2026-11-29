@@ -198,3 +198,10 @@ main [data-part~="ui-ctc__time"] { margin-left: auto; }
 }
 
 main [data-part~="ui-ctc__count"] { margin-right: auto; }
+main [data-part~="ui-ctc__morph"] { height: auto; min-height: 0; }
+main [data-part~="ui-ctc__scroll"] { min-height: 0; align-content: start; grid-auto-rows: max-content; }
+main [data-part~="ui-ctc__details"]:not([inert]) { grid-template-rows: 1fr; opacity: 1; }
+main [data-part~="ui-ctc__details"][inert] { grid-template-rows: 0fr; opacity: 0; }
+main [data-part~="ui-ctc__text"] { white-space: pre-line; overflow-wrap: anywhere; }
+main span[data-part~="ui-ctc__avatar"] { display: grid; place-items: center; font-size: 9px; background: rgba(127,127,127,.12); }
+main [data-part~="ui-ctc__send"]:enabled { opacity: 1; cursor: pointer; }

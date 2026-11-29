@@ -548,6 +548,13 @@ main [data-part~="ui-tamc__live"], main [data-part~="ui-tamc__badge"] { margin-l
   main [data-part~="ui-tamc__tool"], main [data-part~="ui-tamc__card"] { position: relative; inset: auto; width: auto; transform: none; }
 }
 
+main [data-part~="ui-tamc__label-meta"], main [data-part~="ui-tamc__panel-sum"] { margin-left: auto; }
+@media (max-width: 560px) {
+  main [data-part~="ui-tamc__stage"]:has([data-part~="ui-tamc__panel"]) { min-height: 460px; }
+  main [data-part~="ui-tamc__detail"] { overflow-y: auto; }
+  main [data-part~="ui-tamc__panel-body"] { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); }
+}
+
 /* Shared Pro interaction styles */
 main [data-filtered-out],main [hidden]{display:none!important}
 main [data-local-range], main tr[data-local-selected]>td{background-color:color-mix(in srgb,#4c83e6 12%,transparent)}

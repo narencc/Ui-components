@@ -39,7 +39,7 @@ function installInlineDiff({stage,pause,setAttributes,quiet}){
       pop.style.top=((anchor.top-card.top)/scale-pop.offsetHeight-6)+'px';
     }
   }
-  function choose(index){if(!pending().includes(index))return;pause();active=index;draw();all('chg')[index]?.focus({preventScroll:true})}
+  function choose(index){if(!pending().includes(index))return;clearTimeout(demoTimer);pause();active=index;draw();all('chg')[index]?.focus({preventScroll:true})}
   function apply(accept,every){
     const open=pending(),targets=every?open:[active].filter(i=>open.includes(i));
     if(!targets.length)return;history.push(states.slice());

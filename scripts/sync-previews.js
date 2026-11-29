@@ -20,7 +20,7 @@ for (const slug of slugs) {
       fs.writeFileSync(base + '.css', css.slice(0,css.indexOf(marker)) + marker + '\n' + read('scripts/pro/interaction.css'));
     }
     const controllers = {
-      'data-table':'editors', 'agent-plan':'editors', 'agent-finder':'finder',
+      'data-table':'editors', 'agent-plan':'plan', 'agent-finder':'finder',
       'inline-diff':'inline-diff', 'scheduled-runs':'scheduling', 'dropzone':'dropzone', 'flow-builder':'flow', 'agent-queue':'queue', 'response-stream':'stream', 'petri-net':'petri', 'critical-path':'critical-path', 'stepper-form':'stepper'
     };
     const nativeFile = 'native/' + (['cost-waterfall','trace-waterfall'].includes(slug) ? 'waterfall' : ['trend-chart','stat-card'].includes(slug) ? 'trends' : slug);
@@ -29,6 +29,7 @@ for (const slug of slugs) {
       ? ['native/dom', ...(['chat-composer','decision-card'].includes(slug) ? ['native/composer'] : []), ...(['agent-sequence','handoff-swimlanes','agent-org-chart','agent-workbench','agent-state-machine','agent-loop','agent-graph','agent-metro-map','handoff-relay','memory-graph','token-flow'].includes(slug) ? ['native/diagram-dialog'] : []), ...(cursor ? ['native/chart-cursor'] : []), ...(['combobox','command-menu','integration-picker'].includes(slug) ? ['native/options'] : []), nativeFile, 'runtime']
       : [controllers[slug], 'controls', 'runtime'].filter(Boolean);
     js = modules.map(name => read('scripts/pro/' + name + '.js')).join('\n');
+    if (['billing-schedule','agent-fleet'].includes(slug)) js = read('scripts/controls/popup-layout.js') + '\n' + js;
     fs.writeFileSync(base + '.js', js);
   } else if (slug === 'agent-crew') {
     js = read(base + '.js');
@@ -36,15 +37,32 @@ for (const slug of slugs) {
       '<main class="component-demo">' + read('scripts/crew/layout.html') + '</main>');
   } else {
     js = read('scripts/preview-player.js');
-    if (['message-actions','tool-call-card'].includes(slug)) {
+    if (['kbd','skeleton'].includes(slug)) {
+      js = js.replace('if (!target) return;', "if (!target || target.getAttribute('aria-pressed') === 'true') return;");
+    }
+    if (slug === 'tool-call-card') {
       const demo = read('scripts/controls/' + slug + '.js');
       js = js.replace(/\}\)\(\);\s*$/, () => demo + '\n})();\n');
     }
-    if (['date-picker','select','time-picker'].includes(slug)) {
-      js += '\n' + read('scripts/controls/anchored-picker.js');
+    const popupModule = {
+      'breadcrumb':'breadcrumb', 'color-picker':'color-picker', 'dropdown-menu':'action-menus',
+      'date-picker':'calendar', 'select':'field-options', 'time-picker':'field-options', 'context-menu':'action-menus', 'popover':'schedule-popover', 'tooltip':'toolbar-tooltip'
+    }[slug];
+    if (popupModule) {
+      js = js.replace("  stage.addEventListener('click',activate);\n", '');
+      js = js.replace(/\}\)\(\);\s*$/, () => read('scripts/controls/' + popupModule + '.js') + '\n})();\n');
+      js = read('scripts/controls/popup-layout.js') + '\n' + read('scripts/controls/popup-session.js') + '\n' + js;
+    }
+    if (['message-actions','profile-menu','tips-panel','progress-tracker','icon-button','tree-view','card','email-draft','rating','tag-input','notification-stack','reaction-bar','pagination','decision-inbox','comment-thread','code-block','form-field','scroll-area','spinner','thinking-loader'].includes(slug)) {
+      const helpers = ['code-block','scroll-area'].includes(slug) ? ['scroll-keys'] : [];
+      js = [...helpers,slug,'mount-demo'].map(name => read('scripts/controls/' + name + '.js')).join('\n');
+    }
+    if (slug === 'dialog') {
+      js = js.replace("  stage.addEventListener('click',activate);\n", '');
+      js = js.replace(/\}\)\(\);\s*$/, () => read('scripts/controls/agent-dialog.js') + '\n})();\n');
     }
     if (controls.has(slug)) {
-      const behavior = ['checkbox','switch'].includes(slug) ? '' : read('scripts/controls/' + slug + '.js')
+      const behavior = slug === 'switch' ? '' : read('scripts/controls/' + slug + '.js')
         .replace('document.querySelector(".component-demo")','stage.firstElementChild')
         .replaceAll('424242', slug === 'otp-input' ? '482913' : '424242');
       const notice = '/* Vanilla control portions from the public Affect UI components.\n' +

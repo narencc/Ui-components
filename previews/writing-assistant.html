@@ -326,6 +326,13 @@ main [data-part~="ui-wac__new"]{transition:opacity 0.22s, transform 0.32s cubic-
 main [data-part~="ui-wac__glow"]{transition:opacity 0.6s}
 }
 /* End Clean preview motion */
+main [data-part~="ui-wac__body"] > *, main [data-part~="ui-wac__welcome"], main [data-part~="ui-wac__chips"] {box-sizing:border-box;max-width:100%;min-width:0;}
+main [data-part~="ui-wac__chips"] { flex-wrap:wrap; }
+main [data-part~="ui-wac__row"] textarea { box-sizing:border-box; max-width:100%; }
+main [data-part~="ui-wac__field"] {min-width:0;}
+main [data-part="ui-wac__send"]{display:grid;place-items:center;flex:none;width:28px;height:28px;padding:0;border:0;border-radius:50%;background:#202024;color:white;font-size:20px;cursor:pointer}
+.dark main [data-part="ui-wac__send"]{background:#eee;color:#222}
+@media(max-width:560px){main [data-part="ui-wac__send"]{width:34px;height:34px}}
 /* Shared Pro interaction styles */
 main [data-filtered-out],main [hidden]{display:none!important}
 main [data-local-range], main tr[data-local-selected]>td{background-color:color-mix(in srgb,#4c83e6 12%,transparent)}
@@ -383,6 +390,11 @@ function installNative(api) {
   const reminder='Write a friendly reminder that the report is due this Friday.';
   let speech,reply,dictating,turn;
   const field=()=>api.stage.querySelector('textarea');
+  function updateSend() {
+    if (!field().value.trim()) { one('send')?.remove(); return; }
+    if (!one('send')) api.insert(['button',{type:'submit',p:'ui-wac__send','aria-label':'Send'},'↑'],one('row'));
+  }
+  api.stage.addEventListener('submit',event=>{event.preventDefault();submit(field().value);});
   function microphone(on) {
     dictating=on;const button=one('mic');clearInterval(speech);
     api.setAttributes(button,{'aria-pressed':String(on),'aria-label':on?'Stop dictation':'Dictate'});
@@ -408,7 +420,7 @@ function installNative(api) {
     cancelAnimationFrame(reply);
     const user=api.insert(templates.user,list);user.textContent=text;enter(user);
     const typing=api.insert(templates.typing,list),answer=replies[text] || (fromVoice?replies.default:api.model.native.fallback);
-    field().value='';field().focus();const start=performance.now();turn={row:typing,answer};
+    field().value='';updateSend();field().focus();const start=performance.now();turn={row:typing,answer};
     let row=null;
     function tick(now) {
       if(!list.isConnected)return;
@@ -422,6 +434,7 @@ function installNative(api) {
   }
   return {
     mounted(){clearInterval(speech);cancelAnimationFrame(reply);turn=null;dictating=false;},
+    input(e){if(e.target===field())updateSend();},
     click(e){
       const b=e.target.closest('button');if(!b)return;
       if(b===one('new'))api.reset();

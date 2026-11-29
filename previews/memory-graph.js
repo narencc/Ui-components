@@ -127,7 +127,7 @@ function installNative(api){
       else if(all('add-tool').includes(b)){const name=Object.keys(tools).find(k=>b.textContent.trim().startsWith(k));if(!name)return;const node=append(t[tools[name]],1);node.tabIndex=0;dialog.close();summary();layout();enter(node);}
       else if(b===one('switch-row')){if(disabled.has(current))disabled.delete(current);else disabled.add(current);b.setAttribute('aria-checked',String(!disabled.has(current)));one('switch',b).toggleAttribute('data-on',!disabled.has(current));if(dialog.anchor)dialog.anchor.style.opacity=disabled.has(current)?'.52':'1';summary();layout();}
       else if(b===one('btn')&&b.textContent.trim()==='Forget'){const node=dialog.anchor;dialog.close();node.parentElement.remove();files.delete(current);disabled.delete(current);summary();layout();}
-      else if(all('link').includes(b)){const link=[...all('mem'),...all('tool')].find(n=>b.textContent.includes(nodeName(n)));if(link){dialog.close();open(link);}}
+      else if(all('card-link').includes(b)||all('link').includes(b)){const link=[...all('mem'),...all('tool')].find(n=>b.textContent.includes(nodeName(n)));if(link){dialog.close();open(link);}}
       else return;return true;
     },
     pointerover(e){if(e.target.closest(selector('add-btn')))picker();},

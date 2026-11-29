@@ -5,7 +5,7 @@ function installNative(api) {
   const cycles={Once:0,Monthly:1,Quarterly:3,Yearly:12};
   const money=n=>n.toLocaleString('en-US',{style:'currency',currency:'USD'});
   const short=d=>d.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});
-  let duration=0,start,view,menu,trigger,kind,empty;
+  let duration=0,start,view,menu,trigger,kind,empty,unposition;
   const rows=()=>all('row').filter(r=>r.dataset.kind);
   const body=()=>one('rows-outer').firstElementChild;
   function total(){
@@ -40,7 +40,7 @@ function installNative(api) {
     const outer=one('rows-outer');outer.style.height=body().scrollHeight+'px';
   }
   function close(focus=false){
-    if(!menu)return;menu.remove();menu=null;trigger.setAttribute('aria-expanded','false');if(focus)trigger.focus();
+    if(!menu)return;unposition?.();menu.remove();menu=null;trigger.setAttribute('aria-expanded','false');if(focus)trigger.focus();
   }
   function calendar(){
     const y=view.getFullYear(),m=view.getMonth(),base=new Date(y,m,1),offset=(base.getDay()+6)%7;
@@ -56,17 +56,19 @@ function installNative(api) {
   function show(button,type){
     const again=trigger===button&&menu;close();if(again)return;
     trigger=button;kind=type;menu=api.insert(templates[type],button.parentElement);
+    menu.dataset.menu=type;
     button.setAttribute('aria-expanded','true');Object.assign(menu.style,{visibility:'visible',opacity:'1',pointerEvents:'auto',zIndex:'10'});
     if(type==='calendar'){view=new Date(start);calendar();}
     else for(const option of menu.querySelectorAll('[role=option]')){
       api.setAttributes(option,{'aria-selected':String(type!=='products'&&option.textContent.trim()===button.textContent.trim())});
     }
+    unposition=anchorPreviewPanel(menu,button,{align:menu.dataset.align || 'start'});
     enter(menu);
   }
   function add(template){
     empty?.remove();empty=null;const row=api.insert(templates[template],body());
     // Keep discounts and minimum commitments after all product lines.
-    const later=rows().find(r=>r!==row&&(r.dataset.kind==='minimum'||template.startsWith('product')&&r.dataset.kind==='discount'));
+    const later=template.startsWith('product') && rows().find(r=>r!==row&&r.dataset.kind!=='product');
     if(later)later.before(row);enter(row);total();resize();
   }
   function option(b){

@@ -125,4 +125,18 @@ html{color-scheme:light;background:#fafafa}html.dark{background:#202022;color-sc
 .p118{opacity:0;position:absolute;z-index:1;inset:44px 2px 0px;right:2px;bottom:0px;left:2px;box-sizing:border-box;height:10px;border-top:0px none rgba(255, 255, 255, 0.9);border-right:0px none rgba(255, 255, 255, 0.9);border-bottom:0px none rgba(255, 255, 255, 0.9);border-left:0px none rgba(255, 255, 255, 0.9);outline:rgba(255, 255, 255, 0.9) none 3px;pointer-events:none;user-select:none;transform-origin:165px 5px;}
 .p119{position:absolute;inset:3px 167px 2px 0px;bottom:2px;left:0px;box-sizing:border-box;width:163px;height:5px;border-top:0px none rgba(255, 255, 255, 0.9);border-right:0px none rgba(255, 255, 255, 0.9);border-bottom:0px none rgba(255, 255, 255, 0.9);border-left:0px none rgba(255, 255, 255, 0.9);border-radius:999px;outline:rgba(255, 255, 255, 0.9) none 3px;background-color:rgba(255, 255, 255, 0.2);cursor:default;user-select:none;transform:matrix(1, 0, 0, 1, 0, 0);transform-origin:81.5px 2.5px;}
 .p119::before{content:"";position:absolute;inset:-4px;top:-4px;right:-4px;bottom:-4px;left:-4px;box-sizing:border-box;width:171px;height:13px;min-width:0px;min-height:0px;border-top:0px none rgba(255, 255, 255, 0.9);border-right:0px none rgba(255, 255, 255, 0.9);border-bottom:0px none rgba(255, 255, 255, 0.9);border-left:0px none rgba(255, 255, 255, 0.9);outline:rgba(255, 255, 255, 0.9) none 3px;cursor:default;user-select:none;transform-origin:85.5px 6.5px;}
-main{display:block;min-height:100vh}main>[data-part="stage__look"]{height:auto;min-height:100vh;align-content:normal;box-sizing:border-box;}
+main{display:block;min-height:100vh}main>[data-part="stage__look"]{height:auto;min-height:100vh;align-content:normal;box-sizing:border-box;}main [data-axis="y"] { inset: 2px 0 2px auto; }
+main [data-axis="x"] { inset: auto 2px 0; }
+main [data-axis] { touch-action: none; transition: opacity 140ms; }
+main [data-axis="y"] [data-part~="ui-sac__thumb"] { inset: 0 2px auto auto; }
+main [data-axis="x"] [data-part~="ui-sac__thumb"] { inset: auto auto 2px 0; }
+main [data-part~="ui-sac"] [data-part~="ui-sac__viewport"] {
+  mask-image: linear-gradient(var(--direction,to bottom), transparent, black var(--fade-start,0px), black calc(100% - var(--fade-end,0px)), transparent);
+}
+main [data-orientation="horizontal"] { --direction: to right; }
+main [data-scrolling] [data-axis], main [data-dragging] [data-axis], main [data-part~="ui-sac"]:focus-within [data-axis] { opacity: 1; pointer-events: auto; }
+@media (hover:hover) {
+  main [data-part~="ui-sac"]:hover [data-axis] { opacity: 1; pointer-events: auto; }
+}
+main [data-part~="ui-sac"]:not([data-scroll-x]) [data-axis="x"],
+main [data-part~="ui-sac"]:not([data-scroll-y]) [data-axis="y"] { visibility: hidden; }

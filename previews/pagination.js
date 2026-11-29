@@ -1,80 +1,75 @@
-// The exported document contains only the local markup, styles, and preview states.
+function installDemo(root) {
+  const part = name => '[data-part~="' + name + '"]';
+  const rows = root.querySelector(part('pgn-democ__rows'));
+  const sample = rows.firstElementChild.cloneNode(true);
+  const column = (row,name) => row.querySelector(part('pgn-democ__'+name));
+  const names = [...new Set([...rows.children].map(row => column(row,'name').textContent))];
+  const agents = [...new Set([...rows.children].map(row => column(row,'agent').textContent))];
+  const nav = root.querySelector(part('ui-pgnc__pages'));
+  const [back,forward] = nav.querySelectorAll(part('ui-pgnc__step'));
+  const active = nav.querySelector('[aria-current=page]').parentElement.cloneNode(true);
+  const other = nav.querySelector('[data-page="2"]').parentElement.cloneNode(true);
+  const gap = nav.querySelector(part('ui-pgnc__gap')).cloneNode(true);
+  const range = root.querySelector(part('ui-pgnc__range'));
+  const select = root.querySelector('select');
+  const total = Number(root.querySelector(part('pgn-democ__count')).textContent.replace(/[^0-9]/g,''));
+  let page = 1, size = Number(select.value);
+  function draw(target, focus = false) {
+    const pages = Math.ceil(total / size);
+    page = Math.max(1, Math.min(pages,target));
+    const start = (page-1)*size, end = Math.min(total,start+size);
+    const fragment = document.createDocumentFragment();
+    for (let i=start; i<end; i++) {
+      const row = sample.cloneNode(true);
+      column(row,'id').textContent = '#' + (4821-i);
+      column(row,'name').textContent = names[i%names.length];
+      column(row,'agent').textContent = agents[i%agents.length];
+      const seconds = 18 + (i*37)%290;
+      column(row,'time').textContent = seconds<60 ? seconds+'s' : Math.floor(seconds/60)+'m '+String(seconds%60).padStart(2,'0')+'s';
+      fragment.append(row);
+    }
+    rows.replaceChildren(fragment); rows.scrollTop=0;
+    range.firstChild.textContent = (start+1).toLocaleString('en-US')+'–'+end.toLocaleString('en-US')+' ';
+    const show = n => pages<=7 || n===1 || n===pages || (page<=4 && n<=5) ||
+      (page>=pages-3 && n>=pages-4) || Math.abs(n-page)<=1;
+    const items = [back.parentElement];
+    let last = 0;
+    for (let n=1;n<=pages;n++) {
+      if (!show(n)) continue;
+      if (n>last+1) items.push(gap.cloneNode(true));
+      const item = (n===page ? active : other).cloneNode(true), button=item.firstElementChild;
+      button.dataset.page=n; button.textContent=n; button.ariaLabel='Page '+n;
+      items.push(item); last=n;
+    }
+    items.push(forward.parentElement); nav.replaceChildren(...items);
+    back.setAttribute('aria-disabled',String(page===1));
+    forward.setAttribute('aria-disabled',String(page===pages));
+    if (focus) nav.querySelector('[aria-current=page]').focus({preventScroll:true});
+  }
+  nav.addEventListener('click',event=>{
+    const button=event.target.closest('button');
+    if (!button || button.getAttribute('aria-disabled')==='true') return;
+    draw(button.dataset.page ? Number(button.dataset.page) : page+(button===back?-1:1),Boolean(button.dataset.page));
+  });
+  select.addEventListener('change',()=>{
+    const offset=(page-1)*size;
+    size=Number(select.value); draw(Math.floor(offset/size)+1);
+  });
+}
+
+// Mount the matching example when the preview opens or crosses its compact breakpoint.
 (() => {
-  const settings = JSON.parse(document.getElementById('preview-settings').textContent);
   const stage = document.querySelector('main');
   const compact = matchMedia('(max-width:560px)');
   const theme = new URLSearchParams(location.search).get('theme') || document.documentElement.dataset.theme || 'light';
   document.documentElement.classList.toggle('dark', theme === 'dark');
-  let state = 'base';
-  let running = true;
-  const controls = 'button:not(:disabled),[role=button],[role=treeitem],[role=tab],[role=radio],[role=option],summary,[role=switch],[role=checkbox],input[type=checkbox],input[type=radio]';
-  function show(next) {
-    const prefix = next === 'base' && compact.matches ? 'mobile' : next;
-    const template = document.getElementById(prefix+'-'+theme) || document.getElementById(next+'-'+theme);
-    if (!template) return;
+  let cleanup;
+  function mount() {
+    cleanup?.();
+    const template = document.getElementById((compact.matches ? 'mobile-' : 'base-') + theme);
     stage.replaceChildren(template.content.cloneNode(true));
-    state = next;
+    cleanup = installDemo(stage.firstElementChild);
   }
-  function label(control) {
-    return (control.getAttribute('aria-label') || control.title || control.innerText || '').trim().slice(0,160);
-  }
-  function activate(event) {
-    const target=event.target.closest(controls);
-    if (!target) return;
-    running=false;
-    const key=label(target),index=[...stage.querySelectorAll(controls)].indexOf(target);
-    const match=settings.actions.find(a=>a.label===key&&a.index===index)||settings.actions.find(a=>a.label===key);
-    if(match && match.view!==state)show(match.view);
-    else if(state!=='base')show('base');
-    else return;
-    const replacement=[...stage.querySelectorAll(controls)].find(n=>label(n)===key);
-    replacement?.focus({preventScroll:true});
-  }
-  stage.addEventListener('click',activate);
-  if (settings.actions.some(action => action.hover)) {
-    const selector = '[data-part~="hvc-demo__link"]';
-    const cardSelector = '[data-part="ui-hvcc"]';
-    let closeTimer;
-    function closeCard() {
-      const card = stage.querySelector(cardSelector);
-      if (card) card.style.display = 'none';
-    }
-    function hover(event) {
-      const link = event.target.closest(selector);
-      clearTimeout(closeTimer);
-      if (!link) {
-        if (!event.target.closest(cardSelector)) closeTimer = setTimeout(closeCard, 120);
-        return;
-      }
-      const index = [...stage.querySelectorAll(selector)].indexOf(link);
-      const target = settings.actions.find(action => action.hover && action.index === index);
-      if (!target) return;
-      running = false;
-      if (state !== target.view) show(target.view);
-      const anchor = stage.querySelectorAll(selector)[index];
-      const card = stage.querySelector(cardSelector);
-      if (!card || !anchor) return;
-      card.style.display = 'block';
-      const rect = anchor.getBoundingClientRect();
-      Object.assign(card.style, {
-        position:'fixed', zIndex:'3', margin:'0', right:'auto', bottom:'auto',
-        top: (rect.bottom + 8 + card.offsetHeight <= innerHeight ? rect.bottom + 8 : Math.max(4, rect.top - card.offsetHeight - 8)) + 'px',
-        left: Math.max(4, Math.min(rect.left, innerWidth - card.offsetWidth - 4)) + 'px'
-      });
-      if (event.type === 'focusin' && document.activeElement !== anchor) anchor.focus();
-    }
-    stage.addEventListener('pointerover', hover);
-    stage.addEventListener('focusin', hover);
-    stage.addEventListener('pointerleave', closeCard);
-    document.addEventListener('keydown', event => {
-      if (event.key === 'Escape') requestAnimationFrame(closeCard);
-    });
-  }
-  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&state!=='base')show('base')});
-  stage.addEventListener('input',()=>running=false);
-  compact.addEventListener('change',()=>show('base'));
-  show('base');
-  if(settings.phases && !matchMedia('(prefers-reduced-motion: reduce)').matches){
-    let phase=0;setInterval(()=>{if(running&&!document.hidden){phase=(phase+1)%(settings.phases+1);show(phase?'phase'+phase:'base')}},3200);
-  }
+  compact.addEventListener('change', mount);
+  mount();
 })();

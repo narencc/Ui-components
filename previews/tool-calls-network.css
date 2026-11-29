@@ -1770,6 +1770,11 @@ main [data-part~="ui-tcnc__cell"] > [data-part~="ui-tcnc__bar"],
 main [data-part~="ui-tcnc__cell"] > [data-part~="ui-tcnc__queue"]{right:auto;bottom:auto}
 }
 /* End fluid layout constraints */
+@media(max-width:560px){[data-part~="ui-tcnc__filters"],[data-part~="ui-tcnc__toolbar"],[data-part~="ui-tcnc__foot"] {flex-wrap:wrap!important;height:auto!important;min-width:0;max-width:100%;box-sizing:border-box}}
+@media(max-width:560px){[data-part~="ui-tcnc__panel"] {left:0!important;right:0!important;width:auto!important;max-width:100%;box-sizing:border-box} [data-part~="ui-tcnc__tabs"] {max-width:100%;overflow-x:auto}}
+main [data-part="ui-tcnc__clear"]{border:0;background:transparent;color:inherit;cursor:pointer;font-size:15px;line-height:1;padding:2px}
+main [data-part="ui-tcnc__search"] input{flex:1;min-width:0}
+main [data-part="ui-tcnc__search"] input::-webkit-search-cancel-button{display:none}
 /* Shared Pro interaction styles */
 main [data-filtered-out],main [hidden]{display:none!important}
 main [data-local-range], main tr[data-local-selected]>td{background-color:color-mix(in srgb,#4c83e6 12%,transparent)}

@@ -672,6 +672,22 @@ main [data-part~="ui-rsc__seg"]{transition:opacity 0.2s}
 main [data-part~="stage__look"] > div{transition:opacity 0.4s}
 }
 /* End Clean preview motion */
+/* Let the effort meter absorb spare space when a model row opens or closes. */
+main [data-part~="ui-rsc__effort"] {margin-right:auto}
+main [data-part~="ui-rsc__role"] {margin-left:0}
+main [data-part~="ui-rsc__mtime"] {margin-left:-2px}
+
+@media (max-width: 400px) {
+  main [data-part~="ui-rsc__role"] { display: none; }
+}
+
+[data-part~="ui-rsc__seg"][data-dim] {opacity:.25}
+[data-part~="ui-rsc__kind"][data-dim] {opacity:.45}
+[data-part~="ui-rsc__model"][data-dim] {opacity:.4}
+@media (pointer:coarse) {
+  [data-part~="ui-rsc__kind"] {min-height:36px}
+  [data-part~="ui-rsc__model-btn"] {min-height:40px}
+}
 /* Shared Pro interaction styles */
 main [data-filtered-out],main [hidden]{display:none!important}
 main [data-local-range], main tr[data-local-selected]>td{background-color:color-mix(in srgb,#4c83e6 12%,transparent)}

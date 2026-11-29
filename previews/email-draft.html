@@ -358,6 +358,15 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 .p261{display:flex;visibility:visible;height:28px;padding-top:4px;padding-right:10px;padding-bottom:4px;padding-left:10px;border-top:0px none rgba(255, 255, 255, 0.9);border-right:0px none rgba(255, 255, 255, 0.9);border-bottom:0px none rgba(255, 255, 255, 0.9);border-left:0px none rgba(255, 255, 255, 0.9);border-radius:6px;outline:rgba(255, 255, 255, 0.9) none 2.76906px;box-shadow:rgba(255, 255, 255, 0.08) 0px 0px 0px 0.5px inset;background-color:rgba(255, 255, 255, 0.08);color:rgba(255, 255, 255, 0.9);font-family:Inter, InterVariable, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;font-size:13px;font-weight:500;font-style:normal;line-height:20px;letter-spacing:normal;text-align:center;text-transform:none;white-space:nowrap;list-style:outside none disc;appearance:none;cursor:pointer;pointer-events:auto;align-items:center;transform-origin:31.2096px 13.9967px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;}
 main{display:block;min-height:100vh}main>[data-part="stage__look"]{height:auto;min-height:100vh;align-content:normal;box-sizing:border-box;}@media(min-width:561px){[data-part="ui-edc"]{zoom:1.0834}}@media(min-width:561px){[data-part="ui-edc"]{zoom:1.0834}}
 main [data-part~="ui-edc__buttons"] { margin-left: auto; }
+main [data-part~="ui-edc__outer"],main [data-part~="ui-edc__outer"]>div {height:auto;min-height:0;overflow:visible;}
+main [data-part~="ui-edc__to"] {position:relative;min-width:0;}
+main [data-part~="ui-edc__menu"] {position:absolute;inset:100% auto auto 0;z-index:5;width:max-content;max-width:min(100vw - 40px,320px);}
+main [data-part~="ui-edc__body"] textarea {box-sizing:border-box;width:100%;min-height:4em;padding:4px;resize:none;font:inherit;color:inherit;background:transparent;border:1px solid #9997;border-radius:4px;}
+main [data-part~="ui-edc__text"] {overflow-wrap:anywhere;white-space:pre-line;}
+main [data-email-receipt] {display:flex;align-items:center;gap:12px;justify-content:space-between;padding:20px 12px;}
+main [data-email-receipt] button {font:inherit;color:inherit;cursor:pointer;}
+main [data-part~="ui-edc__buttons"][hidden] {display:none;}
+main [data-part~="ui-edc__tones"] button[aria-pressed=true] {background:rgba(127,127,127,.18);}
 </style></head><body><main class="component-demo" aria-label="Email Draft"></main>
 <template id="base-light"><div data-part="stage__look" class="p0"><div data-part="email-draft-demo" class="p1"><div data-phase="draft" data-part="ui-edc" class="p2"><div data-part="ui-edc__record" class="p3"><div data-part="ui-edc__ref" class="p4"><span title="SUB-1182" data-part="ui-edc__id" class="p5">SUB-1182</span><span dir="auto" title="Renews in 5 days" data-part="ui-edc__status" class="p6">Renews in 5 days</span><span data-part="ui-edc__amount" class="p7">$8,900</span></div><span dir="auto" data-part="ui-edc__account" class="p8">Northwind Logistics</span></div><div data-smooth="" data-part="ui-edc__outer" class="p9"><div class="p10"><div data-part="ui-edc__draft" class="p10"><div data-part="ui-edc__meta" class="p11"><div data-part="ui-edc__to" class="p12"><span data-part="ui-edc__label" class="p13">To</span><button type="button" aria-haspopup="listbox" aria-expanded="false" title="Jonas Weber &lt;jonas@northwind.io&gt;" data-part="ui-edc__recipient" class="p14"><span dir="auto" data-part="ui-edc__name" class="p15">Jonas Weber</span><span data-part="ui-edc__email" class="p16">jonas@northwind.io</span><svg viewBox="0 0 24 24" aria-hidden="true" class="p17"><path d="m8 10 4 4 4-4" class="p18"></path></svg></button></div><span data-part="ui-edc__file" class="p19"><svg viewBox="0 0 24 24" aria-hidden="true" class="p17"><path d="m15.5 7.5-6.4 6.4a1.8 1.8 0 0 0 2.5 2.5l6.7-6.7a3.5 3.5 0 0 0-5-5l-6.9 6.9a5.2 5.2 0 0 0 7.4 7.4l6-6" class="p18"></path></svg><span title="Renewal-quote.pdf" data-part="ui-edc__file-name" class="p20">Renewal-quote.pdf</span><button type="button" aria-label="Remove Renewal-quote.pdf" class="p21"><svg viewBox="0 0 24 24" aria-hidden="true" class="p22"><path d="M7 7l10 10M17 7 7 17" class="p18"></path></svg></button></span></div><div data-part="ui-edc__body" class="p23"><p dir="auto" title="Click to edit" data-part="ui-edc__text" class="p24">Hi Jonas, a heads-up that your Growth plan renews on October 9 for $8,900 a year. If you'd like to add seats or switch to monthly billing, you can review the quote here: <a href="#" class="p25">Review quote</a></p></div><div data-part="ui-edc__tune" class="p26"><div role="group" aria-label="Tone" data-part="ui-edc__tones" class="p27"><button type="button" aria-pressed="true" class="p28">Friendly</button><button type="button" aria-pressed="false" class="p29">Short</button><button type="button" aria-pressed="false" class="p30">Formal</button><button type="button" aria-pressed="false" aria-label="Edit text" data-part="ui-edc__edit-btn" class="p31"><svg viewBox="0 0 24 24" aria-hidden="true" class="p32"><path d="M14.5 5.5 18.5 9.5M5 19l1-4L15.5 5.5l4 4L10 19l-5 0Z" class="p18"></path></svg></button></div><span data-part="ui-edc__hint" class="p33">⌘ Enter to send</span></div></div></div></div><div data-part="ui-edc__foot" class="p34"><span title="Renewal agent" data-part="ui-edc__agent" class="p35">Renewal agent</span><span data-tone="ok" data-part="ui-edc__badge" class="p36">Ready for review</span><div data-part="ui-edc__buttons" class="p37"><button type="button" data-part="ui-edc__secondary" class="p38">Discard</button><button type="button" data-part="ui-edc__primary" class="p39">Send email</button></div></div></div></div></div></template>
 <template id="base-dark"><div data-part="stage__look" class="p40"><div data-part="email-draft-demo" class="p41"><div data-phase="draft" data-part="ui-edc" class="p42"><div data-part="ui-edc__record" class="p43"><div data-part="ui-edc__ref" class="p44"><span title="SUB-1182" data-part="ui-edc__id" class="p45">SUB-1182</span><span dir="auto" title="Renews in 5 days" data-part="ui-edc__status" class="p46">Renews in 5 days</span><span data-part="ui-edc__amount" class="p47">$8,900</span></div><span dir="auto" data-part="ui-edc__account" class="p48">Northwind Logistics</span></div><div data-smooth="" data-part="ui-edc__outer" class="p49"><div class="p50"><div data-part="ui-edc__draft" class="p50"><div data-part="ui-edc__meta" class="p51"><div data-part="ui-edc__to" class="p52"><span data-part="ui-edc__label" class="p53">To</span><button type="button" aria-haspopup="listbox" aria-expanded="false" title="Jonas Weber &lt;jonas@northwind.io&gt;" data-part="ui-edc__recipient" class="p54"><span dir="auto" data-part="ui-edc__name" class="p55">Jonas Weber</span><span data-part="ui-edc__email" class="p56">jonas@northwind.io</span><svg viewBox="0 0 24 24" aria-hidden="true" class="p57"><path d="m8 10 4 4 4-4" class="p58"></path></svg></button></div><span data-part="ui-edc__file" class="p59"><svg viewBox="0 0 24 24" aria-hidden="true" class="p57"><path d="m15.5 7.5-6.4 6.4a1.8 1.8 0 0 0 2.5 2.5l6.7-6.7a3.5 3.5 0 0 0-5-5l-6.9 6.9a5.2 5.2 0 0 0 7.4 7.4l6-6" class="p58"></path></svg><span title="Renewal-quote.pdf" data-part="ui-edc__file-name" class="p60">Renewal-quote.pdf</span><button type="button" aria-label="Remove Renewal-quote.pdf" class="p61"><svg viewBox="0 0 24 24" aria-hidden="true" class="p62"><path d="M7 7l10 10M17 7 7 17" class="p58"></path></svg></button></span></div><div data-part="ui-edc__body" class="p63"><p dir="auto" title="Click to edit" data-part="ui-edc__text" class="p64">Hi Jonas, a heads-up that your Growth plan renews on October 9 for $8,900 a year. If you'd like to add seats or switch to monthly billing, you can review the quote here: <a href="#" class="p65">Review quote</a></p></div><div data-part="ui-edc__tune" class="p66"><div role="group" aria-label="Tone" data-part="ui-edc__tones" class="p67"><button type="button" aria-pressed="true" class="p68">Friendly</button><button type="button" aria-pressed="false" class="p69">Short</button><button type="button" aria-pressed="false" class="p70">Formal</button><button type="button" aria-pressed="false" aria-label="Edit text" data-part="ui-edc__edit-btn" class="p71"><svg viewBox="0 0 24 24" aria-hidden="true" class="p72"><path d="M14.5 5.5 18.5 9.5M5 19l1-4L15.5 5.5l4 4L10 19l-5 0Z" class="p58"></path></svg></button></div><span data-part="ui-edc__hint" class="p73">⌘ Enter to send</span></div></div></div></div><div data-part="ui-edc__foot" class="p74"><span title="Renewal agent" data-part="ui-edc__agent" class="p75">Renewal agent</span><span data-tone="ok" data-part="ui-edc__badge" class="p76">Ready for review</span><div data-part="ui-edc__buttons" class="p77"><button type="button" data-part="ui-edc__secondary" class="p78">Discard</button><button type="button" data-part="ui-edc__primary" class="p79">Send email</button></div></div></div></div></div></template>
@@ -374,84 +383,89 @@ main [data-part~="ui-edc__buttons"] { margin-left: auto; }
 <template id="active4-light"><div data-part="stage__look" class="p0"><div data-part="email-draft-demo" class="p1"><div data-phase="draft" data-part="ui-edc" class="p160"><div data-part="ui-edc__record" class="p3"><div data-part="ui-edc__ref" class="p4"><span title="SUB-1182" data-part="ui-edc__id" class="p161">SUB-1182</span><span dir="auto" title="Renews in 5 days" data-part="ui-edc__status" class="p162">Renews in 5 days</span><span data-part="ui-edc__amount" class="p7">$8,900</span></div><span dir="auto" data-part="ui-edc__account" class="p8">Northwind Logistics</span></div><div data-smooth="" data-part="ui-edc__outer" class="p9"><div class="p10"><div data-part="ui-edc__draft" class="p10"><div data-part="ui-edc__meta" class="p11"><div data-part="ui-edc__to" class="p164"><span data-part="ui-edc__label" class="p13">To</span><button type="button" aria-haspopup="listbox" aria-expanded="false" title="Jonas Weber &lt;jonas@northwind.io&gt;" data-part="ui-edc__recipient" class="p235"><span dir="auto" data-part="ui-edc__name" class="p166">Jonas Weber</span><span data-part="ui-edc__email" class="p167">jonas@northwind.io</span><svg viewBox="0 0 24 24" aria-hidden="true" class="p181"><path d="m8 10 4 4 4-4" class="p169"></path></svg></button></div><span data-part="ui-edc__file" class="p180"><svg viewBox="0 0 24 24" aria-hidden="true" class="p181"><path d="m15.5 7.5-6.4 6.4a1.8 1.8 0 0 0 2.5 2.5l6.7-6.7a3.5 3.5 0 0 0-5-5l-6.9 6.9a5.2 5.2 0 0 0 7.4 7.4l6-6" class="p169"></path></svg><span title="Renewal-quote.pdf" data-part="ui-edc__file-name" class="p182">Renewal-quote.pdf</span><button type="button" aria-label="Remove Renewal-quote.pdf" class="p183"><svg viewBox="0 0 24 24" aria-hidden="true" class="p184"><path d="M7 7l10 10M17 7 7 17" class="p169"></path></svg></button></span></div><div data-part="ui-edc__body" class="p23"><p dir="auto" title="Click to edit" data-part="ui-edc__text" class="p24">Dear Jonas Weber, this is a reminder that your Growth subscription is scheduled to renew on October 9 at $8,900 per year. Should you wish to adjust seats or billing, please review the attached quote: <a href="#" class="p25">Review quote</a></p></div><div data-part="ui-edc__tune" class="p26"><div role="group" aria-label="Tone" data-part="ui-edc__tones" class="p27"><button type="button" aria-pressed="false" class="p250">Friendly</button><button type="button" aria-pressed="false" class="p186">Short</button><button type="button" aria-pressed="true" class="p260">Formal</button><button type="button" aria-pressed="false" aria-label="Edit text" data-part="ui-edc__edit-btn" class="p188"><svg viewBox="0 0 24 24" aria-hidden="true" class="p189"><path d="M14.5 5.5 18.5 9.5M5 19l1-4L15.5 5.5l4 4L10 19l-5 0Z" class="p169"></path></svg></button></div><span data-part="ui-edc__hint" class="p190">⌘ Enter to send</span></div></div></div></div><div data-part="ui-edc__foot" class="p34"><span title="Renewal agent" data-part="ui-edc__agent" class="p191">Renewal agent</span><span data-tone="ok" data-part="ui-edc__badge" class="p192">Ready for review</span><div data-part="ui-edc__buttons" class="p37"><button type="button" data-part="ui-edc__secondary" class="p193">Discard</button><button type="button" data-part="ui-edc__primary" class="p194">Send email</button></div></div></div></div></div></template>
 <template id="active4-dark"><div data-part="stage__look" class="p40"><div data-part="email-draft-demo" class="p41"><div data-phase="draft" data-part="ui-edc" class="p214"><div data-part="ui-edc__record" class="p43"><div data-part="ui-edc__ref" class="p44"><span title="SUB-1182" data-part="ui-edc__id" class="p215">SUB-1182</span><span dir="auto" title="Renews in 5 days" data-part="ui-edc__status" class="p216">Renews in 5 days</span><span data-part="ui-edc__amount" class="p47">$8,900</span></div><span dir="auto" data-part="ui-edc__account" class="p48">Northwind Logistics</span></div><div data-smooth="" data-part="ui-edc__outer" class="p49"><div class="p50"><div data-part="ui-edc__draft" class="p50"><div data-part="ui-edc__meta" class="p51"><div data-part="ui-edc__to" class="p236"><span data-part="ui-edc__label" class="p53">To</span><button type="button" aria-haspopup="listbox" aria-expanded="false" title="Jonas Weber &lt;jonas@northwind.io&gt;" data-part="ui-edc__recipient" class="p237"><span dir="auto" data-part="ui-edc__name" class="p238">Jonas Weber</span><span data-part="ui-edc__email" class="p239">jonas@northwind.io</span><svg viewBox="0 0 24 24" aria-hidden="true" class="p221"><path d="m8 10 4 4 4-4" class="p222"></path></svg></button></div><span data-part="ui-edc__file" class="p240"><svg viewBox="0 0 24 24" aria-hidden="true" class="p221"><path d="m15.5 7.5-6.4 6.4a1.8 1.8 0 0 0 2.5 2.5l6.7-6.7a3.5 3.5 0 0 0-5-5l-6.9 6.9a5.2 5.2 0 0 0 7.4 7.4l6-6" class="p222"></path></svg><span title="Renewal-quote.pdf" data-part="ui-edc__file-name" class="p241">Renewal-quote.pdf</span><button type="button" aria-label="Remove Renewal-quote.pdf" class="p242"><svg viewBox="0 0 24 24" aria-hidden="true" class="p243"><path d="M7 7l10 10M17 7 7 17" class="p222"></path></svg></button></span></div><div data-part="ui-edc__body" class="p63"><p dir="auto" title="Click to edit" data-part="ui-edc__text" class="p64">Dear Jonas Weber, this is a reminder that your Growth subscription is scheduled to renew on October 9 at $8,900 per year. Should you wish to adjust seats or billing, please review the attached quote: <a href="#" class="p65">Review quote</a></p></div><div data-part="ui-edc__tune" class="p66"><div role="group" aria-label="Tone" data-part="ui-edc__tones" class="p67"><button type="button" aria-pressed="false" class="p258">Friendly</button><button type="button" aria-pressed="false" class="p226">Short</button><button type="button" aria-pressed="true" class="p261">Formal</button><button type="button" aria-pressed="false" aria-label="Edit text" data-part="ui-edc__edit-btn" class="p228"><svg viewBox="0 0 24 24" aria-hidden="true" class="p229"><path d="M14.5 5.5 18.5 9.5M5 19l1-4L15.5 5.5l4 4L10 19l-5 0Z" class="p222"></path></svg></button></div><span data-part="ui-edc__hint" class="p230">⌘ Enter to send</span></div></div></div></div><div data-part="ui-edc__foot" class="p74"><span title="Renewal agent" data-part="ui-edc__agent" class="p231">Renewal agent</span><span data-tone="ok" data-part="ui-edc__badge" class="p232">Ready for review</span><div data-part="ui-edc__buttons" class="p77"><button type="button" data-part="ui-edc__secondary" class="p233">Discard</button><button type="button" data-part="ui-edc__primary" class="p234">Send email</button></div></div></div></div></div></template>
 <script type="application/json" id="preview-settings">{"actions": [{"index": 0, "label": "Jonas Weber \u003cjonas@northwind.io>", "visible": true, "open": true, "view": "active0"}, {"index": 1, "label": "Remove Renewal-quote.pdf", "visible": true, "open": false, "view": "active1"}, {"index": 2, "label": "Friendly", "visible": true, "open": false, "view": "active2"}, {"index": 3, "label": "Short", "visible": true, "open": false, "view": "active3"}, {"index": 4, "label": "Formal", "visible": true, "open": false, "view": "active4"}], "phases": 0}</script>
-<script>// The exported document contains only the local markup, styles, and preview states.
+<script>function installDemo(root) {
+  const part=k=>'[data-part~="ui-edc__'+k+'"]';
+  const get=(k,within=root)=>within.querySelector(part(k));
+  const theme=document.documentElement.classList.contains('dark')?'dark':'light';
+  const sample=(n,k)=>get(k,document.getElementById('active'+n+'-'+theme).content).cloneNode(true);
+  const draft=get('draft'), outer=draft.parentElement, paragraph=get('text'), recipient=get('recipient');
+  const file=get('file'), attach=sample(1,'attach'), menu=sample(0,'menu'), badge=get('badge'), actions=get('buttons');
+  const tones=[...get('tones').querySelectorAll('button')].filter(b=>b!==get('edit-btn'));
+  const originals=tones.map((_,i)=>sample(i+2,'text').firstChild.textContent.trimEnd());
+  const link=paragraph.querySelector('a').cloneNode(true);
+  let person=get('name').textContent, tone=0, edited=null, editor, receipt, phase='draft', timer;
+  function body(){
+    return edited??originals[tone].replaceAll('Jonas Weber',person).replace(/\bJonas\b/g,person.split(' ')[0]);
+  }
+  function display(){
+    paragraph.replaceChildren(document.createTextNode(body()+' '),link);
+    tones.forEach((b,i)=>b.setAttribute('aria-pressed',String(edited===null&&i===tone)));
+  }
+  function closeMenu(){menu.remove();recipient.setAttribute('aria-expanded','false')}
+  function endEdit(){
+    if(!editor)return;
+    const field=editor;editor=null;field.onblur=null;
+    edited=field.value;field.replaceWith(paragraph);
+    get('edit-btn').setAttribute('aria-pressed','false');display();
+  }
+  function edit(){
+    if(editor||phase!=='draft')return;
+    closeMenu();editor=document.createElement('textarea');editor.setAttribute('aria-label','Email text');
+    editor.value=body();paragraph.replaceWith(editor);get('edit-btn').setAttribute('aria-pressed','true');
+    function fit(){editor.style.height='auto';editor.style.height=editor.scrollHeight+'px'}
+    editor.oninput=()=>{edited=editor.value;fit()};
+    editor.onkeydown=e=>{if(e.key==='Escape'){e.preventDefault();endEdit();get('edit-btn').focus();return}if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)){e.preventDefault();send()}};
+    editor.onblur=endEdit;editor.focus();fit();
+  }
+  function finish(sent){
+    phase=sent?'sent':'discarded';badge.textContent=sent?'Sent':'Discarded';
+    const attached=file.isConnected;draft.remove();receipt=document.createElement('div');receipt.dataset.emailReceipt='';
+    receipt.append(sent?'Sent to '+person+(attached?' with '+get('file-name',file).textContent:''):'Draft discarded');
+    const undo=document.createElement('button');undo.type='button';undo.textContent='Undo';receipt.append(undo);outer.append(receipt);
+    actions.hidden=true;
+    undo.onclick=()=>{phase='draft';receipt.replaceWith(draft);actions.hidden=false;get('primary').disabled=false;get('secondary').disabled=false;
+      get('primary').textContent='Send email';badge.textContent='Ready for review';};
+    undo.focus({preventScroll:true});
+  }
+  function send(){
+    if(phase!=='draft')return;closeMenu();endEdit();phase='sending';get('primary').disabled=get('secondary').disabled=true;
+    get('primary').textContent='Sending';timer=setTimeout(()=>finish(true),900);
+  }
+  function outside(e){if(!get('to')?.contains(e.target))closeMenu()}
+  document.addEventListener('pointerdown',outside);
+  root.addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.isConnected){closeMenu();recipient.focus()}});
+  recipient.onclick=()=>{
+    if(menu.isConnected){closeMenu();return}
+    get('to').append(menu);recipient.setAttribute('aria-expanded','true');
+    menu.querySelectorAll('button').forEach(option=>option.setAttribute('aria-selected',String(get('menu-text',option).firstChild.textContent===person)));
+  };
+  menu.onclick=e=>{
+    const option=e.target.closest('[role=option]');if(!option)return;
+    const text=get('menu-text',option),name=text.firstChild.textContent,email=text.querySelector('small').textContent;
+    if(edited!==null)edited=edited.replaceAll(person,name).replaceAll(person.split(' ')[0],name.split(' ')[0]);
+    person=name;get('name',recipient).textContent=name;get('email',recipient).textContent=email;recipient.ariaLabel=name+' <'+email+'>';closeMenu();display();recipient.focus();
+  };
+  file.querySelector('button').onclick=()=>file.replaceWith(attach);attach.onclick=()=>attach.replaceWith(file);
+  tones.forEach((b,i)=>b.onclick=()=>{endEdit();tone=i;edited=null;display()});
+  paragraph.onclick=e=>{if(!e.target.closest('a'))edit()};get('edit-btn').onclick=edit;
+  get('secondary').onclick=()=>{closeMenu();endEdit();finish(false)};get('primary').onclick=send;
+  return ()=>{clearTimeout(timer);document.removeEventListener('pointerdown',outside)};
+}
+
+// Mount the matching example when the preview opens or crosses its compact breakpoint.
 (() => {
-  const settings = JSON.parse(document.getElementById('preview-settings').textContent);
   const stage = document.querySelector('main');
   const compact = matchMedia('(max-width:560px)');
   const theme = new URLSearchParams(location.search).get('theme') || document.documentElement.dataset.theme || 'light';
   document.documentElement.classList.toggle('dark', theme === 'dark');
-  let state = 'base';
-  let running = true;
-  const controls = 'button:not(:disabled),[role=button],[role=treeitem],[role=tab],[role=radio],[role=option],summary,[role=switch],[role=checkbox],input[type=checkbox],input[type=radio]';
-  function show(next) {
-    const prefix = next === 'base' && compact.matches ? 'mobile' : next;
-    const template = document.getElementById(prefix+'-'+theme) || document.getElementById(next+'-'+theme);
-    if (!template) return;
+  let cleanup;
+  function mount() {
+    cleanup?.();
+    const template = document.getElementById((compact.matches ? 'mobile-' : 'base-') + theme);
     stage.replaceChildren(template.content.cloneNode(true));
-    state = next;
+    cleanup = installDemo(stage.firstElementChild);
   }
-  function label(control) {
-    return (control.getAttribute('aria-label') || control.title || control.innerText || '').trim().slice(0,160);
-  }
-  function activate(event) {
-    const target=event.target.closest(controls);
-    if (!target) return;
-    running=false;
-    const key=label(target),index=[...stage.querySelectorAll(controls)].indexOf(target);
-    const match=settings.actions.find(a=>a.label===key&&a.index===index)||settings.actions.find(a=>a.label===key);
-    if(match && match.view!==state)show(match.view);
-    else if(state!=='base')show('base');
-    else return;
-    const replacement=[...stage.querySelectorAll(controls)].find(n=>label(n)===key);
-    replacement?.focus({preventScroll:true});
-  }
-  stage.addEventListener('click',activate);
-  if (settings.actions.some(action => action.hover)) {
-    const selector = '[data-part~="hvc-demo__link"]';
-    const cardSelector = '[data-part="ui-hvcc"]';
-    let closeTimer;
-    function closeCard() {
-      const card = stage.querySelector(cardSelector);
-      if (card) card.style.display = 'none';
-    }
-    function hover(event) {
-      const link = event.target.closest(selector);
-      clearTimeout(closeTimer);
-      if (!link) {
-        if (!event.target.closest(cardSelector)) closeTimer = setTimeout(closeCard, 120);
-        return;
-      }
-      const index = [...stage.querySelectorAll(selector)].indexOf(link);
-      const target = settings.actions.find(action => action.hover && action.index === index);
-      if (!target) return;
-      running = false;
-      if (state !== target.view) show(target.view);
-      const anchor = stage.querySelectorAll(selector)[index];
-      const card = stage.querySelector(cardSelector);
-      if (!card || !anchor) return;
-      card.style.display = 'block';
-      const rect = anchor.getBoundingClientRect();
-      Object.assign(card.style, {
-        position:'fixed', zIndex:'3', margin:'0', right:'auto', bottom:'auto',
-        top: (rect.bottom + 8 + card.offsetHeight <= innerHeight ? rect.bottom + 8 : Math.max(4, rect.top - card.offsetHeight - 8)) + 'px',
-        left: Math.max(4, Math.min(rect.left, innerWidth - card.offsetWidth - 4)) + 'px'
-      });
-      if (event.type === 'focusin' && document.activeElement !== anchor) anchor.focus();
-    }
-    stage.addEventListener('pointerover', hover);
-    stage.addEventListener('focusin', hover);
-    stage.addEventListener('pointerleave', closeCard);
-    document.addEventListener('keydown', event => {
-      if (event.key === 'Escape') requestAnimationFrame(closeCard);
-    });
-  }
-  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&state!=='base')show('base')});
-  stage.addEventListener('input',()=>running=false);
-  compact.addEventListener('change',()=>show('base'));
-  show('base');
-  if(settings.phases && !matchMedia('(prefers-reduced-motion: reduce)').matches){
-    let phase=0;setInterval(()=>{if(running&&!document.hidden){phase=(phase+1)%(settings.phases+1);show(phase?'phase'+phase:'base')}},3200);
-  }
+  compact.addEventListener('change', mount);
+  mount();
 })();
 </script></body></html>

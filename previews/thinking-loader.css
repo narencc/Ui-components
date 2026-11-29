@@ -128,4 +128,13 @@ html{color-scheme:light;background:#fafafa}html.dark{background:#202022;color-sc
 .p120{display:block;position:absolute;inset:0px;top:0px;right:0px;bottom:0px;left:0px;box-sizing:border-box;overflow-x:visible;overflow-y:visible;width:100%;height:100%;border-top:0px none rgba(255, 255, 255, 0.62);border-right:0px none rgba(255, 255, 255, 0.62);border-bottom:0px none rgba(255, 255, 255, 0.62);border-left:0px none rgba(255, 255, 255, 0.62);outline:rgba(255, 255, 255, 0.62) none 3px;transform-origin:8px 8px;fill:none;stroke:rgb(79, 176, 254);stroke-width:1.2px;stroke-linecap:round;stroke-linejoin:round;}
 .p121{display:block;position:relative;inset:0px;box-sizing:border-box;overflow-x:hidden;overflow-y:hidden;width:98px;height:20px;min-width:0px;border-top:0px none rgba(255, 255, 255, 0.62);border-right:0px none rgba(255, 255, 255, 0.62);border-bottom:0px none rgba(255, 255, 255, 0.62);border-left:0px none rgba(255, 255, 255, 0.62);outline:rgba(255, 255, 255, 0.62) none 3px;transform-origin:49px 10px;}
 .p122{display:block;position:absolute;inset:0px 1.10938px 0px 0px;top:0px;left:0px;box-sizing:border-box;border-top:0px none rgba(255, 255, 255, 0.9);border-right:0px none rgba(255, 255, 255, 0.9);border-bottom:0px none rgba(255, 255, 255, 0.9);border-left:0px none rgba(255, 255, 255, 0.9);outline:rgba(255, 255, 255, 0.9) none 3px;color:rgba(255, 255, 255, 0.9);white-space:nowrap;transform:matrix(1, 0, 0, 1, 0, 0);transform-origin:48.4453px 10px;filter:blur(0px);}
-main{display:block;min-height:100vh}main>[data-part="stage__look"]{height:auto;min-height:100vh;align-content:normal;box-sizing:border-box;}
+main{display:block;min-height:100vh}main>[data-part="stage__look"]{height:auto;min-height:100vh;align-content:normal;box-sizing:border-box;}main [data-part~="ui-tlc"] { width: fit-content; max-width: 100%; }
+main [data-part~="ui-tlc__text"] { min-width: 0; transition: width 320ms ease; }
+main [data-part~="ui-tlc__label"] { inset: 0 auto auto 0; width: max-content; max-width: none; }
+@media (prefers-reduced-motion: reduce) {
+  main [data-part~="ui-tlc__text"] { transition: none; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  main [data-part~="ui-tlc__spinner"] line { animation: thinking-ray 800ms linear infinite; }
+}
+@keyframes thinking-ray { from { opacity: 1; } to { opacity: .2; } }

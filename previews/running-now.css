@@ -349,6 +349,7 @@ main [data-part~="ui-rnc__chev"]:nth-child(3){transition:translate 0.2s cubic-be
 /* Theme colors used by animated SVGs and controls */
 main{--ui-rnc-amber:#e8b000;--ui-rnc-muted:rgba(0, 0, 0, 0.45);--ui-rnc-orange:#f28a2e}
 html.dark main{--ui-rnc-amber:#e6c24d;--ui-rnc-muted:rgba(255, 255, 255, 0.46);--ui-rnc-orange:#f2a15c}
+@media(max-width:560px){[data-part~="rn-demo__bar"] {position:relative} [data-part~="ui-rnc"] {position:static!important} [data-part~="ui-rnc__panel"] {inset:calc(100% + 4px) 0 auto auto!important;max-width:100%;box-sizing:border-box} [data-part~="ui-rnc__row"],[data-part~="ui-rnc__main"] {min-width:0;max-width:100%}}
 /* Shared Pro interaction styles */
 main [data-filtered-out],main [hidden]{display:none!important}
 main [data-local-range], main tr[data-local-selected]>td{background-color:color-mix(in srgb,#4c83e6 12%,transparent)}

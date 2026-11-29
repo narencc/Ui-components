@@ -218,7 +218,8 @@ function init(el) {
     return out;
   };
 
-  let code = clean(input.value);
+  input.value = "";
+  let code = "";
   let idx = Math.min(code.length, length - 1);
   let focused = false;
   let status = el.getAttribute("data-status") || "idle";
@@ -489,6 +490,64 @@ function init(el) {
   const ro = new ResizeObserver(() => (el.isConnected ? layout() : ro.disconnect()));
   ro.observe(slots);
 
+  // The preview demonstrates one rejected code and one accepted code before yielding to manual input.
+  const demoTimers = [];
+  let demonstrating = true;
+  let attempts = 3;
+  function setAttempts(remaining) {
+    attempts = remaining;
+    const hint = remaining ? remaining + (remaining === 1 ? " try left." : " tries left.") : "Request a new code.";
+    msgText.querySelector("span").textContent = "That code didn't work. " + hint;
+  }
+  function verify(digits) {
+    el.dataset.status = "verifying";
+    const timer = setTimeout(() => {
+      if (!el.isConnected) return;
+      if (digits === "482913") el.dataset.status = "success";
+      else {
+        setAttempts(Math.max(0, attempts - 1));
+        el.dataset.status = "error";
+      }
+    }, 1000);
+    if (demonstrating) demoTimers.push(timer);
+  }
+  function resetExample() {
+    demonstrating = false;
+    demoTimers.forEach(clearTimeout);
+    timers.forEach(clearTimeout);
+    slots.removeAttribute("data-clearing");
+    locked = false;
+    setAttempts(3);
+    el.dataset.status = "idle";
+    onStatus();
+    commit("", 0, false);
+  }
+  function takeControl() {
+    if (demonstrating) resetExample();
+  }
+  for (const event of ["pointerdown","focusin","keydown","beforeinput","paste"]) {
+    el.addEventListener(event,takeControl,true);
+  }
+  el.addEventListener("complete", event => verify(event.detail.code));
+  el.addEventListener("resend", () => {
+    setAttempts(3);
+    el.dataset.status = "idle";
+    commit("",0,false);
+  });
+  el.addEventListener("valuechange", event => {
+    if (el.dataset.status === "error" && event.detail.code.length) el.dataset.status = "idle";
+  });
+  function later(ms, action) {
+    demoTimers.push(setTimeout(() => { if (el.isConnected && demonstrating) action(); }, ms));
+  }
+  for (const [digits, start] of [["481973",700],["482913",4450]]) {
+    for (let i = 1; i <= digits.length; i++) {
+      later(start + (i-1)*150, () => commit(digits.slice(0,i),i,false));
+    }
+    later(start + 1050, () => verify(digits));
+  }
+  later(9700, resetExample);
+
   if (el.hasAttribute("data-autofocus")) input.focus({ preventScroll: true });
   render();
   if (resendBox) tick();
@@ -496,17 +555,6 @@ function init(el) {
 
 root.querySelectorAll(".ui-otp").forEach(init);
 
-// Demo: what a page does with the events – verify on complete, 482913 is the right code
-root.addEventListener("complete", (e) => {
-  const otp = e.target;
-  if (!otp.matches(".ui-otp")) return;
-  otp.dataset.status = "verifying";
-  setTimeout(() => (otp.dataset.status = e.detail.code === "482913" ? "success" : "error"), 1400);
-});
-root.addEventListener("valuechange", (e) => {
-  // Typing again after an error goes back to idle
-  if (e.target.dataset.status === "error" && e.detail.code.length) e.target.dataset.status = "idle";
-});
 root.querySelector("[data-otp-reset]")?.addEventListener("click", () => {
   const otp = root.querySelector(".ui-otp");
   otp.dataset.status = "idle";

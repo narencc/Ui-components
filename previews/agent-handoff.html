@@ -861,6 +861,10 @@ main [data-part~="ui-ahc__dot"],
 main [data-part~="ui-ahc__line"]{transition:stroke 0.3s}
 }
 /* End Clean preview motion */
+/* Keep the lane header in place while the expanded cards can scroll. */
+main [data-part~="ui-ahc__col"] { display:flex; flex-direction:column; min-height:0; }
+main [data-part~="ui-ahc__cards"] { min-height:0; overflow-y:auto; overflow-x:hidden; align-content:start; overscroll-behavior-y:contain; }
+main [data-part~="ui-ahc__cards"] > li { flex-shrink:0; }
 /* Shared Pro interaction styles */
 main [data-filtered-out],main [hidden]{display:none!important}
 main [data-local-range], main tr[data-local-selected]>td{background-color:color-mix(in srgb,#4c83e6 12%,transparent)}

@@ -1014,6 +1014,8 @@ main [data-part~="ui-crsc__msg"] > [data-part~="ui-crsc__more"]{right:auto;botto
 /* End fluid layout constraints */
 main [data-part~="ui-crsc__at"] { margin-left: auto; }
 
+main :has(>[data-part="ui-crsc__scroll"]){position:relative}
+main [data-part="ui-crsc__new"]{position:absolute;left:50%;bottom:8px;transform:translateX(-50%);z-index:2;padding:4px 10px;border:1px solid #8885;border-radius:20px;background:Canvas;color:CanvasText;box-shadow:0 1px 4px #0002;cursor:pointer;font:inherit;font-size:12px}
 /* Shared Pro interaction styles */
 main [data-filtered-out],main [hidden]{display:none!important}
 main [data-local-range], main tr[data-local-selected]>td{background-color:color-mix(in srgb,#4c83e6 12%,transparent)}

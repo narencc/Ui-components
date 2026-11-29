@@ -12,11 +12,12 @@ function installFinder({stage,model,render,replace,insert,setAttributes,pause,qu
     if(!current().items.some(r=>r.id===id))return;
     selected=id;pause();
     const detail=entries[key(id)];
-    rows().forEach(row=>{const active=row.dataset.item===id;setAttributes(row,{'aria-selected':String(active),tabindex:active?'0':'-1'});if(active&&focus)row.focus({preventScroll:true})});
+    rows().forEach(row=>{const active=row.dataset.item===id;row.setAttribute('aria-selected',String(active));row.toggleAttribute('data-on',active);row.tabIndex=active?0:-1;if(active&&focus)row.focus({preventScroll:true})});
     if(detail?.panel!=null&&panel())replace(panel(),detail.panel);
   }
   function draw(){
-    pause();render(current()[layout]);const back=stage.querySelector('[aria-label=Back]'),forward=stage.querySelector('[aria-label=Forward]');
+    pause();render(current()[layout]);stage.firstElementChild.setAttribute('data-folder-view','');
+    const back=stage.querySelector('[aria-label=Back]'),forward=stage.querySelector('[aria-label=Forward]');
     if(back)back.disabled=pos===0;if(forward)forward.disabled=pos===trail.length-1;
     const field=stage.querySelector('input');if(field)field.value=query;filter();if(selected)select(selected);
   }

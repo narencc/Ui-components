@@ -1,80 +1,84 @@
-// The exported document contains only the local markup, styles, and preview states.
+// A focused scrollport must accept keyboard input even on browsers that reserve arrow keys for the page.
+function enableScrollKeys(view) {
+  view.addEventListener('keydown', event => {
+    if (event.target !== view || event.metaKey || event.ctrlKey || event.altKey) return;
+    const horizontal = view.scrollWidth > view.clientWidth + 1;
+    const vertical = view.scrollHeight > view.clientHeight + 1;
+    const axes = {ArrowRight:['left',40],ArrowLeft:['left',-40],ArrowDown:['top',40],ArrowUp:['top',-40]};
+    const step = axes[event.key];
+    if (step && (step[0] === 'top' ? vertical : horizontal)) {
+      event.preventDefault();
+      view.scrollBy({[step[0]]:step[1]});
+    } else if ((vertical || horizontal) && ['Home','End','PageDown','PageUp'].includes(event.key)) {
+      event.preventDefault();
+      const axis = vertical ? 'top' : 'left';
+      if (event.key === 'Home' || event.key === 'End') {
+        view.scrollTo({[axis]:event.key === 'Home' ? 0 : vertical ? view.scrollHeight : view.scrollWidth});
+      } else {
+        view.scrollBy({[axis]:(event.key === 'PageDown' ? 1 : -1) * (vertical ? view.clientHeight : view.clientWidth) * .9});
+      }
+    }
+  });
+}
+
+function installDemo(root) {
+  const observers = [];
+  root.querySelectorAll('[data-part~="ui-codec"]').forEach(block => {
+    const button = block.querySelector('button');
+    const region = block.querySelector('[data-part~="ui-codec__sr"]');
+    const viewport = block.querySelector('[data-part~="ui-codec__scroll"]');
+    enableScrollKeys(viewport);
+    const fit = () => {
+      if (viewport.scrollWidth > viewport.clientWidth) viewport.tabIndex = 0;
+      else viewport.removeAttribute('tabindex');
+    };
+    const observer = new ResizeObserver(fit);
+    observer.observe(viewport); observers.push(observer);
+    let timer;
+    button.addEventListener('click', async () => {
+      const lines = [...block.querySelectorAll('[data-part~="ui-codec__text"]')];
+      const source = lines.map(line => line.textContent).join('\n') + (block.hasAttribute('data-numbers') ? '\n' : '');
+      try {
+        await navigator.clipboard.writeText(source);
+      } catch {
+        const text = document.createElement('textarea');
+        text.style.cssText = 'position:fixed;opacity:0';
+        text.value = source;
+        document.body.append(text);
+        text.select();
+        const copied = document.execCommand('copy');
+        text.remove();
+        button.focus({preventScroll:true});
+        if (!copied) return;
+      }
+      button.dataset.copied = 'true';
+      button.setAttribute('aria-label', 'Copied');
+      button.title = region.textContent = 'Copied';
+      clearTimeout(timer);
+      timer = setTimeout(() => {
+        delete button.dataset.copied;
+        button.setAttribute('aria-label', 'Copy code');
+        button.title = 'Copy code';
+        region.textContent = '';
+      }, 1400);
+    });
+  });
+  return () => observers.forEach(observer => observer.disconnect());
+}
+
+// Mount the matching example when the preview opens or crosses its compact breakpoint.
 (() => {
-  const settings = JSON.parse(document.getElementById('preview-settings').textContent);
   const stage = document.querySelector('main');
   const compact = matchMedia('(max-width:560px)');
   const theme = new URLSearchParams(location.search).get('theme') || document.documentElement.dataset.theme || 'light';
   document.documentElement.classList.toggle('dark', theme === 'dark');
-  let state = 'base';
-  let running = true;
-  const controls = 'button:not(:disabled),[role=button],[role=treeitem],[role=tab],[role=radio],[role=option],summary,[role=switch],[role=checkbox],input[type=checkbox],input[type=radio]';
-  function show(next) {
-    const prefix = next === 'base' && compact.matches ? 'mobile' : next;
-    const template = document.getElementById(prefix+'-'+theme) || document.getElementById(next+'-'+theme);
-    if (!template) return;
+  let cleanup;
+  function mount() {
+    cleanup?.();
+    const template = document.getElementById((compact.matches ? 'mobile-' : 'base-') + theme);
     stage.replaceChildren(template.content.cloneNode(true));
-    state = next;
+    cleanup = installDemo(stage.firstElementChild);
   }
-  function label(control) {
-    return (control.getAttribute('aria-label') || control.title || control.innerText || '').trim().slice(0,160);
-  }
-  function activate(event) {
-    const target=event.target.closest(controls);
-    if (!target) return;
-    running=false;
-    const key=label(target),index=[...stage.querySelectorAll(controls)].indexOf(target);
-    const match=settings.actions.find(a=>a.label===key&&a.index===index)||settings.actions.find(a=>a.label===key);
-    if(match && match.view!==state)show(match.view);
-    else if(state!=='base')show('base');
-    else return;
-    const replacement=[...stage.querySelectorAll(controls)].find(n=>label(n)===key);
-    replacement?.focus({preventScroll:true});
-  }
-  stage.addEventListener('click',activate);
-  if (settings.actions.some(action => action.hover)) {
-    const selector = '[data-part~="hvc-demo__link"]';
-    const cardSelector = '[data-part="ui-hvcc"]';
-    let closeTimer;
-    function closeCard() {
-      const card = stage.querySelector(cardSelector);
-      if (card) card.style.display = 'none';
-    }
-    function hover(event) {
-      const link = event.target.closest(selector);
-      clearTimeout(closeTimer);
-      if (!link) {
-        if (!event.target.closest(cardSelector)) closeTimer = setTimeout(closeCard, 120);
-        return;
-      }
-      const index = [...stage.querySelectorAll(selector)].indexOf(link);
-      const target = settings.actions.find(action => action.hover && action.index === index);
-      if (!target) return;
-      running = false;
-      if (state !== target.view) show(target.view);
-      const anchor = stage.querySelectorAll(selector)[index];
-      const card = stage.querySelector(cardSelector);
-      if (!card || !anchor) return;
-      card.style.display = 'block';
-      const rect = anchor.getBoundingClientRect();
-      Object.assign(card.style, {
-        position:'fixed', zIndex:'3', margin:'0', right:'auto', bottom:'auto',
-        top: (rect.bottom + 8 + card.offsetHeight <= innerHeight ? rect.bottom + 8 : Math.max(4, rect.top - card.offsetHeight - 8)) + 'px',
-        left: Math.max(4, Math.min(rect.left, innerWidth - card.offsetWidth - 4)) + 'px'
-      });
-      if (event.type === 'focusin' && document.activeElement !== anchor) anchor.focus();
-    }
-    stage.addEventListener('pointerover', hover);
-    stage.addEventListener('focusin', hover);
-    stage.addEventListener('pointerleave', closeCard);
-    document.addEventListener('keydown', event => {
-      if (event.key === 'Escape') requestAnimationFrame(closeCard);
-    });
-  }
-  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&state!=='base')show('base')});
-  stage.addEventListener('input',()=>running=false);
-  compact.addEventListener('change',()=>show('base'));
-  show('base');
-  if(settings.phases && !matchMedia('(prefers-reduced-motion: reduce)').matches){
-    let phase=0;setInterval(()=>{if(running&&!document.hidden){phase=(phase+1)%(settings.phases+1);show(phase?'phase'+phase:'base')}},3200);
-  }
+  compact.addEventListener('change', mount);
+  mount();
 })();

@@ -57,7 +57,7 @@ main{padding:0}
 .arrival.reverse{rotate:180deg;transform-origin:center}
 dialog{width:208px;padding:10px;border-radius:8px;box-shadow:0 4px 16px #0002,var(--card-shadow)}dialog::backdrop{background:transparent}
 @media(min-width:724px){.branches{display:flex}}
-@media(max-width:723px){.crew{width:100%}.crew header{margin-bottom:16px}.project{margin-left:-8px}.tree{width:100%}.lead{display:block;padding:0;margin-bottom:10px}.branches{display:grid;grid-template-columns:minmax(0,1fr);justify-content:stretch;margin-left:28px;gap:10px}.branch{grid-template-columns:minmax(0,1fr)}.slot{width:100%}.subslot{width:calc(100% - 28px)}.summary{font-size:12px;gap:6px}.project{font-size:13px}.detail form{min-width:0}}
+@media(max-width:723px){.crew{width:100%}.crew header{margin-bottom:16px}.project{margin-left:0}.tree{width:100%}.lead{display:block;padding:0;margin-bottom:10px}.branches{display:grid;grid-template-columns:minmax(0,1fr);justify-content:stretch;margin-left:28px;gap:10px}.branch{grid-template-columns:minmax(0,1fr)}.slot{width:100%}.subslot{width:calc(100% - 28px)}.summary{font-size:12px;gap:6px}.project{font-size:13px}.detail form{min-width:0}}
 @keyframes crew-enter{from{opacity:0;transform:translateY(6px) scale(.98)}to{opacity:1;transform:none}}
 @keyframes crew-draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
 @keyframes crew-twinkle{50%{opacity:.2}}

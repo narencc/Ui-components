@@ -50,7 +50,12 @@ function installChatComposer(api){
     const width=Math.min(i===0?body.clientWidth:i===1?468:260,body.clientWidth);
     Object.assign(menu.style,{display:'block',visibility:'visible',opacity:'1',pointerEvents:'auto',transform:'none',width:width+'px',maxHeight:'min(50vh,350px)',overflowY:'auto',zIndex:20});
     const left=i===0?0:Math.max(0,Math.min(body.clientWidth-width,(button.left-container.left)/scale));
-    Object.assign(menu.style,{left:left+'px',top:((button.top-container.top)/scale-menu.offsetHeight-6)+'px'});
+    const above=(button.top-6)/scale, below=(innerHeight-button.bottom-6)/scale;
+    const opensAbove=menu.offsetHeight+6<=above || above>=below;
+    const available=Math.max(48,(opensAbove?above:below)-6);
+    menu.style.maxHeight=Math.min(350,available)+'px';
+    const top=opensAbove?(button.top-container.top)/scale-menu.offsetHeight-6:(button.bottom-container.top)/scale+6;
+    Object.assign(menu.style,{left:left+'px',top:top+'px'});
     const panel=one('menu-panel',menu);panel.focus({preventScroll:true});highlight(Math.max(0,options().findIndex(opt=>opt.getAttribute('aria-selected')==='true')));enter(menu);
   }
   function pick(opt){

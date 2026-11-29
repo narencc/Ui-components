@@ -202,7 +202,11 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 .p105{box-sizing:border-box;border-top:0px none rgba(255, 255, 255, 0.9);border-right:0px none rgba(255, 255, 255, 0.9);border-bottom:0px none rgba(255, 255, 255, 0.9);border-left:0px none rgba(255, 255, 255, 0.9);outline:rgba(255, 255, 255, 0.9) none 2.67857px;background-image:linear-gradient(rgba(255, 255, 255, 0.3), rgba(255, 255, 255, 0.3));background-size:0% 1px;background-position:0px 60%;background-repeat:no-repeat;transform-origin:0px 0px;}
 .p106{display:block;position:absolute;inset:0px;top:0px;right:0px;bottom:0px;left:0px;box-sizing:border-box;overflow-x:hidden;overflow-y:hidden;border-top:0px none rgba(0, 0, 0, 0.88);border-right:0px none rgba(0, 0, 0, 0.88);border-bottom:0px none rgba(0, 0, 0, 0.88);border-left:0px none rgba(0, 0, 0, 0.88);border-radius:2px;outline:rgba(0, 0, 0, 0.88) none 2.67857px;background-color:rgba(0, 96, 226, 0.765);transform:matrix(0, 0, 0, 1, 0, 0);transform-origin:0px 1.99498px;}
 .p107{display:block;position:absolute;inset:0px;top:0px;right:0px;bottom:0px;left:0px;box-sizing:border-box;overflow-x:hidden;overflow-y:hidden;border-top:0px none rgba(255, 255, 255, 0.9);border-right:0px none rgba(255, 255, 255, 0.9);border-bottom:0px none rgba(255, 255, 255, 0.9);border-left:0px none rgba(255, 255, 255, 0.9);border-radius:2px;outline:rgba(255, 255, 255, 0.9) none 2.67857px;background-color:rgb(79, 176, 254);transform:matrix(0, 0, 0, 1, 0, 0);transform-origin:0px 1.99498px;}
-main{display:block;min-height:100vh}main>[data-part="stage__look"]{height:auto;min-height:100vh;align-content:normal;box-sizing:border-box;}@media(min-width:561px){[data-part="ui-progressc"]{zoom:1.12}}</style></head><body><main class="component-demo" aria-label="Progress Tracker"></main>
+main{display:block;min-height:100vh}main>[data-part="stage__look"]{height:auto;min-height:100vh;align-content:normal;box-sizing:border-box;}@media(min-width:561px){[data-part="ui-progressc"]{zoom:1.12}}main [data-part~="ui-progressc__fill"] {transform-origin:left;transition:transform .3s ease;}
+main [role=checkbox][aria-checked=false] svg {opacity:0;}
+main [role=checkbox][aria-checked=true] svg {opacity:1;}
+main [role=checkbox][aria-checked=true] [data-part~="ui-progressc__check"] {background:#478561;color:white;}
+</style></head><body><main class="component-demo" aria-label="Progress Tracker"></main>
 <template id="base-light"><div data-part="stage__look" class="p0"><div data-part="progress-demo" class="p1"><div data-part="ui-progressc" class="p2"><div data-part="ui-progressc__head" class="p3"><h3 dir="auto" title="Getting started" data-part="ui-progressc__title" class="p4">Getting started</h3><span aria-hidden="true" data-part="ui-progressc__count" class="p5"><span data-part="ui-progressc__digit" class="p6">1</span>/5</span></div><div role="progressbar" aria-label="Getting started" aria-valuemin="0" aria-valuemax="5" aria-valuenow="1" aria-valuetext="1 of 5 done" data-part="ui-progressc__bar" class="p7"><span data-part="ui-progressc__fill" class="p8"><span data-part="ui-progressc__shine" class="p9"></span></span></div><ul data-part="ui-progressc__list" class="p10"><li class="p11"><button type="button" role="checkbox" aria-checked="false" data-part="ui-progressc__step" class="p12"><span aria-hidden="true" data-part="ui-progressc__check" class="p13"><svg viewBox="0 0 24 24" class="p14"><path d="M6.5 12.5l3.5 3.5 7.5-8" pathLength="1" class="p15"></path></svg></span><span title="Connect your tools" data-part="ui-progressc__label" class="p16"><span dir="auto" class="p17">Connect your tools</span></span></button></li><li class="p11"><button type="button" role="checkbox" aria-checked="false" data-part="ui-progressc__step" class="p12"><span aria-hidden="true" data-part="ui-progressc__check" class="p13"><svg viewBox="0 0 24 24" class="p14"><path d="M6.5 12.5l3.5 3.5 7.5-8" pathLength="1" class="p15"></path></svg></span><span title="Turn on notifications" data-part="ui-progressc__label" class="p16"><span dir="auto" class="p17">Turn on notifications</span></span></button></li><li class="p11"><button type="button" role="checkbox" aria-checked="false" data-part="ui-progressc__step" class="p12"><span aria-hidden="true" data-part="ui-progressc__check" class="p13"><svg viewBox="0 0 24 24" class="p14"><path d="M6.5 12.5l3.5 3.5 7.5-8" pathLength="1" class="p15"></path></svg></span><span title="Catch up on blockers" data-part="ui-progressc__label" class="p16"><span dir="auto" class="p17">Catch up on blockers</span></span></button></li><li class="p11"><button type="button" role="checkbox" aria-checked="false" data-part="ui-progressc__step" class="p12"><span aria-hidden="true" data-part="ui-progressc__check" class="p13"><svg viewBox="0 0 24 24" class="p14"><path d="M6.5 12.5l3.5 3.5 7.5-8" pathLength="1" class="p15"></path></svg></span><span title="Summarize priorities" data-part="ui-progressc__label" class="p16"><span dir="auto" class="p17">Summarize priorities</span></span></button></li><li class="p11"><button type="button" role="checkbox" aria-checked="true" data-part="ui-progressc__step" class="p12"><span aria-hidden="true" data-part="ui-progressc__check" class="p18"><svg viewBox="0 0 24 24" class="p19"><path d="M6.5 12.5l3.5 3.5 7.5-8" pathLength="1" class="p20"></path></svg></span><span title="Create a project" data-part="ui-progressc__label" class="p21"><span dir="auto" class="p22">Create a project</span></span></button></li></ul></div></div></div></template>
 <template id="base-dark"><div data-part="stage__look" class="p23"><div data-part="progress-demo" class="p24"><div data-part="ui-progressc" class="p25"><div data-part="ui-progressc__head" class="p26"><h3 dir="auto" title="Getting started" data-part="ui-progressc__title" class="p27">Getting started</h3><span aria-hidden="true" data-part="ui-progressc__count" class="p28"><span data-part="ui-progressc__digit" class="p29">1</span>/5</span></div><div role="progressbar" aria-label="Getting started" aria-valuemin="0" aria-valuemax="5" aria-valuenow="1" aria-valuetext="1 of 5 done" data-part="ui-progressc__bar" class="p30"><span data-part="ui-progressc__fill" class="p31"><span data-part="ui-progressc__shine" class="p32"></span></span></div><ul data-part="ui-progressc__list" class="p33"><li class="p34"><button type="button" role="checkbox" aria-checked="false" data-part="ui-progressc__step" class="p35"><span aria-hidden="true" data-part="ui-progressc__check" class="p36"><svg viewBox="0 0 24 24" class="p37"><path d="M6.5 12.5l3.5 3.5 7.5-8" pathLength="1" class="p38"></path></svg></span><span title="Connect your tools" data-part="ui-progressc__label" class="p39"><span dir="auto" class="p40">Connect your tools</span></span></button></li><li class="p34"><button type="button" role="checkbox" aria-checked="false" data-part="ui-progressc__step" class="p35"><span aria-hidden="true" data-part="ui-progressc__check" class="p36"><svg viewBox="0 0 24 24" class="p37"><path d="M6.5 12.5l3.5 3.5 7.5-8" pathLength="1" class="p38"></path></svg></span><span title="Turn on notifications" data-part="ui-progressc__label" class="p39"><span dir="auto" class="p40">Turn on notifications</span></span></button></li><li class="p34"><button type="button" role="checkbox" aria-checked="false" data-part="ui-progressc__step" class="p35"><span aria-hidden="true" data-part="ui-progressc__check" class="p36"><svg viewBox="0 0 24 24" class="p37"><path d="M6.5 12.5l3.5 3.5 7.5-8" pathLength="1" class="p38"></path></svg></span><span title="Catch up on blockers" data-part="ui-progressc__label" class="p39"><span dir="auto" class="p40">Catch up on blockers</span></span></button></li><li class="p34"><button type="button" role="checkbox" aria-checked="false" data-part="ui-progressc__step" class="p35"><span aria-hidden="true" data-part="ui-progressc__check" class="p36"><svg viewBox="0 0 24 24" class="p37"><path d="M6.5 12.5l3.5 3.5 7.5-8" pathLength="1" class="p38"></path></svg></span><span title="Summarize priorities" data-part="ui-progressc__label" class="p39"><span dir="auto" class="p40">Summarize priorities</span></span></button></li><li class="p34"><button type="button" role="checkbox" aria-checked="true" data-part="ui-progressc__step" class="p35"><span aria-hidden="true" data-part="ui-progressc__check" class="p41"><svg viewBox="0 0 24 24" class="p42"><path d="M6.5 12.5l3.5 3.5 7.5-8" pathLength="1" class="p43"></path></svg></span><span title="Create a project" data-part="ui-progressc__label" class="p44"><span dir="auto" class="p45">Create a project</span></span></button></li></ul></div></div></div></template>
 <template id="mobile-light"><div data-part="stage__look" class="p46"><div data-part="progress-demo" class="p47"><div data-part="ui-progressc" class="p48"><div data-part="ui-progressc__head" class="p49"><h3 dir="auto" title="Getting started" data-part="ui-progressc__title" class="p4">Getting started</h3><span aria-hidden="true" data-part="ui-progressc__count" class="p5"><span data-part="ui-progressc__digit" class="p6">1</span>/5</span></div><div role="progressbar" aria-label="Getting started" aria-valuemin="0" aria-valuemax="5" aria-valuenow="1" aria-valuetext="1 of 5 done" data-part="ui-progressc__bar" class="p50"><span data-part="ui-progressc__fill" class="p8"><span data-part="ui-progressc__shine" class="p51"></span></span></div><ul data-part="ui-progressc__list" class="p52"><li class="p53"><button type="button" role="checkbox" aria-checked="false" data-part="ui-progressc__step" class="p54"><span aria-hidden="true" data-part="ui-progressc__check" class="p13"><svg viewBox="0 0 24 24" class="p14"><path d="M6.5 12.5l3.5 3.5 7.5-8" pathLength="1" class="p15"></path></svg></span><span title="Connect your tools" data-part="ui-progressc__label" class="p55"><span dir="auto" class="p17">Connect your tools</span></span></button></li><li class="p53"><button type="button" role="checkbox" aria-checked="false" data-part="ui-progressc__step" class="p54"><span aria-hidden="true" data-part="ui-progressc__check" class="p13"><svg viewBox="0 0 24 24" class="p14"><path d="M6.5 12.5l3.5 3.5 7.5-8" pathLength="1" class="p15"></path></svg></span><span title="Turn on notifications" data-part="ui-progressc__label" class="p55"><span dir="auto" class="p17">Turn on notifications</span></span></button></li><li class="p53"><button type="button" role="checkbox" aria-checked="false" data-part="ui-progressc__step" class="p54"><span aria-hidden="true" data-part="ui-progressc__check" class="p13"><svg viewBox="0 0 24 24" class="p14"><path d="M6.5 12.5l3.5 3.5 7.5-8" pathLength="1" class="p15"></path></svg></span><span title="Catch up on blockers" data-part="ui-progressc__label" class="p55"><span dir="auto" class="p17">Catch up on blockers</span></span></button></li><li class="p53"><button type="button" role="checkbox" aria-checked="false" data-part="ui-progressc__step" class="p54"><span aria-hidden="true" data-part="ui-progressc__check" class="p13"><svg viewBox="0 0 24 24" class="p14"><path d="M6.5 12.5l3.5 3.5 7.5-8" pathLength="1" class="p15"></path></svg></span><span title="Summarize priorities" data-part="ui-progressc__label" class="p55"><span dir="auto" class="p17">Summarize priorities</span></span></button></li><li class="p53"><button type="button" role="checkbox" aria-checked="true" data-part="ui-progressc__step" class="p54"><span aria-hidden="true" data-part="ui-progressc__check" class="p18"><svg viewBox="0 0 24 24" class="p19"><path d="M6.5 12.5l3.5 3.5 7.5-8" pathLength="1" class="p20"></path></svg></span><span title="Create a project" data-part="ui-progressc__label" class="p56"><span dir="auto" class="p22">Create a project</span></span></button></li></ul></div></div></div></template>
@@ -218,84 +222,42 @@ main{display:block;min-height:100vh}main>[data-part="stage__look"]{height:auto;m
 <template id="active4-light"><div data-part="stage__look" class="p0"><div data-part="progress-demo" class="p1"><div data-part="ui-progressc" class="p68"><div data-part="ui-progressc__head" class="p3"><h3 dir="auto" title="Getting started" data-part="ui-progressc__title" class="p69">Getting started</h3><span aria-hidden="true" data-part="ui-progressc__count" class="p70"><span data-part="ui-progressc__digit" class="p71">0</span>/5</span></div><div role="progressbar" aria-label="Getting started" aria-valuemin="0" aria-valuemax="5" aria-valuenow="0" aria-valuetext="0 of 5 done" data-part="ui-progressc__bar" class="p7"><span data-part="ui-progressc__fill" class="p106"><span data-part="ui-progressc__shine" class="p73"></span></span></div><ul data-part="ui-progressc__list" class="p74"><li class="p75"><button type="button" role="checkbox" aria-checked="false" data-part="ui-progressc__step" class="p76"><span aria-hidden="true" data-part="ui-progressc__check" class="p82"><svg viewBox="0 0 24 24" class="p83"><path d="M6.5 12.5l3.5 3.5 7.5-8" pathLength="1" class="p84"></path></svg></span><span title="Connect your tools" data-part="ui-progressc__label" class="p85"><span dir="auto" class="p86">Connect your tools</span></span></button></li><li class="p75"><button type="button" role="checkbox" aria-checked="false" data-part="ui-progressc__step" class="p76"><span aria-hidden="true" data-part="ui-progressc__check" class="p82"><svg viewBox="0 0 24 24" class="p83"><path d="M6.5 12.5l3.5 3.5 7.5-8" pathLength="1" class="p84"></path></svg></span><span title="Turn on notifications" data-part="ui-progressc__label" class="p85"><span dir="auto" class="p86">Turn on notifications</span></span></button></li><li class="p75"><button type="button" role="checkbox" aria-checked="false" data-part="ui-progressc__step" class="p76"><span aria-hidden="true" data-part="ui-progressc__check" class="p82"><svg viewBox="0 0 24 24" class="p83"><path d="M6.5 12.5l3.5 3.5 7.5-8" pathLength="1" class="p84"></path></svg></span><span title="Catch up on blockers" data-part="ui-progressc__label" class="p85"><span dir="auto" class="p86">Catch up on blockers</span></span></button></li><li class="p75"><button type="button" role="checkbox" aria-checked="false" data-part="ui-progressc__step" class="p76"><span aria-hidden="true" data-part="ui-progressc__check" class="p82"><svg viewBox="0 0 24 24" class="p83"><path d="M6.5 12.5l3.5 3.5 7.5-8" pathLength="1" class="p84"></path></svg></span><span title="Summarize priorities" data-part="ui-progressc__label" class="p85"><span dir="auto" class="p86">Summarize priorities</span></span></button></li><li class="p75"><button type="button" role="checkbox" aria-checked="false" data-part="ui-progressc__step" class="p76"><span aria-hidden="true" data-part="ui-progressc__check" class="p82"><svg viewBox="0 0 24 24" class="p83"><path d="M6.5 12.5l3.5 3.5 7.5-8" pathLength="1" class="p84"></path></svg></span><span title="Create a project" data-part="ui-progressc__label" class="p85"><span dir="auto" class="p86">Create a project</span></span></button></li></ul></div></div></div></template>
 <template id="active4-dark"><div data-part="stage__look" class="p23"><div data-part="progress-demo" class="p24"><div data-part="ui-progressc" class="p87"><div data-part="ui-progressc__head" class="p26"><h3 dir="auto" title="Getting started" data-part="ui-progressc__title" class="p88">Getting started</h3><span aria-hidden="true" data-part="ui-progressc__count" class="p89"><span data-part="ui-progressc__digit" class="p90">0</span>/5</span></div><div role="progressbar" aria-label="Getting started" aria-valuemin="0" aria-valuemax="5" aria-valuenow="0" aria-valuetext="0 of 5 done" data-part="ui-progressc__bar" class="p30"><span data-part="ui-progressc__fill" class="p107"><span data-part="ui-progressc__shine" class="p92"></span></span></div><ul data-part="ui-progressc__list" class="p93"><li class="p94"><button type="button" role="checkbox" aria-checked="false" data-part="ui-progressc__step" class="p95"><span aria-hidden="true" data-part="ui-progressc__check" class="p101"><svg viewBox="0 0 24 24" class="p102"><path d="M6.5 12.5l3.5 3.5 7.5-8" pathLength="1" class="p103"></path></svg></span><span title="Connect your tools" data-part="ui-progressc__label" class="p104"><span dir="auto" class="p105">Connect your tools</span></span></button></li><li class="p94"><button type="button" role="checkbox" aria-checked="false" data-part="ui-progressc__step" class="p95"><span aria-hidden="true" data-part="ui-progressc__check" class="p101"><svg viewBox="0 0 24 24" class="p102"><path d="M6.5 12.5l3.5 3.5 7.5-8" pathLength="1" class="p103"></path></svg></span><span title="Turn on notifications" data-part="ui-progressc__label" class="p104"><span dir="auto" class="p105">Turn on notifications</span></span></button></li><li class="p94"><button type="button" role="checkbox" aria-checked="false" data-part="ui-progressc__step" class="p95"><span aria-hidden="true" data-part="ui-progressc__check" class="p101"><svg viewBox="0 0 24 24" class="p102"><path d="M6.5 12.5l3.5 3.5 7.5-8" pathLength="1" class="p103"></path></svg></span><span title="Catch up on blockers" data-part="ui-progressc__label" class="p104"><span dir="auto" class="p105">Catch up on blockers</span></span></button></li><li class="p94"><button type="button" role="checkbox" aria-checked="false" data-part="ui-progressc__step" class="p95"><span aria-hidden="true" data-part="ui-progressc__check" class="p101"><svg viewBox="0 0 24 24" class="p102"><path d="M6.5 12.5l3.5 3.5 7.5-8" pathLength="1" class="p103"></path></svg></span><span title="Summarize priorities" data-part="ui-progressc__label" class="p104"><span dir="auto" class="p105">Summarize priorities</span></span></button></li><li class="p94"><button type="button" role="checkbox" aria-checked="false" data-part="ui-progressc__step" class="p95"><span aria-hidden="true" data-part="ui-progressc__check" class="p101"><svg viewBox="0 0 24 24" class="p102"><path d="M6.5 12.5l3.5 3.5 7.5-8" pathLength="1" class="p103"></path></svg></span><span title="Create a project" data-part="ui-progressc__label" class="p104"><span dir="auto" class="p105">Create a project</span></span></button></li></ul></div></div></div></template>
 <script type="application/json" id="preview-settings">{"actions": [{"index": 0, "label": "Connect your tools", "visible": true, "open": false, "view": "active0"}, {"index": 1, "label": "Turn on notifications", "visible": true, "open": false, "view": "active1"}, {"index": 2, "label": "Catch up on blockers", "visible": true, "open": false, "view": "active2"}, {"index": 3, "label": "Summarize priorities", "visible": true, "open": false, "view": "active3"}, {"index": 4, "label": "Create a project", "visible": true, "open": false, "view": "active4"}], "phases": 0}</script>
-<script>// The exported document contains only the local markup, styles, and preview states.
+<script>function installDemo(root) {
+  const steps=[...root.querySelectorAll('[role=checkbox]')];
+  const bar=root.querySelector('[role=progressbar]');
+  const initial=steps.map(b=>b.getAttribute('aria-checked')==='true');
+  let done=initial.slice(), timer;
+  function draw(){
+    const count=done.filter(Boolean).length;
+    steps.forEach((b,i)=>{b.setAttribute('aria-checked',String(done[i]));b.toggleAttribute('data-done',done[i])});
+    root.querySelector('[data-part~="ui-progressc__digit"]').textContent=count;
+    bar.setAttribute('aria-valuenow',count);bar.setAttribute('aria-valuetext',count+' of '+steps.length+' done');
+    bar.firstElementChild.style.transform='scaleX('+count/steps.length+')';
+  }
+  function play(){timer=setTimeout(()=>{
+    const next=done.indexOf(false);if(next<0)done=initial.slice();else done[next]=true;draw();play();
+  },done.every(Boolean)?3200:1600)}
+  const stop=()=>clearTimeout(timer);
+  root.addEventListener('pointerdown',stop);root.addEventListener('keydown',stop);
+  steps.forEach((button,i)=>button.onclick=()=>{stop();done[i]=!done[i];draw()});
+  if(!matchMedia('(prefers-reduced-motion:reduce)').matches)play();
+  return stop;
+}
+
+// Mount the matching example when the preview opens or crosses its compact breakpoint.
 (() => {
-  const settings = JSON.parse(document.getElementById('preview-settings').textContent);
   const stage = document.querySelector('main');
   const compact = matchMedia('(max-width:560px)');
   const theme = new URLSearchParams(location.search).get('theme') || document.documentElement.dataset.theme || 'light';
   document.documentElement.classList.toggle('dark', theme === 'dark');
-  let state = 'base';
-  let running = true;
-  const controls = 'button:not(:disabled),[role=button],[role=treeitem],[role=tab],[role=radio],[role=option],summary,[role=switch],[role=checkbox],input[type=checkbox],input[type=radio]';
-  function show(next) {
-    const prefix = next === 'base' && compact.matches ? 'mobile' : next;
-    const template = document.getElementById(prefix+'-'+theme) || document.getElementById(next+'-'+theme);
-    if (!template) return;
+  let cleanup;
+  function mount() {
+    cleanup?.();
+    const template = document.getElementById((compact.matches ? 'mobile-' : 'base-') + theme);
     stage.replaceChildren(template.content.cloneNode(true));
-    state = next;
+    cleanup = installDemo(stage.firstElementChild);
   }
-  function label(control) {
-    return (control.getAttribute('aria-label') || control.title || control.innerText || '').trim().slice(0,160);
-  }
-  function activate(event) {
-    const target=event.target.closest(controls);
-    if (!target) return;
-    running=false;
-    const key=label(target),index=[...stage.querySelectorAll(controls)].indexOf(target);
-    const match=settings.actions.find(a=>a.label===key&&a.index===index)||settings.actions.find(a=>a.label===key);
-    if(match && match.view!==state)show(match.view);
-    else if(state!=='base')show('base');
-    else return;
-    const replacement=[...stage.querySelectorAll(controls)].find(n=>label(n)===key);
-    replacement?.focus({preventScroll:true});
-  }
-  stage.addEventListener('click',activate);
-  if (settings.actions.some(action => action.hover)) {
-    const selector = '[data-part~="hvc-demo__link"]';
-    const cardSelector = '[data-part="ui-hvcc"]';
-    let closeTimer;
-    function closeCard() {
-      const card = stage.querySelector(cardSelector);
-      if (card) card.style.display = 'none';
-    }
-    function hover(event) {
-      const link = event.target.closest(selector);
-      clearTimeout(closeTimer);
-      if (!link) {
-        if (!event.target.closest(cardSelector)) closeTimer = setTimeout(closeCard, 120);
-        return;
-      }
-      const index = [...stage.querySelectorAll(selector)].indexOf(link);
-      const target = settings.actions.find(action => action.hover && action.index === index);
-      if (!target) return;
-      running = false;
-      if (state !== target.view) show(target.view);
-      const anchor = stage.querySelectorAll(selector)[index];
-      const card = stage.querySelector(cardSelector);
-      if (!card || !anchor) return;
-      card.style.display = 'block';
-      const rect = anchor.getBoundingClientRect();
-      Object.assign(card.style, {
-        position:'fixed', zIndex:'3', margin:'0', right:'auto', bottom:'auto',
-        top: (rect.bottom + 8 + card.offsetHeight <= innerHeight ? rect.bottom + 8 : Math.max(4, rect.top - card.offsetHeight - 8)) + 'px',
-        left: Math.max(4, Math.min(rect.left, innerWidth - card.offsetWidth - 4)) + 'px'
-      });
-      if (event.type === 'focusin' && document.activeElement !== anchor) anchor.focus();
-    }
-    stage.addEventListener('pointerover', hover);
-    stage.addEventListener('focusin', hover);
-    stage.addEventListener('pointerleave', closeCard);
-    document.addEventListener('keydown', event => {
-      if (event.key === 'Escape') requestAnimationFrame(closeCard);
-    });
-  }
-  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&state!=='base')show('base')});
-  stage.addEventListener('input',()=>running=false);
-  compact.addEventListener('change',()=>show('base'));
-  show('base');
-  if(settings.phases && !matchMedia('(prefers-reduced-motion: reduce)').matches){
-    let phase=0;setInterval(()=>{if(running&&!document.hidden){phase=(phase+1)%(settings.phases+1);show(phase?'phase'+phase:'base')}},3200);
-  }
+  compact.addEventListener('change', mount);
+  mount();
 })();
 </script></body></html>

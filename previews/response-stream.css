@@ -225,6 +225,10 @@ main [data-part~="ui-rstrc__mark"] > i{transition:opacity 0.24s}
 main [data-part~="ui-rstrc"]{transition:opacity 0.24s, filter 0.24s, transform 0.24s cubic-bezier(0.22, 1, 0.36, 1)}
 }
 /* End Clean preview motion */
+main [data-part~="ui-rstrc__chips"] {display:flex;align-items:center;gap:6px;max-width:100%;overflow-wrap:anywhere;font-size:12px;}
+main [data-part~="ui-rstrc__chips"] button {font:inherit;color:inherit;border:0;background:transparent;cursor:pointer;}
+main [data-part~="ui-rstrc__body"] small {display:block;overflow-wrap:anywhere;font-size:12px;}
+main [data-part="ui-rstrc__bend"]{display:flex;align-items:center;gap:6px;font-size:12px;line-height:20px;opacity:.7;margin:8px 0}
 /* Shared Pro interaction styles */
 main [data-filtered-out],main [hidden]{display:none!important}
 main [data-local-range], main tr[data-local-selected]>td{background-color:color-mix(in srgb,#4c83e6 12%,transparent)}

@@ -5,6 +5,12 @@ function installNative(api){
   const bytes=v=>(parseFloat(v)||0)*(/MB/i.test(v)?1e6:/K/i.test(v)?1000:1);
   const filters=()=>all('seg',one('filters')),search=()=>one('search').querySelector('input');
   let timer,start,now,filter,sort,direction,selected,section,nodes,lines,offset,range,free,drag,searchText,followRows;
+  function filterText() {
+    followRows=false;searchText=search().value.trim().toLowerCase();one('scroll').scrollTop=0;
+    if (search().value && !one('clear')) api.insert(['button',{type:'button',p:'ui-tcnc__clear','aria-label':'Clear filter'},'×'],one('search'));
+    if (!search().value) one('clear')?.remove();
+    draw();
+  }
   function status(c){return now<c.start+c.duration?'running':c.state;}
   function offered(c,mode){
     if(mode==='errors')return status(c)==='failed';
@@ -21,7 +27,7 @@ function installNative(api){
     all('seg',panel).forEach(b=>{b.ariaSelected=String((b.dataset.section||b.textContent)===name);b.tabIndex=b.ariaSelected==='true'?0:-1;if(b.ariaSelected==='true')body.setAttribute('aria-labelledby',b.id);});
     const contents=selected.tabs[name]||'';body.replaceChildren();
     if(['Request','Response'].includes(name)){
-      const code=api.insert(t.code,body);code.querySelector('code').textContent=contents;code.querySelector('pre').ariaLabel=name;
+      const code=api.insert(t.code,body);code.querySelector('code').textContent=contents;code.querySelector('pre').ariaLabel=name;one('copy',code).ariaLabel='Copy '+name.toLowerCase();
     }else if(name==='Timing'){
       const timing=api.insert(t.timing,body),values=contents.split('\n');timing.replaceChildren();
       const head=document.createElement('div');head.textContent=values.shift();timing.append(head);
@@ -86,11 +92,12 @@ function installNative(api){
   function setFilter(b){filter=b.dataset.id;radio(filters(),b);one('scroll').scrollTop=0;draw();}
   return {mounted(){clearInterval(timer);selected=sort=drag=null;searchText='';direction=1;filter='all';free=false;followRows=true;start=performance.now();nodes=new Map();lines=new Map();
       one('scroll').addEventListener('wheel',()=>followRows=false,{passive:true});one('scroll').addEventListener('touchstart',()=>followRows=false,{passive:true});one('rows').replaceChildren();all('line',one('bins')).forEach(n=>n.remove());draw();timer=setInterval(draw,200);const strip=one('strip');strip.addEventListener('pointermove',move);strip.addEventListener('pointerup',()=>drag=null);strip.addEventListener('pointercancel',()=>drag=null);},
-    input(e){if(e.target===search()){followRows=false;searchText=e.target.value.toLowerCase().trim();one('scroll').scrollTop=0;draw();}},
+    input(e){if(e.target===search())filterText();},
     click(e){const b=e.target.closest('button'),el=e.target.closest(selector('row'));
       if(el||b&&(!filters().includes(b)||b.dataset.id!==filter))followRows=false;if(el){const c=calls.find(r=>r.key===el.dataset.call);if(c)inspect(c);}
       else if(filters().includes(b))setFilter(b);else if(b&&b.closest(selector('tabs')))tab(b.dataset.section||b.textContent);else if(b&&b===one('close'))close(true);
-      else if(b&&b===one('button')){search().value=searchText='';setFilter(filters()[0]);}
+      else if(b&&b===one('clear')){search().value='';filterText();search().focus();}
+      else if(b&&b===one('button')){search().value='';filterText();setFilter(filters()[0]);}
       else if(b&&b===one('copy')){navigator.clipboard?.writeText(selected.tabs[section]).catch(()=>{});b.ariaLabel='Copied';}
       else if(b&&all('sort').includes(b)){const col=b.textContent.trim();direction=sort===col?-direction:1;sort=col;all('sort').forEach(btn=>btn.parentNode.setAttribute('aria-sort',btn===b?(direction===1?'ascending':'descending'):'none'));draw();}
       else return;return true;},

@@ -375,6 +375,15 @@ main [data-part~="ui-tclc__body"] { display: grid; grid-template-rows: 1fr; opac
 main [data-part~="ui-tclc__body"][inert] { grid-template-rows: 0fr; opacity: 0; }
 main [data-part~="ui-tclc__clip"] { min-height: 0; overflow: hidden; }
 main [data-part~="ui-tclc__section"]:has([aria-expanded="true"]) [data-part~="ui-tclc__code"] { max-height: none; height: auto; }
+main [data-part~="ui-tclc__section"]:has([aria-expanded="true"]) pre[data-part~="ui-tclc__code"] {
+  max-height: 640px; overflow: auto; overscroll-behavior: contain;
+}
+main [data-part~="ui-tclc__copy"][data-copied] [data-part~="ui-tclc__copy-icon"] { opacity: 0; }
+main [data-part~="ui-tclc__copy"][data-copied] [data-part~="ui-tclc__copy-done"] { opacity: 1; transform: none; }
+
+@media (max-width: 560px) {
+  main [data-part~="ui-tclc-group__head"] { margin-inline-start: 0; }
+}
 </style></head><body><main class="component-demo" aria-label="Tool Call Card"></main>
 <template id="base-light"><div data-part="stage__look" class="p0"><div data-part="tc-demo" class="p1"><div data-part="tc-demo__chat" class="p2"><p data-part="tc-demo__you" class="p3">Compare CRM pricing for our 10-person team and check open deals.</p><div data-running="true" data-open="true" data-part="ui-tclc-group" class="p4"><span role="status" aria-live="polite" data-part="ui-tclc-sr" class="p5">Using tools…</span><button type="button" aria-expanded="true" aria-controls="_r_3_-list" data-part="ui-tclc-group__head" class="p6"><span aria-hidden="true" data-part="ui-tclc-group__stack" class="p7"><span data-part="ui-tclc__icon" class="p8"><svg viewBox="0 0 16 16" class="p9"><circle cx="7" cy="7" r="4.25" class="p10"></circle><path d="m10.25 10.25 3 3" class="p10"></path></svg></span><span data-part="ui-tclc__icon" class="p11"><svg viewBox="0 0 16 16" class="p9"><path d="M4 2.75h5l3 3v7.5H4z" class="p10"></path><path d="M9 2.75v3h3M6 9h4M6 11h3" class="p10"></path></svg></span></span><span data-part="ui-tclc-group__title" class="p12"><span data-text="Using tools…" data-part="ui-tclc-group__label ui-tclc__shine" class="p13">Using tools…</span><span data-part="ui-tclc-group__time" class="p14">· 1.8s</span></span><svg viewBox="0 0 12 12" aria-hidden="true" data-part="ui-tclc__chevron" class="p15"><path d="M3.5 5.25 6 7.75l2.5-2.5" class="p16"></path></svg></button><div id="_r_3_-list" data-part="ui-tclc__body" class="p17"><div data-part="ui-tclc__clip" class="p18"><div data-part="ui-tclc-group__list" class="p19"><div data-status="success" data-part="ui-tclc" class="p20"><span role="status" aria-live="polite" data-part="ui-tclc-sr" class="p21">search_web finished</span><button type="button" aria-expanded="false" aria-controls="_r_4_-body" data-part="ui-tclc__head" class="p22"><span aria-hidden="true" data-part="ui-tclc__icon" class="p23"><svg viewBox="0 0 16 16" class="p24"><circle cx="7" cy="7" r="4.25" class="p10"></circle><path d="m10.25 10.25 3 3" class="p10"></path></svg></span><span data-part="ui-tclc__main" class="p25"><code title="search_web" data-part="ui-tclc__name" class="p26">search_web</code><span dir="auto" title="Searched the web for 'CRM pricing 2026'" data-part="ui-tclc__summary" class="p27">Searched the web for 'CRM pricing 2026'</span></span><span data-part="ui-tclc__status" class="p28"><svg viewBox="0 0 16 16" aria-hidden="true" data-part="ui-tclc__ok" class="p29"><circle cx="8" cy="8" r="7" class="p30"></circle><path d="M5.1 8.2 7.1 10.1 10.9 6" pathLength="1" class="p31"></path></svg><span data-part="ui-tclc__time" class="p32">1.5s</span></span><svg viewBox="0 0 12 12" aria-hidden="true" data-part="ui-tclc__chevron" class="p33"><path d="M3.5 5.25 6 7.75l2.5-2.5" class="p16"></path></svg></button><div id="_r_4_-body" inert="" data-part="ui-tclc__body" class="p34"><div data-part="ui-tclc__clip" class="p35"><div data-part="ui-tclc__sections" class="p36"><div data-part="ui-tclc__section" class="p37"><div data-part="ui-tclc__section-head" class="p38"><span data-part="ui-tclc__label" class="p39">Arguments</span><button type="button" aria-label="Copy arguments" title="Copy arguments" data-part="ui-tclc__copy" class="p40"><svg viewBox="0 0 16 16" aria-hidden="true" data-part="ui-tclc__copy-icon" class="p41"><rect x="5.5" y="5.5" width="8.5" height="8.5" rx="2" class="p42"></rect><path d="M10.5 3.75v-.25A1.5 1.5 0 0 0 9 2H3.5A1.5 1.5 0 0 0 2 3.5V9a1.5 1.5 0 0 0 1.5 1.5h.25" class="p10"></path></svg><svg viewBox="0 0 16 16" aria-hidden="true" data-part="ui-tclc__copy-done" class="p43"><path d="M3.5 8.4 6.6 11.3 12.5 4.9" pathLength="1" class="p10"></path></svg></button></div><pre data-part="ui-tclc__code" class="p44"><code class="p45">{
   <span data-part="ui-tclc__t-key" class="p46">"query"</span>: <span data-part="ui-tclc__t-str" class="p47">"CRM pricing 2026 small sales team"</span>,
@@ -670,6 +679,9 @@ main [data-part~="ui-tclc__section"]:has([aria-expanded="true"]) [data-part~="ui
     else {
       button.setAttribute('aria-expanded', String(open));
       button.textContent = open ? 'Show less' : 'Show all';
+      const code = button.parentElement.querySelector('pre');
+      code.toggleAttribute('data-capped', !open);
+      if (!open) code.scrollTop = 0;
     }
   }, true);
   if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
@@ -680,6 +692,26 @@ main [data-part~="ui-tclc__section"]:has([aria-expanded="true"]) [data-part~="ui
     setTimeout(() => demonstrate(true), 2700);
     setTimeout(() => demonstrate(false), 4300);
   }
+  const confirmations = new WeakMap();
+  stage.addEventListener('click', async event => {
+    const button=event.target.closest('[data-part~="ui-tclc__copy"]');
+    if (!button) return;
+    const section=button.closest('[data-part~="ui-tclc__section"]');
+    const text=section.querySelector('code').textContent;
+    try { await navigator.clipboard.writeText(text); }
+    catch {
+      const field=document.createElement('textarea');
+      field.value=text; field.style.cssText='position:fixed;opacity:0';
+      stage.append(field); field.select();
+      const copied=document.execCommand('copy'); field.remove(); button.focus();
+      if(!copied)return;
+    }
+    const label=button.dataset.copyLabel || button.getAttribute('aria-label');
+    button.dataset.copyLabel=label;
+    clearTimeout(confirmations.get(button));
+    button.dataset.copied='true'; button.title='Copied'; button.setAttribute('aria-label','Copied');
+    confirmations.set(button,setTimeout(()=>{delete button.dataset.copied; button.title=label; button.setAttribute('aria-label',label);},1400));
+  });
 
 })();
 </script></body></html>

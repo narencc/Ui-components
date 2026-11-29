@@ -2,11 +2,11 @@ function installQueue({stage,model,pause,setAttributes,quiet}) {
   const sel=s=>'[data-part~="ui-agqc__'+s+'"]';
   const q=(s,node=stage)=>node.querySelector(sel(s));
   const all=s=>[...stage.querySelectorAll(sel(s))];
-  let slots=[],jobs=[],pool=[],shell,workerTemplate,clock=0,nextArrival=2,arrival=0,completed=0,failed=0,workers=4,stopped=false,timer=0,last=0,history=[],nextSample=1,inspector=null;
+  let slots=[],jobs=[],pool=[],shell,workerTemplate,clock=0,nextArrival=2,arrival=0,completed=0,failed=0,workers=4,stopped=false,timer=0,last=0,history=[],nextSample=1,inspector=null, anchor=null;
   const agents=['Sonnet 5.5','GPT-6 Sol','Gemini 3.8 Flash','Haiku 5','Claude Opus','GPT-5.5'];
   function make(name,kind,worker=-1,progress=0){
     const el=shell.cloneNode(true),duration=2.2+(arrival++*17%59)/10;
-    q('job-name',el).textContent=name;el.tabIndex=0;
+    q('job-name',el).textContent=name;el.tabIndex=0;el.removeAttribute('aria-hidden');el.disabled=false;
     const job={el,name,kind,worker,duration,progress,born:clock};
     jobs.push(job);q('jobs').append(el);return job;
   }
@@ -55,7 +55,7 @@ function installQueue({stage,model,pause,setAttributes,quiet}) {
       clock+=dt;
       for(const j of [...jobs])if(j.worker>=0){
         j.progress+=dt;
-        if(j.progress>=j.duration){if((completed+failed)%23===0)failed++;else completed++;j.el.remove();jobs.splice(jobs.indexOf(j),1)}
+        if(j.progress>=j.duration){if(anchor===j.el)close();if((completed+failed)%23===0)failed++;else completed++;j.el.remove();jobs.splice(jobs.indexOf(j),1)}
       }
       if(clock>=nextArrival){const record=pool[arrival%pool.length];make(record[0],record[1]);nextArrival=clock+.8+arrival%5*.23}
       advance();if(clock>=nextSample){sample();nextSample=clock+1}display();
@@ -79,15 +79,45 @@ function installQueue({stage,model,pause,setAttributes,quiet}) {
     }
     display();tick(performance.now());
   }
-  function show(el,title,body){
-    inspector?.remove();inspector=document.createElement('div');inspector.dataset.proInspector='';inspector.setAttribute('role','dialog');inspector.ariaLabel=title;
-    const h=document.createElement('strong'),p=document.createElement('p'),b=document.createElement('button');h.textContent=title;p.textContent=body;b.textContent='Close';b.onclick=()=>{inspector.remove();el.focus()};inspector.append(h,p,b);stage.append(inspector);
-    const r=el.getBoundingClientRect();inspector.style.left=Math.max(4,Math.min(r.x,innerWidth-inspector.offsetWidth-4))+'px';inspector.style.top=Math.max(4,Math.min(r.bottom+3,innerHeight-inspector.offsetHeight-4))+'px';b.focus();
+  function close(){
+    inspector?.remove();inspector=null;
+    if(anchor?.isConnected){anchor.setAttribute('aria-expanded','false');anchor.focus({preventScroll:true})}
+    anchor=null;
+  }
+  function show(el,title,body,job){
+    inspector?.remove();anchor?.setAttribute('aria-expanded','false');anchor=el;
+    inspector=document.createElement('div');inspector.dataset.proInspector='';
+    inspector.setAttribute('role','dialog');inspector.ariaLabel=title+' details';el.setAttribute('aria-expanded','true');
+    const h=document.createElement('strong'),p=document.createElement('p');
+    h.textContent=title;p.textContent=body;inspector.append(h,p);
+    function button(label,action){
+      const node=document.createElement('button');node.type='button';node.textContent=label;node.onclick=action;inspector.append(node);return node;
+    }
+    if(job){
+      const waiting=jobs.filter(item=>item.worker<0), index=waiting.indexOf(job);
+      const details=document.createElement('dl');
+      const fields=index<0?[['Running',job.progress.toFixed(1)+'s'],['Worker',agents[job.worker]]]:
+        [['Waiting',(clock-job.born).toFixed(1)+'s'],['Position',(index+1)+' of '+waiting.length]];
+      fields.push(['Priority',job.high?'High':'Normal'],['Attempt','1 of 3']);
+      for(const [key,value] of fields){const dt=document.createElement('dt'),dd=document.createElement('dd');dt.textContent=key;dd.textContent=value;details.append(dt,dd)}
+      inspector.append(details);
+      if(index>0)button('Move to front',()=>{
+        jobs.splice(jobs.indexOf(job),1);jobs.unshift(job);job.high=true;
+        display();show(el,title,body,job);
+      });
+      button('Cancel',()=>{const index=jobs.indexOf(job);if(index>=0){jobs.splice(index,1);job.el.remove()}close();display();q('btn')?.focus()});
+    }
+    const dismiss=button('Close',close);dismiss.ariaLabel='Close details';
+    stage.append(inspector);
+    const r=el.getBoundingClientRect();
+    inspector.style.left=Math.max(4,Math.min(r.x,innerWidth-inspector.offsetWidth-4))+'px';
+    inspector.style.top=Math.max(4,Math.min(r.bottom+3,innerHeight-inspector.offsetHeight-4))+'px';
+    dismiss.focus({preventScroll:true});
   }
   return {mounted:start,click(e){const b=e.target.closest('button');if(!b)return false;const name=b.ariaLabel||'';
     if(/pause the queue|resume the queue/i.test(name)){stopped=!stopped;b.ariaLabel=stopped?'Resume the queue':'Pause the queue';b.setAttribute('aria-pressed',String(stopped));q('btn-text',b).textContent=stopped?'Resume':'Pause';const pill=q('pill');pill.lastChild.textContent=stopped?'Paused':'Live';return true}
     if(/one worker/.test(name.toLowerCase())){workers=Math.min(6,Math.max(1,workers+(/more/.test(name)?1:-1)));for(const j of jobs)if(j.worker>=workers)j.worker=-1;advance();display();return true}
-    const j=jobs.find(j=>j.el===b);if(j){show(b,j.name,j.kind+' · '+(j.worker<0?'Waiting in the queue':agents[j.worker]+' · '+Math.round(j.progress/j.duration*100)+'%'));return true}
+    const j=jobs.find(j=>j.el===b);if(j){show(b,j.name,j.kind+' · '+(j.worker<0?'Waiting':'Running'),j);return true}
     if(b.closest(sel('bin'))){const bin=b.closest(sel('bin'));show(b,q('bin-label',bin).textContent,q('bin-count',bin).textContent+' jobs');return true}
-  },keydown(e){if(e.key==='Escape'&&inspector?.isConnected){inspector.remove();return true}}};
+  },keydown(e){if(e.key==='Escape'&&inspector?.isConnected){close();return true}}};
 }

@@ -200,90 +200,97 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 .p103{text-wrap:nowrap;display:block;box-sizing:border-box;width:max-content;min-width:100%;border-top:0px none rgba(255, 255, 255, 0.9);border-right:0px none rgba(255, 255, 255, 0.9);border-bottom:0px none rgba(255, 255, 255, 0.9);border-left:0px none rgba(255, 255, 255, 0.9);outline:rgba(255, 255, 255, 0.9) none 3px;transform-origin:167px 20px;}
 .p104{text-wrap:nowrap;display:flex;box-sizing:border-box;min-height:20px;padding-right:14px;padding-left:14px;border-top:0px none rgba(255, 255, 255, 0.9);border-right:0px none rgba(255, 255, 255, 0.9);border-bottom:0px none rgba(255, 255, 255, 0.9);border-left:0px none rgba(255, 255, 255, 0.9);outline:rgba(255, 255, 255, 0.9) none 3px;transform-origin:167px 10px;}
 .p105{text-wrap:nowrap;display:block;box-sizing:border-box;border-top:0px none rgba(255, 255, 255, 0.9);border-right:0px none rgba(255, 255, 255, 0.9);border-bottom:0px none rgba(255, 255, 255, 0.9);border-left:0px none rgba(255, 255, 255, 0.9);outline:rgba(255, 255, 255, 0.9) none 3px;flex-grow:1;flex-shrink:0;transform-origin:153px 10px;}
-main{display:block;min-height:100vh}main>[data-part="stage__look"]{height:auto;min-height:100vh;align-content:normal;box-sizing:border-box;}</style></head><body><main class="component-demo" aria-label="Code Block"></main>
+main{display:block;min-height:100vh}main>[data-part="stage__look"]{height:auto;min-height:100vh;align-content:normal;box-sizing:border-box;}main [data-part~="ui-codec__copy"] svg { transition: opacity 160ms ease, transform 160ms ease; }
+main [data-copied] [data-part~="ui-codec__copy-icon"] { opacity: 0; transform: scale(.6); }
+main [data-copied] [data-part~="ui-codec__copy-done"] { opacity: 1; transform: none; filter: none; }
+</style></head><body><main class="component-demo" aria-label="Code Block"></main>
 <template id="base-light"><div data-part="stage__look" class="p0"><div data-part="codeb-demo" class="p1"><figure data-numbers="true" data-part="ui-codec" class="p2"><figcaption data-part="ui-codec__head" class="p3"><span dir="auto" title="agents/reviewer.ts" data-part="ui-codec__label" class="p4">agents/reviewer.ts</span><button type="button" aria-label="Copy code" title="Copy code" data-part="ui-codec__copy" class="p5"><svg viewBox="0 0 16 16" aria-hidden="true" data-part="ui-codec__copy-icon" class="p6"><rect x="5.5" y="5.5" width="8.5" height="8.5" rx="2" class="p7"></rect><path d="M10.5 3.75v-.25A1.5 1.5 0 0 0 9 2H3.5A1.5 1.5 0 0 0 2 3.5V9a1.5 1.5 0 0 0 1.5 1.5h.25" class="p8"></path></svg><svg viewBox="0 0 16 16" aria-hidden="true" data-part="ui-codec__copy-done" class="p9"><path d="M3.5 8.4 6.6 11.3 12.5 4.9" class="p8"></path></svg></button></figcaption><span role="status" data-part="ui-codec__sr" class="p10"></span><div data-part="ui-codec__scroll" class="p11"><pre dir="ltr" data-part="ui-codec__pre" class="p12"><code data-part="ui-codec__code" class="p13"><span data-part="ui-codec__line" class="p14"><span aria-hidden="true" data-part="ui-codec__ln" class="p15">1</span><span data-part="ui-codec__text" class="p16"><span data-part="ui-codec__t-kw" class="p17">import</span> { defineAgent } <span data-part="ui-codec__t-kw" class="p17">from</span> <span data-part="ui-codec__t-str" class="p18">"@acme/agents"</span>;</span></span><span data-part="ui-codec__line" class="p14"><span aria-hidden="true" data-part="ui-codec__ln" class="p15">2</span><span data-part="ui-codec__text" class="p16"></span></span><span data-part="ui-codec__line" class="p14"><span aria-hidden="true" data-part="ui-codec__ln" class="p15">3</span><span data-part="ui-codec__text" class="p16"><span data-part="ui-codec__t-kw" class="p17">export</span> <span data-part="ui-codec__t-kw" class="p17">const</span> reviewer = <span data-part="ui-codec__t-fn" class="p19">defineAgent</span>({</span></span><span data-part="ui-codec__line" class="p14"><span aria-hidden="true" data-part="ui-codec__ln" class="p15">4</span><span data-part="ui-codec__text" class="p16">  name: <span data-part="ui-codec__t-str" class="p18">"Code reviewer"</span>,</span></span><span data-part="ui-codec__line" class="p14"><span aria-hidden="true" data-part="ui-codec__ln" class="p15">5</span><span data-part="ui-codec__text" class="p16">  model: <span data-part="ui-codec__t-str" class="p18">"claude-opus"</span>,</span></span><span data-part="ui-codec__line" class="p14"><span aria-hidden="true" data-part="ui-codec__ln" class="p15">6</span><span data-part="ui-codec__text" class="p16">  tools: [<span data-part="ui-codec__t-str" class="p18">"github"</span>, <span data-part="ui-codec__t-str" class="p18">"linear"</span>],</span></span><span data-part="ui-codec__line" class="p14"><span aria-hidden="true" data-part="ui-codec__ln" class="p15">7</span><span data-part="ui-codec__text" class="p16">  <span data-part="ui-codec__t-com" class="p20">// Ask before anything leaves the repo</span></span></span><span data-marked="true" data-part="ui-codec__line" class="p21"><span aria-hidden="true" data-part="ui-codec__ln" class="p22">8</span><span data-part="ui-codec__text" class="p16">  approval: { required: <span data-part="ui-codec__t-lit" class="p23">true</span>, timeout: <span data-part="ui-codec__t-str" class="p18">"2h"</span> },</span></span><span data-marked="true" data-part="ui-codec__line" class="p21"><span aria-hidden="true" data-part="ui-codec__ln" class="p22">9</span><span data-part="ui-codec__text" class="p16">  maxSteps: <span data-part="ui-codec__t-num" class="p23">24</span>,</span></span><span data-part="ui-codec__line" class="p14"><span aria-hidden="true" data-part="ui-codec__ln" class="p24">10</span><span data-part="ui-codec__text" class="p25">});</span></span></code></pre></div></figure><figure data-part="ui-codec" class="p26"><figcaption data-part="ui-codec__head" class="p3"><span dir="auto" title="Bash" data-part="ui-codec__label" class="p4">Bash</span><button type="button" aria-label="Copy code" title="Copy code" data-part="ui-codec__copy" class="p5"><svg viewBox="0 0 16 16" aria-hidden="true" data-part="ui-codec__copy-icon" class="p6"><rect x="5.5" y="5.5" width="8.5" height="8.5" rx="2" class="p7"></rect><path d="M10.5 3.75v-.25A1.5 1.5 0 0 0 9 2H3.5A1.5 1.5 0 0 0 2 3.5V9a1.5 1.5 0 0 0 1.5 1.5h.25" class="p8"></path></svg><svg viewBox="0 0 16 16" aria-hidden="true" data-part="ui-codec__copy-done" class="p9"><path d="M3.5 8.4 6.6 11.3 12.5 4.9" class="p8"></path></svg></button></figcaption><span role="status" data-part="ui-codec__sr" class="p27"></span><div data-part="ui-codec__scroll" class="p28"><pre dir="ltr" data-part="ui-codec__pre" class="p29"><code data-part="ui-codec__code" class="p30"><span data-part="ui-codec__line" class="p31"><span data-part="ui-codec__text" class="p32"><span data-part="ui-codec__t-fn" class="p19">npm</span> install @acme/agents</span></span><span data-part="ui-codec__line" class="p31"><span data-part="ui-codec__text" class="p32"><span data-part="ui-codec__t-fn" class="p19">npx</span> acme run reviewer --watch</span></span></code></pre></div></figure></div></div></template>
 <template id="base-dark"><div data-part="stage__look" class="p33"><div data-part="codeb-demo" class="p34"><figure data-numbers="true" data-part="ui-codec" class="p35"><figcaption data-part="ui-codec__head" class="p36"><span dir="auto" title="agents/reviewer.ts" data-part="ui-codec__label" class="p37">agents/reviewer.ts</span><button type="button" aria-label="Copy code" title="Copy code" data-part="ui-codec__copy" class="p38"><svg viewBox="0 0 16 16" aria-hidden="true" data-part="ui-codec__copy-icon" class="p39"><rect x="5.5" y="5.5" width="8.5" height="8.5" rx="2" class="p40"></rect><path d="M10.5 3.75v-.25A1.5 1.5 0 0 0 9 2H3.5A1.5 1.5 0 0 0 2 3.5V9a1.5 1.5 0 0 0 1.5 1.5h.25" class="p41"></path></svg><svg viewBox="0 0 16 16" aria-hidden="true" data-part="ui-codec__copy-done" class="p42"><path d="M3.5 8.4 6.6 11.3 12.5 4.9" class="p41"></path></svg></button></figcaption><span role="status" data-part="ui-codec__sr" class="p43"></span><div data-part="ui-codec__scroll" class="p44"><pre dir="ltr" data-part="ui-codec__pre" class="p45"><code data-part="ui-codec__code" class="p46"><span data-part="ui-codec__line" class="p47"><span aria-hidden="true" data-part="ui-codec__ln" class="p48">1</span><span data-part="ui-codec__text" class="p49"><span data-part="ui-codec__t-kw" class="p50">import</span> { defineAgent } <span data-part="ui-codec__t-kw" class="p50">from</span> <span data-part="ui-codec__t-str" class="p51">"@acme/agents"</span>;</span></span><span data-part="ui-codec__line" class="p47"><span aria-hidden="true" data-part="ui-codec__ln" class="p48">2</span><span data-part="ui-codec__text" class="p49"></span></span><span data-part="ui-codec__line" class="p47"><span aria-hidden="true" data-part="ui-codec__ln" class="p48">3</span><span data-part="ui-codec__text" class="p49"><span data-part="ui-codec__t-kw" class="p50">export</span> <span data-part="ui-codec__t-kw" class="p50">const</span> reviewer = <span data-part="ui-codec__t-fn" class="p52">defineAgent</span>({</span></span><span data-part="ui-codec__line" class="p47"><span aria-hidden="true" data-part="ui-codec__ln" class="p48">4</span><span data-part="ui-codec__text" class="p49">  name: <span data-part="ui-codec__t-str" class="p51">"Code reviewer"</span>,</span></span><span data-part="ui-codec__line" class="p47"><span aria-hidden="true" data-part="ui-codec__ln" class="p48">5</span><span data-part="ui-codec__text" class="p49">  model: <span data-part="ui-codec__t-str" class="p51">"claude-opus"</span>,</span></span><span data-part="ui-codec__line" class="p47"><span aria-hidden="true" data-part="ui-codec__ln" class="p48">6</span><span data-part="ui-codec__text" class="p49">  tools: [<span data-part="ui-codec__t-str" class="p51">"github"</span>, <span data-part="ui-codec__t-str" class="p51">"linear"</span>],</span></span><span data-part="ui-codec__line" class="p47"><span aria-hidden="true" data-part="ui-codec__ln" class="p48">7</span><span data-part="ui-codec__text" class="p49">  <span data-part="ui-codec__t-com" class="p53">// Ask before anything leaves the repo</span></span></span><span data-marked="true" data-part="ui-codec__line" class="p54"><span aria-hidden="true" data-part="ui-codec__ln" class="p55">8</span><span data-part="ui-codec__text" class="p49">  approval: { required: <span data-part="ui-codec__t-lit" class="p56">true</span>, timeout: <span data-part="ui-codec__t-str" class="p51">"2h"</span> },</span></span><span data-marked="true" data-part="ui-codec__line" class="p54"><span aria-hidden="true" data-part="ui-codec__ln" class="p55">9</span><span data-part="ui-codec__text" class="p49">  maxSteps: <span data-part="ui-codec__t-num" class="p56">24</span>,</span></span><span data-part="ui-codec__line" class="p47"><span aria-hidden="true" data-part="ui-codec__ln" class="p57">10</span><span data-part="ui-codec__text" class="p58">});</span></span></code></pre></div></figure><figure data-part="ui-codec" class="p59"><figcaption data-part="ui-codec__head" class="p36"><span dir="auto" title="Bash" data-part="ui-codec__label" class="p37">Bash</span><button type="button" aria-label="Copy code" title="Copy code" data-part="ui-codec__copy" class="p38"><svg viewBox="0 0 16 16" aria-hidden="true" data-part="ui-codec__copy-icon" class="p39"><rect x="5.5" y="5.5" width="8.5" height="8.5" rx="2" class="p40"></rect><path d="M10.5 3.75v-.25A1.5 1.5 0 0 0 9 2H3.5A1.5 1.5 0 0 0 2 3.5V9a1.5 1.5 0 0 0 1.5 1.5h.25" class="p41"></path></svg><svg viewBox="0 0 16 16" aria-hidden="true" data-part="ui-codec__copy-done" class="p42"><path d="M3.5 8.4 6.6 11.3 12.5 4.9" class="p41"></path></svg></button></figcaption><span role="status" data-part="ui-codec__sr" class="p60"></span><div data-part="ui-codec__scroll" class="p61"><pre dir="ltr" data-part="ui-codec__pre" class="p62"><code data-part="ui-codec__code" class="p63"><span data-part="ui-codec__line" class="p64"><span data-part="ui-codec__text" class="p65"><span data-part="ui-codec__t-fn" class="p52">npm</span> install @acme/agents</span></span><span data-part="ui-codec__line" class="p64"><span data-part="ui-codec__text" class="p65"><span data-part="ui-codec__t-fn" class="p52">npx</span> acme run reviewer --watch</span></span></code></pre></div></figure></div></div></template>
 <template id="mobile-light"><div data-part="stage__look" class="p66"><div data-part="codeb-demo" class="p67"><figure data-numbers="true" data-part="ui-codec" class="p68"><figcaption data-part="ui-codec__head" class="p69"><span dir="auto" title="agents/reviewer.ts" data-part="ui-codec__label" class="p70">agents/reviewer.ts</span><button type="button" aria-label="Copy code" title="Copy code" data-part="ui-codec__copy" class="p5"><svg viewBox="0 0 16 16" aria-hidden="true" data-part="ui-codec__copy-icon" class="p6"><rect x="5.5" y="5.5" width="8.5" height="8.5" rx="2" class="p7"></rect><path d="M10.5 3.75v-.25A1.5 1.5 0 0 0 9 2H3.5A1.5 1.5 0 0 0 2 3.5V9a1.5 1.5 0 0 0 1.5 1.5h.25" class="p8"></path></svg><svg viewBox="0 0 16 16" aria-hidden="true" data-part="ui-codec__copy-done" class="p9"><path d="M3.5 8.4 6.6 11.3 12.5 4.9" class="p8"></path></svg></button></figcaption><span role="status" data-part="ui-codec__sr" class="p71"></span><div tabindex="0" role="region" aria-label="agents/reviewer.ts, code" data-part="ui-codec__scroll" class="p72"><pre dir="ltr" data-part="ui-codec__pre" class="p73"><code data-part="ui-codec__code" class="p74"><span data-part="ui-codec__line" class="p75"><span aria-hidden="true" data-part="ui-codec__ln" class="p15">1</span><span data-part="ui-codec__text" class="p76"><span data-part="ui-codec__t-kw" class="p17">import</span> { defineAgent } <span data-part="ui-codec__t-kw" class="p17">from</span> <span data-part="ui-codec__t-str" class="p18">"@acme/agents"</span>;</span></span><span data-part="ui-codec__line" class="p75"><span aria-hidden="true" data-part="ui-codec__ln" class="p15">2</span><span data-part="ui-codec__text" class="p76"></span></span><span data-part="ui-codec__line" class="p75"><span aria-hidden="true" data-part="ui-codec__ln" class="p15">3</span><span data-part="ui-codec__text" class="p76"><span data-part="ui-codec__t-kw" class="p17">export</span> <span data-part="ui-codec__t-kw" class="p17">const</span> reviewer = <span data-part="ui-codec__t-fn" class="p19">defineAgent</span>({</span></span><span data-part="ui-codec__line" class="p75"><span aria-hidden="true" data-part="ui-codec__ln" class="p15">4</span><span data-part="ui-codec__text" class="p76">  name: <span data-part="ui-codec__t-str" class="p18">"Code reviewer"</span>,</span></span><span data-part="ui-codec__line" class="p75"><span aria-hidden="true" data-part="ui-codec__ln" class="p15">5</span><span data-part="ui-codec__text" class="p76">  model: <span data-part="ui-codec__t-str" class="p18">"claude-opus"</span>,</span></span><span data-part="ui-codec__line" class="p75"><span aria-hidden="true" data-part="ui-codec__ln" class="p15">6</span><span data-part="ui-codec__text" class="p76">  tools: [<span data-part="ui-codec__t-str" class="p18">"github"</span>, <span data-part="ui-codec__t-str" class="p18">"linear"</span>],</span></span><span data-part="ui-codec__line" class="p75"><span aria-hidden="true" data-part="ui-codec__ln" class="p15">7</span><span data-part="ui-codec__text" class="p76">  <span data-part="ui-codec__t-com" class="p20">// Ask before anything leaves the repo</span></span></span><span data-marked="true" data-part="ui-codec__line" class="p77"><span aria-hidden="true" data-part="ui-codec__ln" class="p22">8</span><span data-part="ui-codec__text" class="p76">  approval: { required: <span data-part="ui-codec__t-lit" class="p23">true</span>, timeout: <span data-part="ui-codec__t-str" class="p18">"2h"</span> },</span></span><span data-marked="true" data-part="ui-codec__line" class="p77"><span aria-hidden="true" data-part="ui-codec__ln" class="p22">9</span><span data-part="ui-codec__text" class="p76">  maxSteps: <span data-part="ui-codec__t-num" class="p23">24</span>,</span></span><span data-part="ui-codec__line" class="p75"><span aria-hidden="true" data-part="ui-codec__ln" class="p24">10</span><span data-part="ui-codec__text" class="p78">});</span></span></code></pre></div></figure><figure data-part="ui-codec" class="p79"><figcaption data-part="ui-codec__head" class="p69"><span dir="auto" title="Bash" data-part="ui-codec__label" class="p70">Bash</span><button type="button" aria-label="Copy code" title="Copy code" data-part="ui-codec__copy" class="p5"><svg viewBox="0 0 16 16" aria-hidden="true" data-part="ui-codec__copy-icon" class="p6"><rect x="5.5" y="5.5" width="8.5" height="8.5" rx="2" class="p7"></rect><path d="M10.5 3.75v-.25A1.5 1.5 0 0 0 9 2H3.5A1.5 1.5 0 0 0 2 3.5V9a1.5 1.5 0 0 0 1.5 1.5h.25" class="p8"></path></svg><svg viewBox="0 0 16 16" aria-hidden="true" data-part="ui-codec__copy-done" class="p9"><path d="M3.5 8.4 6.6 11.3 12.5 4.9" class="p8"></path></svg></button></figcaption><span role="status" data-part="ui-codec__sr" class="p80"></span><div data-part="ui-codec__scroll" class="p81"><pre dir="ltr" data-part="ui-codec__pre" class="p82"><code data-part="ui-codec__code" class="p83"><span data-part="ui-codec__line" class="p84"><span data-part="ui-codec__text" class="p85"><span data-part="ui-codec__t-fn" class="p19">npm</span> install @acme/agents</span></span><span data-part="ui-codec__line" class="p84"><span data-part="ui-codec__text" class="p85"><span data-part="ui-codec__t-fn" class="p19">npx</span> acme run reviewer --watch</span></span></code></pre></div></figure></div></div></template>
 <template id="mobile-dark"><div data-part="stage__look" class="p86"><div data-part="codeb-demo" class="p87"><figure data-numbers="true" data-part="ui-codec" class="p88"><figcaption data-part="ui-codec__head" class="p89"><span dir="auto" title="agents/reviewer.ts" data-part="ui-codec__label" class="p90">agents/reviewer.ts</span><button type="button" aria-label="Copy code" title="Copy code" data-part="ui-codec__copy" class="p38"><svg viewBox="0 0 16 16" aria-hidden="true" data-part="ui-codec__copy-icon" class="p39"><rect x="5.5" y="5.5" width="8.5" height="8.5" rx="2" class="p40"></rect><path d="M10.5 3.75v-.25A1.5 1.5 0 0 0 9 2H3.5A1.5 1.5 0 0 0 2 3.5V9a1.5 1.5 0 0 0 1.5 1.5h.25" class="p41"></path></svg><svg viewBox="0 0 16 16" aria-hidden="true" data-part="ui-codec__copy-done" class="p42"><path d="M3.5 8.4 6.6 11.3 12.5 4.9" class="p41"></path></svg></button></figcaption><span role="status" data-part="ui-codec__sr" class="p91"></span><div tabindex="0" role="region" aria-label="agents/reviewer.ts, code" data-part="ui-codec__scroll" class="p92"><pre dir="ltr" data-part="ui-codec__pre" class="p93"><code data-part="ui-codec__code" class="p94"><span data-part="ui-codec__line" class="p95"><span aria-hidden="true" data-part="ui-codec__ln" class="p48">1</span><span data-part="ui-codec__text" class="p96"><span data-part="ui-codec__t-kw" class="p50">import</span> { defineAgent } <span data-part="ui-codec__t-kw" class="p50">from</span> <span data-part="ui-codec__t-str" class="p51">"@acme/agents"</span>;</span></span><span data-part="ui-codec__line" class="p95"><span aria-hidden="true" data-part="ui-codec__ln" class="p48">2</span><span data-part="ui-codec__text" class="p96"></span></span><span data-part="ui-codec__line" class="p95"><span aria-hidden="true" data-part="ui-codec__ln" class="p48">3</span><span data-part="ui-codec__text" class="p96"><span data-part="ui-codec__t-kw" class="p50">export</span> <span data-part="ui-codec__t-kw" class="p50">const</span> reviewer = <span data-part="ui-codec__t-fn" class="p52">defineAgent</span>({</span></span><span data-part="ui-codec__line" class="p95"><span aria-hidden="true" data-part="ui-codec__ln" class="p48">4</span><span data-part="ui-codec__text" class="p96">  name: <span data-part="ui-codec__t-str" class="p51">"Code reviewer"</span>,</span></span><span data-part="ui-codec__line" class="p95"><span aria-hidden="true" data-part="ui-codec__ln" class="p48">5</span><span data-part="ui-codec__text" class="p96">  model: <span data-part="ui-codec__t-str" class="p51">"claude-opus"</span>,</span></span><span data-part="ui-codec__line" class="p95"><span aria-hidden="true" data-part="ui-codec__ln" class="p48">6</span><span data-part="ui-codec__text" class="p96">  tools: [<span data-part="ui-codec__t-str" class="p51">"github"</span>, <span data-part="ui-codec__t-str" class="p51">"linear"</span>],</span></span><span data-part="ui-codec__line" class="p95"><span aria-hidden="true" data-part="ui-codec__ln" class="p48">7</span><span data-part="ui-codec__text" class="p96">  <span data-part="ui-codec__t-com" class="p53">// Ask before anything leaves the repo</span></span></span><span data-marked="true" data-part="ui-codec__line" class="p97"><span aria-hidden="true" data-part="ui-codec__ln" class="p55">8</span><span data-part="ui-codec__text" class="p96">  approval: { required: <span data-part="ui-codec__t-lit" class="p56">true</span>, timeout: <span data-part="ui-codec__t-str" class="p51">"2h"</span> },</span></span><span data-marked="true" data-part="ui-codec__line" class="p97"><span aria-hidden="true" data-part="ui-codec__ln" class="p55">9</span><span data-part="ui-codec__text" class="p96">  maxSteps: <span data-part="ui-codec__t-num" class="p56">24</span>,</span></span><span data-part="ui-codec__line" class="p95"><span aria-hidden="true" data-part="ui-codec__ln" class="p57">10</span><span data-part="ui-codec__text" class="p98">});</span></span></code></pre></div></figure><figure data-part="ui-codec" class="p99"><figcaption data-part="ui-codec__head" class="p89"><span dir="auto" title="Bash" data-part="ui-codec__label" class="p90">Bash</span><button type="button" aria-label="Copy code" title="Copy code" data-part="ui-codec__copy" class="p38"><svg viewBox="0 0 16 16" aria-hidden="true" data-part="ui-codec__copy-icon" class="p39"><rect x="5.5" y="5.5" width="8.5" height="8.5" rx="2" class="p40"></rect><path d="M10.5 3.75v-.25A1.5 1.5 0 0 0 9 2H3.5A1.5 1.5 0 0 0 2 3.5V9a1.5 1.5 0 0 0 1.5 1.5h.25" class="p41"></path></svg><svg viewBox="0 0 16 16" aria-hidden="true" data-part="ui-codec__copy-done" class="p42"><path d="M3.5 8.4 6.6 11.3 12.5 4.9" class="p41"></path></svg></button></figcaption><span role="status" data-part="ui-codec__sr" class="p100"></span><div data-part="ui-codec__scroll" class="p101"><pre dir="ltr" data-part="ui-codec__pre" class="p102"><code data-part="ui-codec__code" class="p103"><span data-part="ui-codec__line" class="p104"><span data-part="ui-codec__text" class="p105"><span data-part="ui-codec__t-fn" class="p52">npm</span> install @acme/agents</span></span><span data-part="ui-codec__line" class="p104"><span data-part="ui-codec__text" class="p105"><span data-part="ui-codec__t-fn" class="p52">npx</span> acme run reviewer --watch</span></span></code></pre></div></figure></div></div></template>
 <script type="application/json" id="preview-settings">{"actions": [], "phases": 0}</script>
-<script>// The exported document contains only the local markup, styles, and preview states.
+<script>// A focused scrollport must accept keyboard input even on browsers that reserve arrow keys for the page.
+function enableScrollKeys(view) {
+  view.addEventListener('keydown', event => {
+    if (event.target !== view || event.metaKey || event.ctrlKey || event.altKey) return;
+    const horizontal = view.scrollWidth > view.clientWidth + 1;
+    const vertical = view.scrollHeight > view.clientHeight + 1;
+    const axes = {ArrowRight:['left',40],ArrowLeft:['left',-40],ArrowDown:['top',40],ArrowUp:['top',-40]};
+    const step = axes[event.key];
+    if (step && (step[0] === 'top' ? vertical : horizontal)) {
+      event.preventDefault();
+      view.scrollBy({[step[0]]:step[1]});
+    } else if ((vertical || horizontal) && ['Home','End','PageDown','PageUp'].includes(event.key)) {
+      event.preventDefault();
+      const axis = vertical ? 'top' : 'left';
+      if (event.key === 'Home' || event.key === 'End') {
+        view.scrollTo({[axis]:event.key === 'Home' ? 0 : vertical ? view.scrollHeight : view.scrollWidth});
+      } else {
+        view.scrollBy({[axis]:(event.key === 'PageDown' ? 1 : -1) * (vertical ? view.clientHeight : view.clientWidth) * .9});
+      }
+    }
+  });
+}
+
+function installDemo(root) {
+  const observers = [];
+  root.querySelectorAll('[data-part~="ui-codec"]').forEach(block => {
+    const button = block.querySelector('button');
+    const region = block.querySelector('[data-part~="ui-codec__sr"]');
+    const viewport = block.querySelector('[data-part~="ui-codec__scroll"]');
+    enableScrollKeys(viewport);
+    const fit = () => {
+      if (viewport.scrollWidth > viewport.clientWidth) viewport.tabIndex = 0;
+      else viewport.removeAttribute('tabindex');
+    };
+    const observer = new ResizeObserver(fit);
+    observer.observe(viewport); observers.push(observer);
+    let timer;
+    button.addEventListener('click', async () => {
+      const lines = [...block.querySelectorAll('[data-part~="ui-codec__text"]')];
+      const source = lines.map(line => line.textContent).join('\n') + (block.hasAttribute('data-numbers') ? '\n' : '');
+      try {
+        await navigator.clipboard.writeText(source);
+      } catch {
+        const text = document.createElement('textarea');
+        text.style.cssText = 'position:fixed;opacity:0';
+        text.value = source;
+        document.body.append(text);
+        text.select();
+        const copied = document.execCommand('copy');
+        text.remove();
+        button.focus({preventScroll:true});
+        if (!copied) return;
+      }
+      button.dataset.copied = 'true';
+      button.setAttribute('aria-label', 'Copied');
+      button.title = region.textContent = 'Copied';
+      clearTimeout(timer);
+      timer = setTimeout(() => {
+        delete button.dataset.copied;
+        button.setAttribute('aria-label', 'Copy code');
+        button.title = 'Copy code';
+        region.textContent = '';
+      }, 1400);
+    });
+  });
+  return () => observers.forEach(observer => observer.disconnect());
+}
+
+// Mount the matching example when the preview opens or crosses its compact breakpoint.
 (() => {
-  const settings = JSON.parse(document.getElementById('preview-settings').textContent);
   const stage = document.querySelector('main');
   const compact = matchMedia('(max-width:560px)');
   const theme = new URLSearchParams(location.search).get('theme') || document.documentElement.dataset.theme || 'light';
   document.documentElement.classList.toggle('dark', theme === 'dark');
-  let state = 'base';
-  let running = true;
-  const controls = 'button:not(:disabled),[role=button],[role=treeitem],[role=tab],[role=radio],[role=option],summary,[role=switch],[role=checkbox],input[type=checkbox],input[type=radio]';
-  function show(next) {
-    const prefix = next === 'base' && compact.matches ? 'mobile' : next;
-    const template = document.getElementById(prefix+'-'+theme) || document.getElementById(next+'-'+theme);
-    if (!template) return;
+  let cleanup;
+  function mount() {
+    cleanup?.();
+    const template = document.getElementById((compact.matches ? 'mobile-' : 'base-') + theme);
     stage.replaceChildren(template.content.cloneNode(true));
-    state = next;
+    cleanup = installDemo(stage.firstElementChild);
   }
-  function label(control) {
-    return (control.getAttribute('aria-label') || control.title || control.innerText || '').trim().slice(0,160);
-  }
-  function activate(event) {
-    const target=event.target.closest(controls);
-    if (!target) return;
-    running=false;
-    const key=label(target),index=[...stage.querySelectorAll(controls)].indexOf(target);
-    const match=settings.actions.find(a=>a.label===key&&a.index===index)||settings.actions.find(a=>a.label===key);
-    if(match && match.view!==state)show(match.view);
-    else if(state!=='base')show('base');
-    else return;
-    const replacement=[...stage.querySelectorAll(controls)].find(n=>label(n)===key);
-    replacement?.focus({preventScroll:true});
-  }
-  stage.addEventListener('click',activate);
-  if (settings.actions.some(action => action.hover)) {
-    const selector = '[data-part~="hvc-demo__link"]';
-    const cardSelector = '[data-part="ui-hvcc"]';
-    let closeTimer;
-    function closeCard() {
-      const card = stage.querySelector(cardSelector);
-      if (card) card.style.display = 'none';
-    }
-    function hover(event) {
-      const link = event.target.closest(selector);
-      clearTimeout(closeTimer);
-      if (!link) {
-        if (!event.target.closest(cardSelector)) closeTimer = setTimeout(closeCard, 120);
-        return;
-      }
-      const index = [...stage.querySelectorAll(selector)].indexOf(link);
-      const target = settings.actions.find(action => action.hover && action.index === index);
-      if (!target) return;
-      running = false;
-      if (state !== target.view) show(target.view);
-      const anchor = stage.querySelectorAll(selector)[index];
-      const card = stage.querySelector(cardSelector);
-      if (!card || !anchor) return;
-      card.style.display = 'block';
-      const rect = anchor.getBoundingClientRect();
-      Object.assign(card.style, {
-        position:'fixed', zIndex:'3', margin:'0', right:'auto', bottom:'auto',
-        top: (rect.bottom + 8 + card.offsetHeight <= innerHeight ? rect.bottom + 8 : Math.max(4, rect.top - card.offsetHeight - 8)) + 'px',
-        left: Math.max(4, Math.min(rect.left, innerWidth - card.offsetWidth - 4)) + 'px'
-      });
-      if (event.type === 'focusin' && document.activeElement !== anchor) anchor.focus();
-    }
-    stage.addEventListener('pointerover', hover);
-    stage.addEventListener('focusin', hover);
-    stage.addEventListener('pointerleave', closeCard);
-    document.addEventListener('keydown', event => {
-      if (event.key === 'Escape') requestAnimationFrame(closeCard);
-    });
-  }
-  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&state!=='base')show('base')});
-  stage.addEventListener('input',()=>running=false);
-  compact.addEventListener('change',()=>show('base'));
-  show('base');
-  if(settings.phases && !matchMedia('(prefers-reduced-motion: reduce)').matches){
-    let phase=0;setInterval(()=>{if(running&&!document.hidden){phase=(phase+1)%(settings.phases+1);show(phase?'phase'+phase:'base')}},3200);
-  }
+  compact.addEventListener('change', mount);
+  mount();
 })();
 </script></body></html>

@@ -1,3 +1,55 @@
+// Position an open panel inside its own preview viewport, including after its contents change.
+function anchorPreviewPanel(panel, anchor, {align = 'start', side = 'bottom', gap = 4, point, measure = anchor, maxHeight = Infinity} = {}) {
+  const pad = 4;
+  const clamp = (n, min, max) => Math.max(min, Math.min(n, max));
+  const style = panel.style;
+  Object.assign(style, {position:'fixed', inset:'auto', margin:'0', transform:'none', boxSizing:'border-box',
+    maxWidth:'calc(100vw - 8px)', minWidth:'min(' + getComputedStyle(panel).minWidth.replace(/^auto$/, '0px') + ', calc(100vw - 8px))'});
+  if (panel.showPopover) {
+    panel.setAttribute('popover','manual');
+    panel.showPopover();
+  }
+  let frame;
+  function place() {
+    if (!panel.isConnected || !anchor.isConnected) return;
+    const r = measure.getBoundingClientRect(), width = panel.offsetWidth;
+    const left = point?.x ?? r.left, top = point?.y ?? r.top;
+    const right = point?.x ?? r.right, bottom = point?.y ?? r.bottom;
+    const above = top - gap - pad, below = innerHeight - bottom - gap - pad;
+    let x = align === 'end' ? right - width : align === 'center' ? (left + right - width) / 2 : left;
+    let y, available, placed;
+    if (side === 'right' && (innerWidth - right >= width + gap + pad || left >= width + gap + pad)) {
+      placed = innerWidth - right >= width + gap + pad ? 'right' : 'left';
+      x = placed === 'right' ? right + gap : left - gap - width;
+      available = innerHeight - pad * 2;
+      y = top;
+    } else {
+      const wanted = Math.min(maxHeight, Math.max(panel.offsetHeight, panel.scrollHeight));
+      const up = side === 'top' ? above >= wanted || above > below : below < wanted && above > below;
+      placed = up ? 'top' : 'bottom';
+      available = Math.max(1, up ? above : below);
+      style.maxHeight = Math.min(maxHeight, available) + 'px';
+      y = up ? top - gap - panel.offsetHeight : bottom + gap;
+    }
+    style.maxHeight = Math.min(maxHeight, available) + 'px';
+    style.overflowY = 'auto';
+    style.left = clamp(x, pad, innerWidth - width - pad) + 'px';
+    style.top = clamp(y, pad, innerHeight - panel.offsetHeight - pad) + 'px';
+    panel.dataset.side = placed;
+  }
+  function schedule() { cancelAnimationFrame(frame); frame = requestAnimationFrame(place); }
+  const observer = new ResizeObserver(schedule);
+  observer.observe(measure); observer.observe(panel);
+  window.addEventListener('resize', schedule);
+  window.addEventListener('scroll', schedule, true);
+  place();
+  return () => {
+    cancelAnimationFrame(frame); observer.disconnect();
+    window.removeEventListener('resize', schedule);
+    window.removeEventListener('scroll', schedule, true);
+  };
+}
+
 // Component parts keep their captured theme styles. Controllers own all mutable state.
 function componentParts(api, prefix) {
   const selector = name => '[data-part~="'+prefix+'__'+name+'"]';
@@ -20,10 +72,10 @@ function componentParts(api, prefix) {
 function installNative(api){
   const {one,all,selector,enter}=componentParts(api,'ui-agfc'),teams=api.model.native.data,t=api.model.native.templates;
   const decisions=new Map();
-  let team,active,started,timer,box;
+  let team,active,started,timer,box,unposition;
   const defs=name=>teams[team][name][0].split('\n');
   const status=name=>decisions.get(name)?.status||defs(name)[2];
-  function clear(){if(box)box.remove();box=null;active=null;all('sub').forEach(card=>card.ariaExpanded='false');}
+  function clear(){unposition?.();unposition=null;if(box)box.remove();box=null;active=null;all('sub').forEach(card=>card.ariaExpanded='false');}
   function summarize(){
     const sum=one('sum'),wait=!decisions.has('Writer');
     const needs=sum.querySelector('[data-kind="waiting"],[data-kind="needs"]');if(needs){needs.textContent=wait?'1 needs you':'';needs.hidden=!wait;}
@@ -67,10 +119,12 @@ function installNative(api){
   function details(name){
     const was=active;clear();if(was===name)return;
     active=name;const card=all('sub').find(el=>el.dataset.person===name),source=teams[team][name][1][0]||'Tasks\n0/0 done';card.ariaExpanded='true';
-    box=api.insert(t.pop,card.parentElement);box.ariaLabel='Tasks of '+name;card.after(box);
-    Object.assign(box.style,{position:'relative',inset:'auto',transform:'none',width:'100%',maxWidth:'100%',height:'auto',zIndex:2});
+    box=api.insert(t.pop,card);box.ariaLabel='Tasks of '+name;
+    box.style.width=(one('side')?312:card.offsetWidth)+'px';
     const lines=(source.split('Tasks\n').at(-1)||'').split('\n'),summary=lines.shift();
-    one('pop-head',box).textContent='Tasks   '+summary;const steps=one('steps',box);steps.replaceChildren();
+    const heading=one('pop-head',box);
+    heading.firstElementChild.textContent='Tasks';heading.lastElementChild.textContent=summary;
+    const steps=one('steps',box);steps.replaceChildren();
     for(let i=0;i<lines.length;){
       const name=lines[i++],state=lines[i++]||'',duration=state.endsWith(',')?lines[i++]:'';
       const item=api.insert(t.step,steps);one('step-title',item).textContent=name;const end=one('step-end',item),sr=one('sr',item);sr.textContent=state;end.replaceChildren(sr,document.createTextNode(duration||state));item.dataset.status=state.replace(',','').toLowerCase();
@@ -79,6 +133,7 @@ function installNative(api){
     if(!decisions.has(name)&&(state==='Needs you'||state==='Failed')){
       const ask=api.insert(state==='Failed'?t.failed:t.ask,box);box.prepend(ask);
     }
+    unposition=anchorPreviewPanel(box,card,{gap:6});
     enter(box);
   }
   function act(name,answer){
@@ -86,10 +141,11 @@ function installNative(api){
     selectTeam(team);
   }
   return {
-    mounted(){clearInterval(timer);decisions.clear();box=null;started=performance.now();selectTeam('Launch lead');timer=setInterval(summarize,650);},
+    mounted(){clearInterval(timer);decisions.clear();clear();started=performance.now();selectTeam('Launch lead');timer=setInterval(summarize,650);},
     click(e){const el=e.target.closest('button'),sub=e.target.closest(selector('sub'));
       if(el&&all('btn').includes(el)){act(active,el.textContent.trim());return true;}
       if(el&&all('main').includes(el)){const name=one('name',el).textContent;selectTeam(team===name?null:name);return true;}
+      if(box?.contains(e.target))return true;
       if(sub){details(sub.dataset.person);return true;}
       if(!e.target.closest(selector('pop')))clear();
     },

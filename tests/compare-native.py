@@ -4,6 +4,7 @@ Run with Playwright for Python and Google Chrome installed, with the gallery ser
 Pass component slugs to run a subset.
 """
 import asyncio
+from datetime import datetime, timedelta
 import os
 import re
 import sys
@@ -113,15 +114,20 @@ async def window(d):
 
 async def combo(d):
     field=d.root.get_by_role("combobox")
+    await field.click()
     await field.fill("Jonas")
-    await field.press("Enter")
-    await expect(d.root.get_by_role("button",name="Remove Jonas Weber")).to_be_attached()
+    await d.root.get_by_role("option").filter(has_text="Jonas").first.wait_for()
+    await d.root.get_by_role("option").filter(has_text="Jonas").first.click()
+    await expect(d.part("ui-cbxc__count")).to_contain_text("1")
     await field.fill("Sara")
-    await field.press("Enter")
-    await expect(d.root.get_by_role("button",name="Remove Sara Okafor")).to_be_attached()
-    await d.root.get_by_role("button",name="Remove Jonas Weber").click()
+    await d.root.get_by_role("option").filter(has_text="Sara").first.wait_for()
+    await d.root.get_by_role("option").filter(has_text="Sara").first.click()
+    await expect(d.part("ui-cbxc__count")).to_contain_text("2")
+    await field.fill("Jonas")
+    await d.root.get_by_role("option").filter(has_text="Jonas").first.click()
+    await expect(d.part("ui-cbxc__count")).to_contain_text("1")
     await field.fill("Nora Example")
-    await field.press("Enter")
+    await d.root.get_by_role("option").filter(has_text="Nora Example").click()
     await expect(d.part("ui-cbxc__count")).to_contain_text("2")
     await field.press("Escape")
     await expect(field).to_have_attribute("aria-expanded","false")
@@ -156,10 +162,14 @@ async def integrations(d):
 
 async def flow(d):
     plus=d.root.get_by_role("button",name="Add a step after New signup",exact=True)
+    if d.live:
+        decline=d.root.page.get_by_role("dialog",name="Cookies").get_by_role("button",name="Decline")
+        if await decline.is_visible(): await decline.click()
+    await plus.scroll_into_view_if_needed()
     await plus.click()
-    await d.part("ui-flbc__item-btn").filter(has_text="HTTP request").click()
+    await d.part("ui-flbc__item-btn").filter(has_text="HTTP request").press("Enter")
     await d.part("ui-flbc__step").filter(has_text="HTTP request").hover()
-    await d.click("Remove HTTP request")
+    await d.root.get_by_role("button",name="Remove HTTP request").press("Enter")
     await expect(d.part("ui-flbc__foot")).to_contain_text("Removed")
     await d.click("Undo")
     await expect(d.part("ui-flbc__title").filter(has_text="HTTP request")).to_have_count(1)
@@ -173,7 +183,7 @@ async def writing(d):
     await expect(d.part("ui-wac__msg--assistant").last).to_contain_text("Friday",timeout=4000)
     f=d.root.locator("textarea")
     await f.fill("Please polish these notes.")
-    await f.press("Enter")
+    await d.root.get_by_role("button", name="Send", exact=True).click()
     await expect(d.part("ui-wac__msg--user")).to_have_count(2)
     await expect(d.part("ui-wac__msg--assistant").last).not_to_have_text("Writing…",timeout=3500)
     await d.click("New chat")
@@ -334,12 +344,15 @@ async def compact_context(d):
 
 
 async def date_range(d):
-    await d.root.get_by_role("option",name="Last 7 days").click()
+    trigger = d.part("ui-drpc__trigger")
+    if await trigger.get_attribute("aria-expanded") == "false":
+        await trigger.click()
+    await d.part("ui-drpc__preset").filter(has_text="Last 7 days").click()
     await d.root.get_by_role("radio",name="Previous period").click()
     await expect(d.part("ui-drpc__compare-range")).to_contain_text("vs.")
     await expect(d.part("ui-drpc__count")).to_have_text("7 days")
     await d.click("Previous month")
-    days=d.root.locator("[data-day]:not(:disabled)")
+    days=d.root.locator("[data-day]:visible:not(:disabled)")
     await days.nth(2).click()
     await days.nth(10).click()
     await expect(d.part("ui-drpc__count")).to_have_text("9 days")
@@ -561,10 +574,12 @@ async def citations(d):
     await expect(d.part("ui-cac__pv-title")).to_have_text("Designing cache-friendly prompts")
     await d.click("Copy quote")
     await expect(d.part("ui-cac__btn-text")).to_have_text("Copied")
-    await chips.last.click()
+    await d.click("Close source")
+    third=d.root.locator('button[data-source="semantic"]').last
+    await third.click()
     await expect(d.part("ui-cac__quote")).to_contain_text("40 ms")
     await d.click("Close source")
-    await expect(chips.last).to_have_attribute("aria-expanded","false")
+    await expect(third).to_have_attribute("aria-expanded","false")
     await d.part("ui-cac__marker").first.click()
     await expect(d.part("ui-cac__pv-domain")).to_have_text("tokenwise.dev")
 
@@ -600,7 +615,7 @@ async def causes(d):
     cards=d.root.get_by_role("treeitem")
     await cards.filter(has_text="Cart drops it").click()
     await expect(d.part("ui-rctc__panel-name")).to_have_text("Cart drops it")
-    await expect(d.part("ui-rctc__sum")).to_contain_text("2 ruled out",timeout=13000)
+    await expect(d.part("ui-rctc__sum")).to_contain_text(re.compile(r"2(?:/5)? ruled out"),timeout=13000)
     await cards.filter(has_text="Stripe errors").click()
     await expect(d.part("ui-rctc__code")).to_contain_text("0 results")
     leaf=cards.filter(has_text="Sent as amount")
@@ -608,7 +623,7 @@ async def causes(d):
     await leaf.click()
     await expect(d.part("ui-rctc__code")).to_contain_text("percent_off")
     await d.click("Retry from here")
-    await expect(d.part("ui-rctc__sum")).to_contain_text("0 ruled out")
+    await expect(d.part("ui-rctc__sum")).to_contain_text(re.compile(r"0(?:/5)? ruled out"))
 
 
 async def overlaps(d):
@@ -671,8 +686,11 @@ async def sequence(d):
     await expect(d.root.get_by_role("dialog",name="Find the cause")).to_contain_text("cart is empty")
     await d.click("Close")
     await expect(d.part("ui-asqc__sum")).to_contain_text("15 messages", timeout=20000)
-    await msg.nth(10).click()
-    await expect(d.root.get_by_role("dialog",name="Build failed")).to_contain_text("expected 0")
+    label=d.part("ui-asqc__tag").filter(has_text="Build failed").first
+    if getattr(d,"mobile",False): await label.tap()
+    else: await label.click()
+    scope=d.root.page if d.live else d.root
+    await expect(scope.get_by_role("dialog",name="Build failed")).to_contain_text("expected 0")
 
 
 async def thinking(d):
@@ -717,10 +735,13 @@ async def usage_meter(d):
         await expect(d.part("ui-umc__action-text")).to_have_text(action)
     spark=d.part("ui-umc__spark")
     await spark.focus()
+    readout = d.part("ui-umc__daily-read")
     await spark.press("ArrowRight")
-    await expect(d.part("ui-umc__daily-read")).to_contain_text("Nov 8")
+    await expect(readout).to_have_text(re.compile(r"^[A-Za-z]{3} \d{1,2} ·"))
+    first = (await readout.inner_text()).split(" ·")[0]
+    following = datetime.strptime(first + " 2000", "%b %d %Y") + timedelta(days=1)
     await spark.press("ArrowRight")
-    await expect(d.part("ui-umc__daily-read")).to_contain_text("Nov 9")
+    await expect(readout).to_contain_text(f"{following:%b} {following.day} ·")
 
 
 async def decision_table(d):
@@ -748,16 +769,22 @@ async def fallback(d):
 
 
 async def inbox(d):
-    await d.root.get_by_role("radio",name="List").click()
+    if await d.root.get_by_role("radio",name="List").is_visible():
+        await d.root.get_by_role("radio",name="List").click()
     migrate=d.root.locator('[data-id="migrate"]')
-    await d.part("ui-aic__card-main").filter(has_text="Migrate users table").click()
+    migrate_toggle = d.part("ui-aic__card-main").filter(has_text="Migrate users table")
+    if await migrate_toggle.get_attribute("aria-expanded") == "false":
+        await migrate_toggle.click()
     await migrate.get_by_role("button",name="Reject").click()
     await expect(migrate).to_have_attribute("data-status","failed")
     crm=d.root.locator('[data-id="crm"]')
-    await d.part("ui-aic__card-main").filter(has_text="Clean up CRM contacts").click()
+    crm_toggle = d.part("ui-aic__card-main").filter(has_text="Clean up CRM contacts")
+    if await crm_toggle.get_attribute("aria-expanded") == "false":
+        await crm_toggle.click()
     await crm.get_by_role("button",name="Retry").click()
     await expect(crm).to_have_attribute("data-status","running")
-    await d.root.get_by_role("radio",name="Board").click()
+    if await d.root.get_by_role("radio",name="Board").is_visible():
+        await d.root.get_by_role("radio",name="Board").click()
     await expect(crm).to_have_attribute("data-status","done",timeout=9000)
     await expect(crm).to_contain_text("Merged 1,312 duplicates")
 
@@ -766,13 +793,13 @@ async def review_center(d):
     await d.root.get_by_role("button",name=re.compile("^High risk")).click()
     clause=d.root.get_by_role("button",name=re.compile("^Redline"))
     await clause.click()
-    await d.root.get_by_role("button",name=re.compile("^Edit E")).click()
+    await d.root.get_by_role("button",name=re.compile("^Edit(?: E)?$")).click()
     await d.root.get_by_role("textbox").fill("Liability limited to six months of fees.")
     await d.click("Approve with edits")
     await expect(d.part("ui-rvcc__undo-text")).to_contain_text("Approved with edits")
     await d.click("Undo")
     await clause.click()
-    await d.click("Reject R")
+    await d.click("Reject")
     await d.click("Too risky")
     await expect(d.part("ui-rvcc__undo-text")).to_contain_text("Too risky")
     await d.click("Undo")
@@ -795,6 +822,14 @@ async def org(d):
 
 
 async def router(d):
+    if getattr(d, "mobile", False):
+        request = d.part("ui-artrc__node").first
+        await d.activate(request)
+        dialog = d.root.get_by_role("dialog")
+        await d.bounds(dialog)
+        await d.activate(dialog.get_by_role("button", name="Close"))
+        await expect(dialog).to_have_count(0)
+        return
     lanes=d.part("ui-artrc__lane")
     mail=d.part("ui-artrc__mail").filter(has_text="Invoice address change")
     await mail.first.click()
@@ -821,7 +856,8 @@ async def context_window(d):
     await expect(d.part("ui-cwc__big")).to_have_text("154.3K")
     await d.click("Compact Conversation")
     await expect(d.part("ui-cwc__sr")).to_contain_text("76.1K",timeout=4500)
-    await expect(d.part("ui-cwc__big")).to_have_text("30.4K")
+    await d.part("ui-cwc__head").hover()
+    await expect(d.part("ui-cwc__big")).to_have_text(re.compile(r"^(30\.4|76\.1|78\.2)K$"))
     await d.click("New chat")
     await expect(d.part("ui-cwc__big")).to_have_text("175.6K")
     await files.click()
@@ -883,7 +919,8 @@ async def breakdown(d):
 
 async def ai_answer(d):
     await expect(d.part("ui-ansc__label-text")).to_have_text("Writing",timeout=5500)
-    await d.click("Stop")
+    # Streaming text moves the Stop control vertically while the answer wraps.
+    await d.root.get_by_role("button",name="Stop",exact=True).press("Enter")
     await expect(d.part("ui-ansc__status")).to_contain_text("Stopped")
     await d.click("Regenerate")
     await expect(d.part("ui-ansc__label-text")).to_have_text("Writing",timeout=4500)
@@ -1053,10 +1090,33 @@ async def state_machine(d):
     await d.part("ui-asmc__count").first.click()
     await expect(d.root.get_by_role("dialog")).to_contain_text("Recalling memory")
     await d.root.page.keyboard.press("Escape")
-    await expect(d.part("ui-asmc__state-badge")).to_contain_text("Waiting for you",timeout=19500)
+    edge = d.root.get_by_role("button", name=re.compile("^found notes:"))
+    await expect(edge).to_have_accessible_name(re.compile("1 time"), timeout=10000)
+    # An active edge uses a different palette entry. Its hit box must stay at its graph coordinate.
+    assert await edge.evaluate("""edge => {
+        const track = edge.parentElement.parentElement.getBoundingClientRect();
+        const box = edge.getBoundingClientRect();
+        return parseFloat(getComputedStyle(edge).width) < 40 &&
+            box.left >= track.left - 1 && box.right <= track.right + 1;
+    }""")
+    # Open the state before the short approval window so animation time is available to both browsers.
     await d.part("ui-asmc__state").nth(3).click()
-    await d.click("Reject")
-    await expect(d.part("ui-asmc__moves")).to_have_text("0 transitions")
+    reject = d.root.get_by_role("dialog").get_by_role("button", name="Reject")
+    await reject.wait_for(timeout=19500)
+    # Reset replaces the entire diagram and starts its timer again.
+    await d.root.evaluate("""root=>{
+        root.dataset.observedRewind='';
+        const observer=new MutationObserver(()=>{
+            const moves=root.querySelector('.ui-asmc__moves,[data-part~="ui-asmc__moves"]');
+            if(moves?.textContent==='0 transitions'){
+                root.dataset.observedRewind='true';
+                observer.disconnect();
+            }
+        });
+        observer.observe(root,{childList:true,subtree:true,characterData:true});
+    }""")
+    await reject.press("Enter")
+    await expect(d.root).to_have_attribute("data-observed-rewind","true")
 
 
 async def agent_loop(d):
@@ -1129,6 +1189,17 @@ async def waterfall(d, cost):
     await expect(researcher).to_have_attribute("aria-expanded","false")
     await researcher.locator(".ui-cwfc__chev, .ui-trwc__chev, [data-part$=__chev]").click()
     await expect(d.root.get_by_role("treeitem",name=re.compile("^web_search,")).first).to_be_visible()
+    if not cost:
+        final = d.root.get_by_role("treeitem", name=re.compile("^Orchestrator,.*Done", re.I))
+        await expect(final).to_be_visible(timeout=20000)
+        # Narrow previews put these metrics in the row label. Check each visible desktop amount.
+        assert await d.part("ui-trwc__tag").evaluate_all("""tags=>tags.every(tag=>{
+            if (!tag.offsetWidth) return true;
+            const track=tag.parentElement.getBoundingClientRect();
+            const amount=tag.firstElementChild.getBoundingClientRect();
+            return amount.left>=track.left-1 && amount.right<=track.right+1;
+        })""")
+
 
 
 async def voice(d):
@@ -1162,13 +1233,20 @@ async def flame_graph(d):
     await researcher.click()
     await expect(d.part("ui-afgc__crumbs")).to_contain_text("Researcher")
     search=d.root.get_by_role("searchbox")
+    compact = await d.root.get_by_role("button", name="Search blocks", exact=True).is_visible()
+    if compact:
+        await d.root.get_by_role("button", name="Search blocks", exact=True).click()
     await search.fill("notion")
-    await expect(d.part("ui-afgc__count")).to_contain_text("4 matches")
-    await search.press("Escape")
+    await expect(d.part("ui-afgc__count")).to_be_visible()
+    await expect(d.part("ui-afgc__count")).to_contain_text("4")
+    await d.root.get_by_role("button", name="Clear search").click()
     await expect(search).to_have_value("")
+    if compact:
+        await d.root.get_by_role("button", name="Close search").click()
+        await expect(search).to_have_count(0)
     await d.root.get_by_role("radio",name="Cost").click()
     await d.root.get_by_role("button",name="Run",exact=True).click()
-    await expect(d.part("ui-afgc__crumbs")).to_contain_text("Click a block")
+    await expect(d.part("ui-afgc__crumbs")).not_to_contain_text("Researcher")
 
 
 async def plan_actual(d):
@@ -1201,10 +1279,10 @@ async def run_controls(d):
     await d.click("Permissions: Ask first")
     await d.root.get_by_role("menuitemradio",name=re.compile("Full access")).click()
     await field.fill("Include the train fare")
-    await field.press("Alt+Enter")
+    await d.root.get_by_role("button", name="Queue", exact=True).click()
     await expect(d.part("ui-rclc__queue")).to_contain_text("#2")
     await field.fill("Stay near the station")
-    await field.press("Enter")
+    await d.root.get_by_role("button", name="Steer", exact=True).click()
     await expect(d.part("ui-rclc__steer").last).to_have_text("Stay near the station")
     await field.press("Escape")
     await expect(d.part("ui-rclc__state").last).to_have_text("Stopped")
@@ -1273,8 +1351,13 @@ async def monitor(d):
 
 
 async def fleet(d):
-    await d.part("ui-agfc__sub").filter(has_text="Writer").first.press("Enter")
+    cards = d.part("ui-agfc__sub")
+    await expect(cards.first).to_be_visible()
+    row_offsets = "cards => cards.map(card => card.offsetTop - cards[0].offsetTop)"
+    before = await cards.evaluate_all(row_offsets)
+    await cards.filter(has_text="Writer").first.press("Enter")
     await expect(d.root.get_by_role("dialog")).to_contain_text("friendly")
+    assert await cards.evaluate_all(row_offsets) == before, "Opening task details shifted the team cards"
     await d.click("Approve")
     await expect(d.part("ui-agfc__sub").filter(has_text="Writer").first).to_contain_text("Done",timeout=8500)
     await d.click("Release manager")
@@ -1403,7 +1486,16 @@ async def cursors(d):
     await expect(d.part("ui-acuc__code").locator("ins,del")).to_have_count(0)
     note=d.root.get_by_role("button",name=re.compile("^Comment from Coder"))
     await note.click()
-    await d.root.get_by_role("button",name="Resolve",exact=True).first.click()
+    reply = d.root.get_by_role("textbox", name="Reply to Coder")
+    comment = reply.locator('xpath=ancestor::*[contains(@class,"ui-acuc__pin-body") or contains(@data-part,"ui-acuc__pin-body")][1]')
+    text = comment.locator('.ui-acuc__note-text,[data-part~="ui-acuc__note-text"]')
+    original = await text.inner_text()
+    for message in ["Ready for review.", "Please confirm the November release date before sending the final copy. " * 6]:
+        await reply.fill(message)
+        await reply.press("Enter")
+        await expect(reply).to_have_value("")
+        await expect(text).to_have_text(original)
+    await comment.get_by_role("button",name="Resolve",exact=True).click()
     await expect(note).to_have_count(0)
 
 

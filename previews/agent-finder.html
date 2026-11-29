@@ -945,6 +945,22 @@ main [data-part~="ui-afdc__stamp"] > g{transition:opacity 0.24s}
 main [data-part~="ui-afdc__progress"] > i{transition:width 0.6s cubic-bezier(0.32, 0.72, 0.24, 1)}
 }
 /* End Clean preview motion */
+main [data-part~="ui-afdc__icon"][aria-selected="true"] [data-part~="ui-afdc__label"] { color: HighlightText; background: Highlight; }
+
+/* Folder and history views share the same compact arrangement as the opening view. */
+@media (max-width: 560px) {
+  main [data-folder-view] [data-part~="ui-afdc__preview"] { display: none; }
+  main [data-folder-view] [data-part~="ui-afdc__content"][data-view="icons"] {
+    display: grid; box-sizing: border-box; padding: 14px;
+    grid-template-columns: repeat(auto-fill, minmax(min(92px, 100%), 1fr));
+    grid-auto-rows: 118px; align-content: start; overflow-y: auto;
+  }
+  main [data-folder-view] [data-part~="ui-afdc__sizer"] { display: none; }
+  main [data-folder-view] [data-part~="ui-afdc__icon"] {
+    /* The desktop folder template positions icons with inline transforms. */
+    position: relative; inset: auto; width: min(92px, 100%) !important; transform: none !important; align-self: start;
+  }
+}
 /* Shared Pro interaction styles */
 main [data-filtered-out],main [hidden]{display:none!important}
 main [data-local-range], main tr[data-local-selected]>td{background-color:color-mix(in srgb,#4c83e6 12%,transparent)}
@@ -991,11 +1007,12 @@ main [data-part~="ui-mdpc"][data-open] [data-part~="ui-mdpc__pop"]{visibility:vi
     if(!current().items.some(r=>r.id===id))return;
     selected=id;pause();
     const detail=entries[key(id)];
-    rows().forEach(row=>{const active=row.dataset.item===id;setAttributes(row,{'aria-selected':String(active),tabindex:active?'0':'-1'});if(active&&focus)row.focus({preventScroll:true})});
+    rows().forEach(row=>{const active=row.dataset.item===id;row.setAttribute('aria-selected',String(active));row.toggleAttribute('data-on',active);row.tabIndex=active?0:-1;if(active&&focus)row.focus({preventScroll:true})});
     if(detail?.panel!=null&&panel())replace(panel(),detail.panel);
   }
   function draw(){
-    pause();render(current()[layout]);const back=stage.querySelector('[aria-label=Back]'),forward=stage.querySelector('[aria-label=Forward]');
+    pause();render(current()[layout]);stage.firstElementChild.setAttribute('data-folder-view','');
+    const back=stage.querySelector('[aria-label=Back]'),forward=stage.querySelector('[aria-label=Forward]');
     if(back)back.disabled=pos===0;if(forward)forward.disabled=pos===trail.length-1;
     const field=stage.querySelector('input');if(field)field.value=query;filter();if(selected)select(selected);
   }

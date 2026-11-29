@@ -7,6 +7,14 @@ function installNative(api){
     const b=one('round'),active=['Thinking','Writing'].includes(state),filled=one('field').value.trim();
     api.setAttributes(b,{'data-stop':active&&!filled?'':null,'aria-label':active?(filled?'Steer now (Enter)':'Stop the run (Esc)'):'Send (Enter)'});
     b.title=b.ariaLabel;
+    const split=active && !!filled;
+    b.style.display=split?'none':'';
+    if (split && !one('btn')) {
+      for (const [label,title] of [['Queue','Queue for when the run is done (⌥ Enter)'],['Steer','Steer the agent now (Enter)']]) {
+        const action=api.insert(['button',{type:'button',p:'ui-rclc__btn',title},label],one('right'));
+        action.dataset.action=label;action.toggleAttribute('data-solid',label==='Steer');
+      }
+    } else if (!split) all('btn').forEach(button=>button.remove());
     if(b.dataset.icon!==b.ariaLabel){b.dataset.icon=b.ariaLabel;b.replaceChildren();if(active&&!filled)api.insert(t.stop,b);else b.textContent='↑';}
     b.disabled=!active&&!filled;
   }
@@ -81,6 +89,7 @@ function installNative(api){
       if(b===one('perm'))menu(!one('menu'));
       else if(all('item').includes(b)){perm=all('item').indexOf(b);one('perm-label').textContent=permissions[perm];one('perm').ariaLabel='Permissions: '+permissions[perm];one('perm').title=one('item-text',b).innerText.split('\n').at(-1);menu(false);one('perm').focus();}
       else if(b.dataset.mode){radio([...one('mode').children],b);}
+      else if(b.dataset.action){submit(b.dataset.action==='Queue');one('field').focus();}
       else if(b===one('round')){if(one('field').value.trim())submit(e.altKey);else if(['Thinking','Writing'].includes(state)){automatic=false;setState('Stopped');}}
       else if(b.closest(selector('queued'))){queue.splice(Number(b.closest(selector('queued')).dataset.queueIndex),1);showQueue();}
       else if(all('act').includes(b)){

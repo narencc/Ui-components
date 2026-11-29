@@ -52,6 +52,11 @@ function installNative(api){
   function select(button,key){pinned=key;const el=dialog.open(button,t[key]);if(el)details();else pinned=null;}
   return {
     mounted(){
+      // The state palette also contains coordinates for other diagram nodes.
+      for (const part of ['state', 'count']) for (const node of all(part)) {
+        const position=getComputedStyle(node);
+        if(position.position==='absolute'){node.style.left=position.left;node.style.top=position.top;}
+      }
       clearTimeout(timer);dialog.close();pinned=null;names=all('state').map(b=>one('state-name',b).textContent);
       edges=all('count').map(b=>{
         const label=b.ariaLabel,split=label.indexOf(': '),route=label.slice(split+2,label.lastIndexOf(', ')).split(' to ');

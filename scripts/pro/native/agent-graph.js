@@ -2,7 +2,9 @@ function installNative(api){
   const parts=componentParts(api,'ui-aggc'),{one,all}=parts,dialog=diagramDialog(api,parts,true),t=api.model.native.templates;
   const calls=api.model.native.data,agents=['Orchestrator','Researcher','Analyst','Coder','Writer'];
   let started,timer,selected,entries,actions,status,price,active,painted;
-  const byName=name=>all('node').find(n=>one('name',n)?.textContent===name);
+  // Compact labels are abbreviated. The disc keeps the canonical agent or tool name.
+  const nodeName=node=>one('disc',node).getAttribute('aria-label').split(',')[0];
+  const byName=name=>all('node').find(n=>nodeName(n)===name);
   function show(name){
     const n=byName(name);if(!n)return;
     selected=name;const panel=dialog.open(one('disc',n),t[name]??t.GitHub);
@@ -42,7 +44,7 @@ function installNative(api){
       if((c.target==='Stripe'||c.source==='Stripe')&&!byName('Stripe'))api.insert(t.stripeNode,one('nodes'));
     }
     all('node').forEach(n=>{
-      const name=one('name',n).textContent,s=status[name]||'Idle',disc=one('disc',n),kind=n.dataset.kind;
+      const name=nodeName(n),s=status[name]||'Idle',disc=one('disc',n),kind=n.dataset.kind;
       const key=s==='Needs you'?'waiting':s.toLowerCase();api.setAttributes(n,{'data-status':key});
       const amount=entries.filter(c=>c.source===name||c.target===name).length;
       disc.ariaLabel=name+', '+kind+', '+key+': '+(actions[name]||'Waiting for a job')+'. '+amount+' calls in the last minute';
@@ -50,7 +52,13 @@ function installNative(api){
     const sum=one('sum');sum.children[1].textContent=(byName('Stripe')?7:6)+' tools';
     sum.children[2].textContent=entries.length+' calls/min';one('sum-cost').textContent='$'+Object.values(price).reduce((a,b)=>a+b,0).toFixed(2);
     let alerts=one('alerts');if(!alerts){alerts=api.insert(t.alerts,one('stage'));}alerts.replaceChildren();
-    for(const name of agents.filter(n=>['Needs you','Failed'].includes(status[n]))){const chip=api.insert(['button',{type:'button',p:'ui-aggc__chip'},name+' '+status[name].toLowerCase()],alerts);chip.dataset.agent=name;}
+    for(const name of agents.filter(n=>['Needs you','Failed'].includes(status[n]))){
+      const failed=status[name]==='Failed';
+      const mark=['svg',{viewBox:'0 0 24 24',width:'14',height:'14',fill:'none','aria-hidden':'true'},
+        ['path',{d:failed?'M12 7v6 M12 17.5v.1':'M12 6.5V12l3 2.5',stroke:'currentColor','stroke-linecap':'round','stroke-width':'3'}]];
+      const chip=api.insert(['button',{type:'button',p:'ui-aggc__chip','data-kind':failed?'error':'waiting'},mark,name+' '+status[name].toLowerCase()],alerts);
+      chip.dataset.agent=name;
+    }
     const svg=one('svg');
     svg.querySelectorAll('[data-call-animation]').forEach(n=>n.remove());
     if(!api.quiet.matches)for(const c of active){
@@ -66,7 +74,7 @@ function installNative(api){
     click(e){
       if(e.target.closest('[data-part~="ui-aggc__close"]')){dialog.close(true);return true;}
       const chip=e.target.closest('[data-agent]');if(chip){show(chip.dataset.agent);return true;}
-      const n=e.target.closest('[data-part~="ui-aggc__node"]');if(n){show(one('name',n).textContent);return true;}
+      const n=e.target.closest('[data-part~="ui-aggc__node"]');if(n){show(nodeName(n));return true;}
     }
   };
 }

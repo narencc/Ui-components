@@ -479,6 +479,8 @@ main [data-part~="ui-agmc__tool"]{transition:transform 0.22s cubic-bezier(0.32, 
 main [data-part~="ui-agmc__morph"]{transition:width 0.38s cubic-bezier(0.32, 0.72, 0.24, 1)}
 }
 /* End Clean preview motion */
+@media(max-width:560px){[data-part~="ui-agmc__info"] {left:0!important;right:0!important;width:auto!important;max-width:100%;box-sizing:border-box;overflow-wrap:anywhere} [data-part~="ui-agmc__info-output"] {white-space:pre-wrap;max-width:100%}}
+[data-part~="ui-agmc__seg"] {min-width:0;overflow:hidden} [data-part~="ui-agmc__seg"] > * {max-width:100%}
 /* Shared Pro interaction styles */
 main [data-filtered-out],main [hidden]{display:none!important}
 main [data-local-range], main tr[data-local-selected]>td{background-color:color-mix(in srgb,#4c83e6 12%,transparent)}

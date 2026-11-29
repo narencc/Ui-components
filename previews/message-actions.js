@@ -1,89 +1,120 @@
-// The exported document contains only the local markup, styles, and preview states.
+function installDemo(root) {
+  const part = name => root.querySelector('[data-part~="ui-mac__' + name + '"]');
+  const buttons = ['copy','regenerate','up','down','speak'].map(name => part('btn--' + name));
+  const [copy, regenerate, up, down, speak] = buttons;
+  const [feedback, details] = root.querySelectorAll('[data-part~="ui-mac__fold"]');
+  const chips = [...root.querySelectorAll('[data-part~="ui-mac__chip"]')];
+  const [previous, next] = root.querySelectorAll('[data-part~="ui-mac__step"]');
+  const answer = root.querySelector('[data-part~="mac-demo__answer"] [data-part~="ui-mac__swap-item"]');
+  const messages = [answer.textContent, 'Shared workspaces arrive in 2.4, sync is twice as fast, and exports on Windows work again.',
+    'In short: teams can now share a workspace, syncing takes half as long and Windows exports are fixed.'];
+  const timers = new Map();
+  let version = 0, count = 1, reason, sent = false;
+  function later(name, delay, fn) {
+    clearTimeout(timers.get(name));
+    timers.set(name, setTimeout(fn, delay));
+  }
+  function reveal(el, on) {
+    el.inert = !on;
+    el.toggleAttribute('data-open', on);
+  }
+  function label(button, name, tip) {
+    button.ariaLabel = name;
+    const tooltip = button.parentElement.querySelector('[data-part~="ui-mac__tip"] [data-part~="ui-mac__swap-item"]');
+    if (tooltip) tooltip.textContent = tip || name;
+  }
+  function setVersion(index) {
+    version = index;
+    answer.textContent = messages[index];
+    const nums = part('count').querySelectorAll('[data-part~="ui-mac__swap-item"]');
+    nums[0].textContent = index + 1;
+    nums[1].textContent = count;
+    part('count').ariaLabel = 'Version ' + (index + 1) + ' of ' + count;
+    previous.disabled = index === 0;
+    next.disabled = index === count - 1;
+    reveal(part('versions'), count > 1);
+  }
+  function openFeedback(on) {
+    reveal(feedback, on);
+    down.ariaExpanded = String(on);
+    if (on) {
+      reason = null;
+      sent = false;
+      clearTimeout(timers.get('sent'));
+      part('input').value = '';
+      for (const chip of chips) {chip.disabled = false; chip.ariaPressed = 'false';}
+      reveal(details, false);
+      part('send').disabled = true;
+      part('send').textContent = 'Send';
+    }
+  }
+  label(copy,'Copy message','Copy');
+  copy.removeAttribute('data-done');
+  copy.onclick = async () => {
+    try {await navigator.clipboard.writeText(answer.textContent);} catch {return;}
+    label(copy,'Copied'); copy.dataset.done = '';
+    later('copy',1600,()=>{label(copy,'Copy message','Copy'); copy.removeAttribute('data-done');});
+  };
+  regenerate.onclick = () => {
+    regenerate.setAttribute('aria-busy','true');
+    part('sr').textContent = 'Regenerating';
+    later('generate',850,()=>{
+      count = Math.min(count + 1,messages.length);
+      setVersion(count - 1);
+      regenerate.removeAttribute('aria-busy');
+    });
+  };
+  previous.onclick = () => setVersion(version - 1);
+  next.onclick = () => setVersion(version + 1);
+  up.onclick = () => {up.ariaPressed = String(up.ariaPressed !== 'true'); down.ariaPressed = 'false'; openFeedback(false);};
+  down.onclick = () => {down.ariaPressed = String(down.ariaPressed !== 'true'); up.ariaPressed = 'false'; openFeedback(down.ariaPressed === 'true');};
+  part('close').onclick = () => {openFeedback(false); down.focus();};
+  feedback.onkeydown = e => {if(e.key === 'Escape'){e.preventDefault(); part('close').click();}};
+  for (const chip of chips) chip.onclick = () => {
+    reason = chip.title;
+    for (const item of chips) item.ariaPressed = String(item === chip);
+    reveal(details, reason === 'Other');
+    part('send').disabled = false;
+    if(reason === 'Other') part('input').focus();
+  };
+  part('send').onclick = () => {
+    if (!reason || sent) return;
+    sent = true;
+    for (const chip of chips) chip.disabled = true;
+    reveal(details, false);
+    part('send').textContent = 'Thanks!';
+    part('send').disabled = true;
+    part('sr').textContent = 'Thanks for the feedback';
+    later('sent',1500,()=>openFeedback(false));
+  };
+  function speaking(on) {speak.ariaPressed = String(on); label(speak,on ? 'Stop reading' : 'Read aloud',on ? 'Stop' : 'Read aloud');}
+  speak.onclick = () => {
+    const on = speak.ariaPressed !== 'true';
+    speaking(on);
+    later('speak',Math.max(2600,answer.textContent.trim().split(/\s+/).length * 380),()=>speaking(false));
+  };
+  setVersion(0);
+  openFeedback(false);
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    later('demo',1700,()=>{down.click(); later('demo',3100,()=>down.click());});
+    for (const event of ['pointerdown','keydown']) root.addEventListener(event,()=>clearTimeout(timers.get('demo')));
+  }
+  return () => timers.forEach(clearTimeout);
+}
+
+// Mount the matching example when the preview opens or crosses its compact breakpoint.
 (() => {
-  const settings = JSON.parse(document.getElementById('preview-settings').textContent);
   const stage = document.querySelector('main');
   const compact = matchMedia('(max-width:560px)');
   const theme = new URLSearchParams(location.search).get('theme') || document.documentElement.dataset.theme || 'light';
   document.documentElement.classList.toggle('dark', theme === 'dark');
-  let state = 'base';
-  let running = true;
-  const controls = 'button:not(:disabled),[role=button],[role=treeitem],[role=tab],[role=radio],[role=option],summary,[role=switch],[role=checkbox],input[type=checkbox],input[type=radio]';
-  function show(next) {
-    const prefix = next === 'base' && compact.matches ? 'mobile' : next;
-    const template = document.getElementById(prefix+'-'+theme) || document.getElementById(next+'-'+theme);
-    if (!template) return;
+  let cleanup;
+  function mount() {
+    cleanup?.();
+    const template = document.getElementById((compact.matches ? 'mobile-' : 'base-') + theme);
     stage.replaceChildren(template.content.cloneNode(true));
-    state = next;
+    cleanup = installDemo(stage.firstElementChild);
   }
-  function label(control) {
-    return (control.getAttribute('aria-label') || control.title || control.innerText || '').trim().slice(0,160);
-  }
-  function activate(event) {
-    const target=event.target.closest(controls);
-    if (!target) return;
-    running=false;
-    const key=label(target),index=[...stage.querySelectorAll(controls)].indexOf(target);
-    const match=settings.actions.find(a=>a.label===key&&a.index===index)||settings.actions.find(a=>a.label===key);
-    if(match && match.view!==state)show(match.view);
-    else if(state!=='base')show('base');
-    else return;
-    const replacement=[...stage.querySelectorAll(controls)].find(n=>label(n)===key);
-    replacement?.focus({preventScroll:true});
-  }
-  stage.addEventListener('click',activate);
-  if (settings.actions.some(action => action.hover)) {
-    const selector = '[data-part~="hvc-demo__link"]';
-    const cardSelector = '[data-part="ui-hvcc"]';
-    let closeTimer;
-    function closeCard() {
-      const card = stage.querySelector(cardSelector);
-      if (card) card.style.display = 'none';
-    }
-    function hover(event) {
-      const link = event.target.closest(selector);
-      clearTimeout(closeTimer);
-      if (!link) {
-        if (!event.target.closest(cardSelector)) closeTimer = setTimeout(closeCard, 120);
-        return;
-      }
-      const index = [...stage.querySelectorAll(selector)].indexOf(link);
-      const target = settings.actions.find(action => action.hover && action.index === index);
-      if (!target) return;
-      running = false;
-      if (state !== target.view) show(target.view);
-      const anchor = stage.querySelectorAll(selector)[index];
-      const card = stage.querySelector(cardSelector);
-      if (!card || !anchor) return;
-      card.style.display = 'block';
-      const rect = anchor.getBoundingClientRect();
-      Object.assign(card.style, {
-        position:'fixed', zIndex:'3', margin:'0', right:'auto', bottom:'auto',
-        top: (rect.bottom + 8 + card.offsetHeight <= innerHeight ? rect.bottom + 8 : Math.max(4, rect.top - card.offsetHeight - 8)) + 'px',
-        left: Math.max(4, Math.min(rect.left, innerWidth - card.offsetWidth - 4)) + 'px'
-      });
-      if (event.type === 'focusin' && document.activeElement !== anchor) anchor.focus();
-    }
-    stage.addEventListener('pointerover', hover);
-    stage.addEventListener('focusin', hover);
-    stage.addEventListener('pointerleave', closeCard);
-    document.addEventListener('keydown', event => {
-      if (event.key === 'Escape') requestAnimationFrame(closeCard);
-    });
-  }
-  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&state!=='base')show('base')});
-  stage.addEventListener('input',()=>running=false);
-  compact.addEventListener('change',()=>show('base'));
-  show('base');
-  if(settings.phases && !matchMedia('(prefers-reduced-motion: reduce)').matches){
-    let phase=0;setInterval(()=>{if(running&&!document.hidden){phase=(phase+1)%(settings.phases+1);show(phase?'phase'+phase:'base')}},3200);
-  }
-  // Reveal the feedback form during the idle demonstration. Input takes over immediately.
-  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    const feedback = settings.actions.find(action => action.label === 'Bad response');
-    if (feedback) {
-      setTimeout(() => { if (running) show(feedback.view); }, 1700);
-      setTimeout(() => { if (running && state === feedback.view) show('base'); }, 4800);
-    }
-  }
-
+  compact.addEventListener('change', mount);
+  mount();
 })();

@@ -406,6 +406,11 @@ main [data-part~="ui-plc__rail"]:nth-child(4){transition:opacity 0.3s 0.24s}
 main [data-part~="ui-plc__step"]{transition:transform 0.42s cubic-bezier(0.22, 1, 0.36, 1), padding 0.42s cubic-bezier(0.22, 1, 0.36, 1), height 0.26s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.18s, background-color 0.14s, box-shadow 0.2s}
 }
 /* End Clean preview motion */
+main [data-part~="ui-plc__step"], main [data-part~="ui-plc__main"] { height:auto; min-width:0; }
+main [data-part~="ui-plc__name"] { overflow-wrap:anywhere; }
+main[data-plan-running] :is([data-part~="ui-plc__add"],[data-part~="ui-plc__grip"],[data-part~="ui-plc__remove"]) { display:none; }
+main [data-plan-error] { display:flex; flex-wrap:wrap; align-items:center; gap:6px; color:#be544b; font-size:12px; }
+main [data-plan-error] button, main[data-plan-running] [data-part~="ui-plc__foot"] button { font:inherit; color:inherit; padding:3px 7px; border:1px solid currentColor; border-radius:5px; background:transparent; cursor:pointer; }
 /* Shared Pro interaction styles */
 main [data-filtered-out],main [hidden]{display:none!important}
 main [data-local-range], main tr[data-local-selected]>td{background-color:color-mix(in srgb,#4c83e6 12%,transparent)}

@@ -1233,6 +1233,9 @@ main [data-part~="ui-agqc__plot"] > [data-part~="ui-agqc__grid"]{top:auto}
 main [data-part~="ui-agqc__job"] > [data-part~="ui-agqc__fill"]{width:auto}
 }
 /* End fluid layout constraints */
+main [data-pro-inspector] {box-sizing:border-box;max-width:min(260px,calc(100% - 12px));overflow-wrap:anywhere;}
+main [data-pro-inspector] dl {display:grid;grid-template-columns:auto 1fr;gap:2px 12px;margin:7px 0;}
+main [data-pro-inspector] dd {margin:0;text-align:end;}
 /* Shared Pro interaction styles */
 main [data-filtered-out],main [hidden]{display:none!important}
 main [data-local-range], main tr[data-local-selected]>td{background-color:color-mix(in srgb,#4c83e6 12%,transparent)}

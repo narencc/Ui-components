@@ -821,6 +821,11 @@ main [data-part~="ui-ccc__group"]:nth-child(2){transition:opacity 0.22s ease-out
 main [data-part~="ui-ccc__chevron"] > svg{transition:transform 0.22s cubic-bezier(0.22, 1, 0.36, 1)}
 }
 /* End Clean preview motion */
+main [data-part="ui-ccc__menu"][data-open="true"] [data-part="ui-ccc__menu-head"]{visibility:visible;opacity:1}
+main [data-part="ui-ccc__menu"][data-open="true"] [data-part="ui-ccc__menu-link"]{visibility:visible;pointer-events:auto}
+main [data-part="ui-dcc__send"][aria-disabled="false"]{pointer-events:auto;visibility:visible;opacity:1;transform:none;cursor:pointer}
+main [data-part="ui-dcc__tile"] [data-part="ui-dcc__row"]{min-height:0;height:22px;flex:0 0 22px}
+@media(max-width:560px){main [data-part="ui-dcc__own"]{min-height:44px}main [data-part="ui-dcc__send"]{width:32px;height:32px;flex:none}}
 /* Shared Pro interaction styles */
 main [data-filtered-out],main [hidden]{display:none!important}
 main [data-local-range], main tr[data-local-selected]>td{background-color:color-mix(in srgb,#4c83e6 12%,transparent)}
