@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>UI Components · HTML, CSS & JavaScript</title><link rel="stylesheet" href="assets/gallery.css?v=3"><script defer src="assets/references.js"></script><script defer src="assets/gallery.js?v=6"></script></head>
+<body>
+<a class="skip" href="#main">Skip to component</a>
+<aside class="sidebar" id="sidebar">
+<button class="mobile-close icon-button" id="close-menu" aria-label="Close component navigation">×</button>
+  <a class="brand" href="#button"><span class="brand-mark" aria-hidden="true">a<span>u</span></span><span>UI Components<small>THE VANILLA COLLECTION</small></span></a>
+  <div class="search-wrap"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/></svg><input id="search" type="search" placeholder="Find a component…" aria-label="Find a component"><kbd>/</kbd></div>
+  <nav id="navigation" aria-label="Component navigation"></nav><p id="empty-search" hidden>No matching components.</p>
+  <div class="sidebar-footer"><span class="status-dot"></span>Plain HTML · CSS · JavaScript<a href="README.md" aria-label="Read the documentation">Docs ↗</a></div>
+</aside>
+<div class="workspace">
+  <header class="topbar"><button class="icon-button mobile-menu" id="menu" aria-label="Toggle component navigation" aria-expanded="false">☰</button><span class="topbar-title">Component library <span>/</span> <span id="crumb">Primitives</span></span><div class="topbar-actions"><a href="https://www.affectui.com/components/" target="_blank" rel="noreferrer">Reference ↗</a><button class="icon-button" id="theme" aria-label="Switch to dark theme" title="Switch theme">◐</button></div></header>
+  <main id="main" tabindex="-1">
+    <div class="eyebrow"><span id="origin">AFFECT UI PORT</span><span class="eyebrow-rule"></span><span>NO FRAMEWORK REQUIRED</span></div>
+    <div class="title-row"><h1 id="title">Button</h1><span class="language-badge">HTML / CSS / JS</span></div>
+    <p class="description" id="description"></p>
+    <div class="component-meta"><span id="style-note">Clean preview</span><span aria-hidden="true">·</span><a id="reference-link" href="https://www.affectui.com/components/button" target="_blank" rel="noreferrer">View live reference ↗</a></div>
+    <section class="preview-card" aria-label="Component playground">
+      <div class="preview-toolbar"><div class="tabs" role="tablist" aria-label="Component view"><button id="preview-tab" role="tab" aria-selected="true" aria-controls="preview-panel">Preview</button><button id="code-tab" role="tab" aria-selected="false" aria-controls="code-panel" tabindex="-1">Code</button></div><div class="preview-options"><button id="replay" class="icon-button" title="Reset demo" aria-label="Reset demo">↻</button><button id="copy" class="small-button">Copy code</button></div></div>
+      <div id="preview-panel" role="tabpanel" aria-labelledby="preview-tab"><div class="preview-stage"><iframe id="preview" title="Button live preview" src="about:blank"></iframe></div><div class="preview-footer"><span><span class="status-dot"></span>Interactive demo</span><div class="width-options" role="group" aria-label="Preview width"><button data-width="full" aria-pressed="true">Desktop</button><button data-width="390" aria-pressed="false">Mobile</button></div><span id="frame-size">Responsive</span></div></div>
+      <div id="code-panel" role="tabpanel" aria-labelledby="code-tab" hidden><div class="code-toolbar"><label for="source-type">Source</label><select id="source-type"><option value="html">Standalone HTML</option><option value="css">CSS</option><option value="js">JavaScript</option></select><span id="source-path"></span></div><pre tabindex="0"><code id="source-code"></code></pre></div>
+    </section>
+    <div class="below-preview"><div><h2>Made to work in your project.</h2><p>Copy a complete component, or take just the CSS and JavaScript. No package install. No build step.</p></div><a id="download" class="download-button" download href="previews/button.html">Download HTML <span aria-hidden="true">↓</span></a></div>
+    <details class="usage" open><summary>Usage & behavior <span>+</span></summary><div id="notes"></div><p class="usage-foot">Demo actions use sample data. Connect application events to your own services.</p></details>
+    <footer class="page-footer"><span><a href="LICENSE-components.txt">Licenses & attribution</a></span><span id="position"></span></footer>
+  </main>
+</div><div id="announcement" role="status" aria-live="polite"></div>
+</body></html>

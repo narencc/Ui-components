@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Pro interaction checks</title>
+<style>body{font:15px system-ui;margin:2rem}iframe{width:850px;height:650px;border:1px solid #ccc;max-width:100%}li{margin:.3rem 0}</style>
+<h1>Pro interaction checks</h1>
+<button id="run">Run checks</button>
+<ol id="results" aria-live="polite"></ol>
+<iframe title="Component under test"></iframe>
+<script>
+const frame=document.querySelector('iframe');
+const sleep=ms=>new Promise(resolve=>setTimeout(resolve,ms));
+async function openDemo(slug){
+  const loaded=new Promise(resolve=>frame.addEventListener('load',resolve,{once:true}));
+  frame.src='../previews/'+slug+'.html';await loaded;
+  return frame.contentDocument.querySelector('main');
+}
+function assert(condition,message){if(!condition)throw Error(message)}
+function key(node,value,more={}){
+  node.focus();
+  node.dispatchEvent(new frame.contentWindow.KeyboardEvent('keydown',{key:value,bubbles:true,cancelable:true,...more}));
+}
+function enter(field,text){field.value=text;field.dispatchEvent(new Event('input',{bubbles:true}))}
+const cases={
+  'Permission duration and decision':async()=>{
+    const root=await openDemo('permission-request');
+    [...root.querySelectorAll('[role=radio]')].find(r=>r.textContent.trim()==='Always').click();
+    const allow=[...root.querySelectorAll('button')].find(b=>b.textContent.includes('Always allow'));
+    assert(allow,'Scope selection did not update the approval');allow.click();
+    const revoke=[...root.querySelectorAll('button')].find(b=>b.textContent.trim()==='Revoke');
+    assert(revoke,'Grant cannot be revoked');revoke.click();
+    assert(root.querySelector('[role=radiogroup]'),'Revoke did not return to the permission decision');
+  },
+  'Agent Plan add and reorder':async()=>{
+    const root=await openDemo('agent-plan'),field=root.querySelector('[placeholder="Add step"]');
+    enter(field,'Check the invoice');key(field,'Enter');let rows=root.querySelectorAll('li');
+    assert(rows[rows.length-1].textContent.includes('Check the invoice'),'New step missing');
+    key(rows[rows.length-1],'ArrowUp',{altKey:true});rows=root.querySelectorAll('li');
+    assert(rows[rows.length-2].textContent.includes('Check the invoice'),'Reorder failed');
+  },
+  'Table edit and undo':async()=>{
+    const root=await openDemo('data-table'),cell=root.querySelector('tbody td[data-type=title]');
+    const old=cell.textContent;cell.dispatchEvent(new MouseEvent('dblclick',{bubbles:true}));
+    const field=cell.querySelector('input');enter(field,'Test tool');key(field,'Enter');
+    assert(cell.textContent==='Test tool','Cell edit was lost');key(cell,'z',{ctrlKey:true});
+    assert(root.querySelector('tbody td[data-type=title]').textContent===old,'Undo did not restore the original');
+  },
+  'Agent Finder folder history':async()=>{
+    const root=await openDemo('agent-finder');
+    root.querySelector('[data-item=planner]').dispatchEvent(new MouseEvent('dblclick',{bubbles:true}));
+    assert(root.querySelector('[data-item=researcher]'),'Planner folder did not open');
+    root.querySelector('[aria-label=Back]').click();assert(root.querySelector('[data-item=planner]'),'Back failed');
+  },
+  'Run Window keyboard resize':async()=>{
+    const root=await openDemo('run-window'),start=root.querySelector('[role=slider][aria-label=Start]');
+    const before=Number(start.getAttribute('aria-valuenow'));key(start,'ArrowRight');
+    assert(Number(start.getAttribute('aria-valuenow'))===before+5,'Start time did not advance five minutes');
+  },
+  'Queue changes worker capacity twice':async()=>{
+    const root=await openDemo('agent-queue'),plus=root.querySelector('[aria-label="One worker more"]');
+    plus.click();plus.click();assert(plus.disabled,'Upper limit missing');
+    root.querySelector('[aria-label="One worker less"]').click();
+    assert(root.querySelector('[data-part$=__stepper-value]').textContent==='5','Wrong capacity after decrease');
+  },
+  'Response Stream stops and continues':async()=>{
+    const root=await openDemo('response-stream'),body=root.querySelector('[data-part$=__body]');
+    await sleep(450);root.querySelector('footer button').click();const stopped=body.textContent;
+    await sleep(250);assert(body.textContent===stopped,'Response advanced after Stop');
+    [...root.querySelectorAll('footer button')].find(b=>b.textContent.includes('Continue')).click();
+    await sleep(400);assert(body.textContent!==stopped,'Response did not resume');
+  },
+  'Petri Net manual firing while paused':async()=>{
+    const root=await openDemo('petri-net');root.querySelector('[aria-label=Pause]').click();
+    root.querySelector('[data-step=build-ui]').click();root.querySelector('[role=dialog] button').click();
+    await sleep(1250);assert(root.querySelector('[data-step=build-ui]').dataset.state==='done','Transition did not fire');
+    assert(root.querySelector('[data-step=build-api]').dataset.state==='ready','Unrelated transition fired');
+  }
+};
+document.getElementById('run').onclick=async event=>{
+  const button=event.target,results=document.getElementById('results');button.disabled=true;results.replaceChildren();
+  for(const [name,test] of Object.entries(cases)){
+    const item=document.createElement('li');results.append(item);
+    try{await test();item.textContent=name+' — passed'}catch(error){item.textContent=name+' — '+error.message;item.dataset.failed='true'}
+  }
+  button.disabled=false;
+};
+</script>
+</html>

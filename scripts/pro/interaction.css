@@ -1,0 +1,25 @@
+main [data-filtered-out],main [hidden]{display:none!important}
+main [data-local-range], main tr[data-local-selected]>td{background-color:color-mix(in srgb,#4c83e6 12%,transparent)}
+main td[data-local-range]:focus-visible{outline:1.5px solid #4c83e6;outline-offset:-1.5px}
+main td[data-local-range] input,main [data-part~="ui-plc__name"] input{font:inherit;color:inherit;background:transparent;border:0;outline:0;width:100%;min-width:0}
+main [data-part~="ui-plc__step"][aria-current=step]{background:color-mix(in srgb,#4c83e6 8%,transparent)}
+main [data-local-messages]{display:grid;justify-items:end;gap:6px;padding:8px;font:inherit;color:inherit;max-height:160px;overflow:auto}
+main [data-local-messages] p{margin:0;padding:6px 10px;border-radius:10px;background:color-mix(in srgb,currentColor 8%,transparent)}
+main [role=slider],main [data-task-id]{touch-action:none}
+main[data-paused] *,main[data-paused] *::before,main[data-paused] *::after{animation-play-state:paused!important}
+@media(prefers-reduced-motion:reduce){main *,main *::before,main *::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+[data-pro-inspector]{position:fixed;z-index:8;max-width:240px;border:1px solid color-mix(in srgb,currentColor 13%,transparent);border-radius:8px;background:Canvas;color:CanvasText;box-shadow:0 4px 18px #0002;padding:10px 12px;font:12px/1.5 Inter,system-ui,sans-serif}
+[data-pro-inspector] p{margin:5px 0 8px}[data-pro-inspector] button,[data-email]{font:inherit;color:inherit;border:0;border-radius:4px;background:color-mix(in srgb,currentColor 9%,transparent);padding:3px 8px;margin-inline-end:4px;cursor:pointer}
+main :is([data-part$="__pop"],[data-part$="__popover"],[data-part$="__menu"])[inert]{visibility:hidden;pointer-events:none}
+main [data-part~="ui-mdpc"][data-open] [data-part~="ui-mdpc__pop"]{visibility:visible;pointer-events:auto;opacity:1}
+[data-selection-tools]{display:inline-flex;align-items:center;gap:6px;font:inherit;color:inherit}
+[data-selection-tools] button{font:inherit;color:inherit;background:transparent;border:0;cursor:pointer}
+[data-validation]{display:block;margin-top:4px;font:inherit;color:#c84e56}
+[data-local-target]{outline:1.5px solid #5287df;outline-offset:-2px}
+[aria-grabbed=true]{opacity:.74}
+
+/* The Clean preview fades and sharpens once on mount or replay. */
+@keyframes preview-appear{from{opacity:0;filter:blur(2px)}to{opacity:1;filter:none}}
+@media(prefers-reduced-motion:no-preference){
+  main > [data-part~="stage__look"]{animation:preview-appear 320ms ease backwards}
+}

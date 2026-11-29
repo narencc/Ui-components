@@ -1,0 +1,30 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Component smoke checks</title><style>body{font:14px system-ui;margin:32px}iframe{width:800px;height:600px;border:1px solid #ddd}pre{white-space:pre-wrap}.frames{position:absolute;left:-10000px;top:0}</style><h1>Component smoke checks</h1><p>Checks rendered content, duplicate IDs, broken images, and unresolved CSS template expressions.</p><button id="run">Run all checks</button><p id="status" role="status">Ready</p><pre id="results"></pre><div class="frames" id="frames"></div><script src="../assets/references.js"></script><script>
+const button=document.getElementById('run'),status=document.getElementById('status'),output=document.getElementById('results');
+button.onclick=async()=>{
+ button.disabled=true;output.textContent='';let done=0;const results=[];
+ const cases=REFERENCE_COMPONENTS.flatMap(c=>[{slug:c.slug,theme:"light",width:840},{slug:c.slug,theme:"dark",width:390}]);
+ async function check(test){return new Promise(resolve=>{
+  const frame=document.createElement('iframe');frame.title=test.slug;if(test.width)frame.style.width=test.width+"px";let finished=false;
+  function end(result){if(finished)return;finished=true;clearTimeout(timeout);results.push(result);frame.remove();done++;status.textContent=`${done}/${cases.length} checked`;resolve();}
+  const timeout=setTimeout(()=>end({...test,errors:['Load timeout']}),15000);
+  frame.onload=()=>setTimeout(()=>{
+   try{
+    const doc=frame.contentDocument;const ids=[...doc.querySelectorAll('[id]')].map(x=>x.id);const duplicates=ids.filter((id,i)=>ids.indexOf(id)!==i);
+    const errors=[...doc.querySelectorAll('.component-error')].map(x=>x.textContent);
+    const broken=[...doc.images].filter(x=>x.complete&&!x.naturalWidth).map(x=>x.getAttribute('src').slice(0,100));
+    if(duplicates.length)errors.push('Duplicate IDs: '+[...new Set(duplicates)].join(', '));
+    if(broken.length)errors.push('Broken images: '+broken.join(', '));
+    if([...doc.querySelectorAll('style')].some(x=>x.textContent.includes('${')))errors.push('Unresolved CSS template expression');
+    if(!doc.querySelector('.component-demo')?.children.length)errors.push('Empty demo');
+    end({...test,errors});
+   }catch(error){end({...test,errors:[error.message]})}
+  },250);
+  frame.src=`../previews/${test.slug}.html?theme=${test.theme}`;
+  document.getElementById('frames').append(frame);
+ });}
+ let next=0;
+ await Promise.all(Array.from({length:3},async()=>{while(next<cases.length){const test=cases[next++];await check(test);}}));
+ const failures=results.filter(x=>x.errors.length);status.textContent=`Finished: ${results.length-failures.length}/${results.length} passed; ${failures.length} failed`;
+ output.textContent=JSON.stringify({total:results.length,passed:results.length-failures.length,failures},null,2);button.disabled=false;
+};
+</script></html>

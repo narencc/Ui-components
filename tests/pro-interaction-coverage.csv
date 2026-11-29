@@ -1,0 +1,112 @@
+Component,Dedicated behavior,Reference-derived control bindings,Keyboard chart series,Repeating demo timeline,Recorded timed updates,Relies on recorded transitions,Paired interaction scenario,Controls exercised in live comparison
+agent-checkpoints,Component-specific JavaScript controller,0,0,No,0,No,Passed,
+agent-crew,"Crew tree, project switch and approval",0,0,No,0,No,Unverified,
+agent-cursors,Component-specific JavaScript controller,0,0,No,0,No,Passed,"Doc | Follow Researcher (not in the document) | Comment from Coder: Should waitlist and everyone share one date format? I'd use ""Nov 3"" ev"
+agent-finder,"Folder navigation, search and Quick Look",0,0,No,0,No,Unverified,"Icons | Planner, Running, 2 subagents, 2 documents | Launch v2.4"
+agent-findings,Component-specific JavaScript controller,0,0,No,0,No,Passed,Auditor · Opus 5.5 | Note: Constant could be immutable Gas review · Pool.sol:12 40s
+agent-flame-graph,Component-specific JavaScript controller,0,0,No,0,No,Passed,"Time | Run | Orchestrator, Agent, running, 1m 32s, 136.4K tokens, $2.50"
+agent-fleet,Component-specific JavaScript controller,0,0,No,0,No,Passed,Launch lead Opus 5.5 Running Launch the new pricing page by Friday 1 needs you $1.63 · 14m | Researcher: Done | Answer
+agent-graph,Component-specific JavaScript controller,0,0,No,0,No,Passed,"Orchestrator, agent, working: Splitting the launch into four jobs. 1 call in the last minu"
+agent-handoff,Component-specific JavaScript controller,0,0,No,0,No,Passed,"Researcher – Changelog v2 | Support macro for refunds 50 good replies, refund-policy.md Looks good | 50 good replies"
+agent-inbox,Component-specific JavaScript controller,0,0,No,0,No,Passed,Board | Migrate users table Split users into accounts and profiles on Postgres 17. The dry run on  | Reject
+agent-issue-stack,Component-specific JavaScript controller,0,0,No,0,No,Passed,Stack | Previous issue
+agent-lanes,Component-specific JavaScript controller,0,0,No,0,No,Passed,"Researcher: Competitor pricing – Done, took 11m"
+agent-ledger,Component-specific JavaScript controller,0,0,No,0,No,Passed,Undo: Merged PR #482 Pricing page v2
+agent-loop,Component-specific JavaScript controller,0,0,No,0,No,Passed,"Plan, step 1 of 5: Running, Opus 5.5. Reading the issue and the checkout code. 11s, 2.5K t | checks failed: QA back to Build, never | Checkout · 375px, from QA, pending"
+agent-metro-map,Component-specific JavaScript controller,0,0,No,0,No,Passed,"Planner line, Claude Opus 5.5 – at Brief, 0 of 7 stations | Question, Researcher line, a train is here"
+agent-monitor,Component-specific JavaScript controller,0,0,No,0,No,Passed,Fold away | Pause | Log
+agent-org-chart,Component-specific JavaScript controller,0,0,No,0,No,Passed,"Lena Hoffmann, Operations lead, leads 2"
+agent-overlap-map,Component-specific JavaScript controller,0,0,No,0,No,Passed,"Lena Vogel’s Codex, 2 overlaps | Same files – Three agents are editing billing/invoice.ts at the same time"
+agent-plan,Editable and reorderable run plan,0,0,No,0,No,Unverified,Remove step 1: Pull Q3 revenue and ARR | Cancel | Run plan
+agent-queue,"Job arrivals, workers and throughput",0,0,No,0,No,Unverified,Pause the queue
+agent-recap,Component-specific JavaScript controller,0,0,No,0,No,Passed,Review: Refund $240 to Acme Corp | Approve: Refund $240 to Acme Corp
+agent-router,Component-specific JavaScript controller,0,0,No,0,No,Passed,
+agent-sequence,Component-specific JavaScript controller,0,0,No,0,No,Passed,You
+agent-state-machine,Component-specific JavaScript controller,0,0,No,0,No,Passed,"Planning – current state, entered 1 time, 2s | recall: Planning to Recalling memory, never"
+agent-steering,Component-specific JavaScript controller,0,0,No,0,No,Passed,Pause the run
+agent-time-split,Component-specific JavaScript controller,0,0,No,0,No,Passed,Open
+agent-timing,Component-specific JavaScript controller,0,0,No,0,No,Passed,
+agent-trail,Component-specific JavaScript controller,0,0,No,0,No,Passed,Patch the checkout form (GitHub) – Editing
+agent-tree,Component-specific JavaScript controller,0,0,No,0,No,Passed,Orchestrator: Running
+agent-workbench,Component-specific JavaScript controller,0,0,No,0,No,Passed,Assistant – details | budget-q4.xlsx – details
+ai-answer,Component-specific JavaScript controller,0,0,No,0,No,Passed,
+approval-card,Component-specific JavaScript controller,0,0,No,0,No,Passed,Deny Esc | Approve ⌘↵
+approval-gates,Component-specific JavaScript controller,0,0,No,0,No,Passed,"Email 1,284 trial users | Full context | Ask for changes"
+autonomy-dial,Component-specific JavaScript controller,0,0,No,0,No,Passed,Always ask | Always ask before: Read files and docs
+away-summary,Component-specific JavaScript controller,0,0,No,0,No,Passed,"You were away 2h 14m · 8 updates , 2 need you | Decide: Ingest pipeline | Show 3 more"
+billing-schedule,Component-specific JavaScript controller,0,0,No,0,No,Passed,1 Jan 2026 | Milestone | Set-up fee repeats: Once
+breakdown-chart,Component-specific JavaScript controller,0,0,No,0,No,Passed,Task count | Backlog: 26 tasks | Urgent
+chat-composer,Component-specific JavaScript controller,0,0,No,0,No,Passed,Add | Request approval | Auto
+cited-answer,Component-specific JavaScript controller,0,0,No,0,No,Passed,"Source 1: Tokenwise – Prompt caching, explained: what gets stored and for how long | Source 1: Tokenwise – Prompt caching, explained: what gets stored and for how long | Follow up"
+collaboration-stream,Component-specific JavaScript controller,0,0,No,0,No,Passed,"Everyone | Replying to Orchestrator: Find out what Linear, Notion and Figma charge per seat, and what | Open web_search ×6"
+combobox,Component-specific JavaScript controller,0,0,No,0,No,Passed,Close list | MC Maya Chen Product Designer
+command-menu,Component-specific JavaScript controller,0,0,No,0,No,Passed,Write an email Gmail ⌘ 1
+comments-panel,Component-specific JavaScript controller,0,0,No,0,No,Passed,Close comments | All | Resolve comment
+commit-trail,Component-specific JavaScript controller,0,0,No,0,No,Passed,Switch branch: main | Mara Lind | Claude
+compact-breakdown,Component-specific JavaScript controller,0,0,No,0,No,Passed,7d
+conflict-radar,Component-specific JavaScript controller,0,0,No,0,No,Passed,
+context-compaction,Component-specific JavaScript controller,0,0,No,0,No,Passed,Compact now
+context-map,Component-specific JavaScript controller,0,0,No,0,No,Passed,Checkout fixer
+context-window,Component-specific JavaScript controller,0,0,No,0,No,Passed,Files 46.1K | Remove schema.prisma | Compact Conversation
+cost-waterfall,Component-specific JavaScript controller,0,0,No,0,No,Passed,"Plan the report $0.02 | Plan the report, LLM call, Running, $0.02, 4.2k tokens, 370ms"
+critical-path,Span resizing and dependency propagation,0,0,No,0,No,Unverified,"plan, Planner, 9.2 s, on the critical path"
+data-table,"Cell editing, selection, clipboard and history",0,0,No,0,No,Unverified,Select all rows | Tool | Add row
+date-range-picker,Component-specific JavaScript controller,0,0,No,0,No,Passed,"Oct 31 – Nov 29, 2026 | Today | Previous month"
+decision-card,Component-specific JavaScript controller,0,0,No,0,No,Passed,Previous decision | Later | 3 Postgres queue The database you already have – won't keep up with the bursts
+decision-table,Component-specific JavaScript controller,0,0,No,0,No,Passed,Check Lena Hoffmann again
+decision-tree,Component-specific JavaScript controller,0,0,No,0,No,Passed,Roll back to #481 – the agent's pick | 4 Other…
+deep-research-progress,Component-specific JavaScript controller,0,0,No,0,No,Passed,"Stop | Billing for AI products, stripe.com, read | Dig deeper into Pricing models in use"
+delegate-board,Component-specific JavaScript controller,0,0,No,0,No,Passed,Auto | Write release notes ~12 min | Competitor scan · ~10 min
+diff-timeline,Component-specific JavaScript controller,0,0,No,0,No,Passed,
+dropzone,"Local upload progress, failure and retry",0,0,No,0,No,Unverified,
+experiment-card,Component-specific JavaScript controller,0,0,No,0,No,Passed,"Conversion | Start free trial: 4.2%, baseline"
+fallback-chain,Component-specific JavaScript controller,0,0,No,0,No,Passed,
+fan-out-grid,Component-specific JavaScript controller,0,0,No,0,No,Passed,0 done
+flow-builder,Workflow insertion and test execution,0,0,No,0,No,Passed,Run test | New signup – Signup form | Add a step after New signup
+guardrail-funnel,Component-specific JavaScript controller,0,0,No,0,No,Passed,"1h | Requests, By channel: 18,240 through, 100% of all requests | Allow once"
+handoff-relay,Component-specific JavaScript controller,0,0,No,0,No,Passed,"Triage, Router, Haiku 5.5 – working | Restart | Pause"
+handoff-swimlanes,Component-specific JavaScript controller,0,0,No,0,No,Passed,"You, Owner – 1 task | Start – Ship the billing fix – You, Done"
+inline-diff,Individual and bulk review with undo,0,0,No,0,No,Unverified,"Suggestion 1 of 4: remove “we are very excited to announce that”. Press Y to accept, N to  | Previous suggestion | Reject all"
+integration-picker,Component-specific JavaScript controller,0,0,No,0,No,Passed,Back | Linear Project management | Disconnect Linear
+integration-settings,Component-specific JavaScript controller,0,0,No,0,No,Passed,Shopify store sync | Generate a new API key | (GMT +01:00) Berlin
+judge-bracket,Component-specific JavaScript controller,0,0,No,0,No,Passed,Quarterfinal 1: Idempotency key against Retry guard
+kpi-chart,Component-specific JavaScript controller,0,0,No,0,No,Passed,
+latency-range,Component-specific JavaScript controller,0,0,No,0,No,Passed,Open
+memory-graph,Component-specific JavaScript controller,0,0,No,0,No,Passed,"Assistant, Personal assistant – 4 memories. Add files or tools | Prefers short answers, from Chat · Feedback | GitHub, Read & write, lumen/web"
+memory-panel,Component-specific JavaScript controller,0,0,No,0,No,Passed,Use memory | All 8 | Close search
+metering-chart,Component-specific JavaScript controller,0,0,No,0,No,Passed,
+model-picker,Component-specific JavaScript controller,0,0,No,0,No,Passed,"Model: Sonnet 5.5 | Opus 5.5, Hardest problems. Speed 2, quality 5, cost 5 of 5"
+model-router,Component-specific JavaScript controller,0,0,No,0,No,Passed,Cost | Fallback | If this model fails: Claude Opus 5.5
+model-usage,Component-specific JavaScript controller,0,0,No,0,No,Passed,Tokens | Anthropic: 4.06M
+parallel-attempts,Component-specific JavaScript controller,0,0,No,0,No,Passed,
+permission-request,Component-specific JavaScript controller,0,0,No,0,No,Passed,Just once | Deny Esc | Allow once ↵
+petri-net,Token and transition simulation,0,0,No,0,No,Unverified,"Pause | Build API, Backend agent – can fire"
+plan-vs-actual,Component-specific JavaScript controller,0,0,No,0,No,Passed,
+project-card,Component-specific JavaScript controller,0,0,No,0,No,Passed,"Onboarding flow: 3 of 5 done, In progress, due Oct 24 | In progress | Only Mara's subtasks"
+prompt-library,Component-specific JavaScript controller,0,0,No,0,No,Passed,Summarize a meeting Notes | Use prompt
+rate-limit-planner,Component-specific JavaScript controller,0,0,No,0,No,Passed,Spread out | Inbox triage | Remove Lead research
+reasoning-summary,Component-specific JavaScript controller,0,0,No,0,No,Passed,"Search 2.2s | Claude Opus 5.5, Researching, 2.1s, medium effort | Searched 24 sources"
+repo-map,Component-specific JavaScript controller,0,0,No,0,No,Passed,Auth agent – Adding token refresh
+response-stream,Interruptible text stream,0,0,No,0,No,Unverified,Stop Esc
+review-center,Component-specific JavaScript controller,0,0,No,0,No,Passed,"All 8 | Merge #511 – retries for webhook delivery. Code change, high risk, 41% confidence, waiting | Approve A"
+root-cause-tree,Component-specific JavaScript controller,0,0,No,0,No,Passed,"Checkout tests failing, failed"
+run-controls,Component-specific JavaScript controller,0,0,No,0,No,Passed,Remove “Add a packing list for March weather” from the queue | Permissions: Ask first
+run-transit,Component-specific JavaScript controller,0,0,No,0,No,Passed,Open
+run-window,Component-specific JavaScript controller,0,0,No,0,No,Passed,Open
+running-now,Component-specific JavaScript controller,0,0,No,0,No,Passed,"Background tasks: 3 running, 1 needs you | Ingest pipeline – running. Embedding chunks. 2 of 4 steps | Pause Ingest pipeline"
+scheduled-runs,Drag and keyboard rescheduling,0,0,No,0,No,Passed,Claude Code | Migrate auth to OAuth 2.1 Claude Code · Move every login to PKCE and keep the old tokens w | Upgrade to React 19 · 30%
+setup-guide,Component-specific JavaScript controller,0,0,No,0,No,Passed,Edit | Minimize setup guide | Set up your workspace
+stat-card,Component-specific JavaScript controller,0,0,No,0,No,Passed,"Spend: $2.7k, up 16.5% vs last week"
+stepper-form,Validated four-step form,0,0,No,0,No,Unverified,Continue
+thinking-state,Component-specific JavaScript controller,0,0,No,0,No,Passed,Thinking 0s | +3 more
+toaster,Component-specific JavaScript controller,0,0,No,0,No,Passed,Save draft
+token-budget,Component-specific JavaScript controller,0,0,No,0,No,Passed,Open
+token-flow,Component-specific JavaScript controller,0,0,No,0,No,Passed,Tokens
+tool-access-map,Component-specific JavaScript controller,0,0,No,0,No,Passed,"Researcher | GitHub, used, 2 calls – open its calls"
+tool-activity,Component-specific JavaScript controller,0,0,No,0,No,Passed,Open
+tool-calls-network,Component-specific JavaScript controller,0,0,No,0,No,Passed,All 16 | Name
+trace-waterfall,Component-specific JavaScript controller,0,0,No,0,No,Passed,"Orchestrator, Agent run, Running, 2.1s · $0.04"
+trend-chart,Component-specific JavaScript controller,0,0,No,0,No,Passed,
+usage-meter,Component-specific JavaScript controller,0,0,No,0,No,Passed,This month | Upgrade
+voice-session,Component-specific JavaScript controller,0,0,No,0,No,Passed,Call settings | Pause | Barge in
+writing-assistant,Component-specific JavaScript controller,0,0,No,0,No,Passed,New chat | Polish my email | Dictate
