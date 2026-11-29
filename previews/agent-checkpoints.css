@@ -367,6 +367,61 @@ main [data-part~="ui-ackc__row"]{transition:padding-left 0.24s cubic-bezier(0.32
 main [data-part~="ui-ackc__line"]{transition:stroke 0.2s}
 }
 /* End Clean preview motion */
+/* The checkpoint list and its branch rail grow together throughout the run. */
+main > [data-part="stage__look"] { align-content: start; }
+[data-part="ui-ackc"] {
+  --card-bg: white;
+  --rail-live: #83c7fe;
+  --rail-head: #006cd8;
+  --rail-muted: #dedede;
+  --ui-ackc-strong: #181717;
+}
+.dark [data-part="ui-ackc"] {
+  --card-bg: #202022;
+  --rail-live: #37608d;
+  --rail-head: #6baaff;
+  --rail-muted: #48484c;
+  --ui-ackc-strong: #f8f8f8;
+}
+main [data-part="ui-ackc__list"] {
+  height: var(--list-height, auto);
+  max-height: 420px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  transition: height 180ms ease-out;
+}
+main [data-part="ui-ackc__row"] { padding-left: calc(var(--rail-width, 36px) + 2px); }
+main [data-part="ui-ackc__row"]:not([data-live]) > :is([data-part="ui-ackc__name"], [data-part="ui-ackc__badge"], [data-part="ui-ackc__icon"]) { opacity: .5; }
+main [data-part="ui-ackc__row"]:not([data-status="running"]) [data-part="ui-ackc__name"] { animation: none; }
+main [data-part="ui-ackc__meta"], main [data-part="ui-ackc__sum"] { margin-left: auto; }
+main [data-part="ui-ackc__rewind"] {
+  inset: 50% 8px auto auto;
+  transform: translateY(-50%);
+  width: auto;
+  opacity: 0;
+  pointer-events: none;
+}
+main [data-part="ui-ackc__row"]:is(:hover,:focus-within) [data-part="ui-ackc__rewind"] {
+  opacity: 1;
+  pointer-events: auto;
+}
+main [data-part="ui-ackc__row"]:is(:hover,:focus-within):has([data-part="ui-ackc__rewind"]) [data-part="ui-ackc__meta"] { opacity: 0; }
+main [data-part="ui-ackc__badge"] {
+  flex: none;
+  padding: 0 6px;
+  border-radius: 4px;
+  background: rgb(240 68 56 / 8%);
+  color: #c4320a;
+  font: 500 11px/18px Inter, sans-serif;
+}
+.dark [data-part="ui-ackc__badge"] { color: #ff9b86; }
+@container ui-ackc (max-width: 380px) {
+  main [data-part="ui-ackc__task"], main [data-part="ui-ackc__files"] { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  main [data-part="ui-ackc__list"] { transition: none; }
+}
+
 /* Shared Pro interaction styles */
 main [data-filtered-out],main [hidden]{display:none!important}
 main [data-local-range], main tr[data-local-selected]>td{background-color:color-mix(in srgb,#4c83e6 12%,transparent)}

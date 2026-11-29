@@ -445,6 +445,11 @@ async def memories(d):
 async def checkpoints(d):
     rows=d.part("ui-ackc__row")
     await expect(rows.filter(has_text="Wrote the plan copy")).to_have_count(1,timeout=6000)
+    # A clipped list can contain every checkpoint while displaying only its first two.
+    await expect(rows.nth(3)).to_be_visible(timeout=6000)
+    assert await rows.nth(2).evaluate("""row =>
+        row.getBoundingClientRect().bottom <= row.parentElement.getBoundingClientRect().bottom + 1
+    """), "Third checkpoint is clipped"
     row=rows.first
     await row.focus()
     await row.press("Enter")
