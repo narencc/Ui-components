@@ -21,7 +21,18 @@ OBSERVER = (ROOT / 'tests/motion-observer.js').read_text()
 DURATION = 8050
 
 
-def crop_frames(captures, box, duration, tick):
+def stage_crop(image, box, stamp, bounds, sizes):
+    x,y,w,h=box
+    # The documentation page can reposition the entire preview as its content shrinks.
+    # The clock stays fixed in the viewport, independently of the component.
+    image.paste(image.crop((x,y+4,x+64,y+8)),(x,y))
+    if bounds:
+        x,y,_,_=bounds[min(bounds,key=lambda t:abs(t-stamp))]
+        _,_,w,h=sizes[min(sizes,key=lambda t:abs(t-stamp))]
+    return image.crop((x,y,x+w,y+h))
+
+
+def crop_frames(captures, box, duration, tick, bounds, sizes):
     x,y,w,h = box
     frames = {}
     for jpeg in captures:
@@ -35,15 +46,15 @@ def crop_frames(captures, box, duration, tick):
         stamp=(word & 4095)*tick
         if stamp>duration+250 or stamp in frames:
             continue
-        cropped=image.crop((x,y,x+w,y+h))
-        cropped.paste(cropped.crop((0,4,64,8)),(0,0))
+        cropped=stage_crop(image,box,stamp,bounds,sizes)
         frames[stamp]=np.asarray(cropped.resize((240,160),Image.Resampling.BOX),dtype=np.int16)
     return frames
 
 
-def save_filmstrip(path, pools, boxes, pairs, tick, duration):
+def save_filmstrip(path, pools, boxes, pairs, tick, duration, bounds, targets=None):
     """Show paired frames at readable resolution without retaining a full raw video."""
-    targets=[1560,6900,20200] if duration>=20200 else [400,1560,duration-500]
+    if targets is None:
+        targets=[1560,6900,20200] if duration>=20200 else [400,1560,duration-500]
     chosen=[min(pairs,key=lambda pair:abs(pair[0]-t)) for t in targets]
     width=460
     height=round(width*boxes[0][3]/boxes[0][2])
@@ -64,8 +75,7 @@ def save_filmstrip(path, pools, boxes, pairs, tick, duration):
             at=(word & 4095)*tick
             if word>>12!=10 or at not in remaining:continue
             i=remaining.pop(at)
-            crop=frame.crop((x,y,x+w,y+h))
-            crop.paste(crop.crop((0,4,64,8)),(0,0))
+            crop=stage_crop(frame,box,at,bounds[side],bounds[0])
             top=side*(height+43)
             source='Affect UI' if side==0 else 'Standalone HTML'
             pen.text((width*i+12,top+12),f'{source}  ·  {at/1000:.2f} s',font=font,fill='#14151a')
@@ -79,7 +89,7 @@ async def stage_box(locator):
     return await locator.evaluate("""e=>{const b=e.getBoundingClientRect();return [b.x,b.y,b.width,b.height].map(Math.round)}""")
 
 
-async def begin_cast(page):
+async def begin_cast(page,every_frame=False):
     client=await page.context.new_cdp_session(page)
     viewport=page.viewport_size
     window=await client.send('Browser.getWindowForTarget')
@@ -92,14 +102,15 @@ async def begin_cast(page):
         except Exception:
             pass
     client.on('Page.screencastFrame',receive)
-    await client.send('Page.startScreencast',{'format':'jpeg','quality':82,'everyNthFrame':2})
+    await client.send('Page.startScreencast',{'format':'jpeg','quality':82,'everyNthFrame':1 if every_frame else 2})
     return client,captures
 
 
 async def run(browser, slug, opts):
     output=opts.output
-    live=await browser.new_page(viewport={'width':opts.width,'height':1400},color_scheme=opts.theme)
-    local=await browser.new_page(color_scheme=opts.theme)
+    context_options={'color_scheme':opts.theme, 'has_touch':opts.touch, 'is_mobile':opts.touch}
+    live=await browser.new_page(viewport={'width':opts.width,'height':1400},**context_options)
+    local=await browser.new_page(**context_options)
     pages=[live,local]
     try:
         await live.goto('https://www.affectui.com/components/'+slug,wait_until='commit',timeout=45000)
@@ -122,7 +133,7 @@ async def run(browser, slug, opts):
         url=opts.gallery+'/previews/'+slug+'.html?theme='+opts.theme+'&play=1'
         await local.goto(url,wait_until='load')
         tick=max(4,(opts.duration_ms+3999)//4000)
-        configs=[{'live':v,'duration':opts.duration_ms,'tick':tick,'crew':slug=='agent-crew','origin':live_box[:2] if v else [0,0]} for v in [True,False]]
+        configs=[{'live':v,'duration':opts.duration_ms,'tick':tick,'trackStage':opts.track_stage,'crew':slug=='agent-crew','origin':live_box[:2] if v else [0,0]} for v in [True,False]]
         for page,config in zip(pages,configs):
             await page.evaluate(OBSERVER,config)
         pools=await asyncio.gather(*(p.evaluate('motionProbe()') for p in pages))
@@ -136,7 +147,7 @@ async def run(browser, slug, opts):
                 raise RuntimeError(f'{opts.action_label!r} must be available in both previews')
         local_config=dict(configs[1],auto=True,action=action)
         await local.add_init_script('('+OBSERVER+')('+json.dumps(local_config)+')')
-        casts=await asyncio.gather(*(begin_cast(p) for p in pages))
+        casts=await asyncio.gather(*(begin_cast(p,opts.every_frame) for p in pages))
         await asyncio.gather(live.evaluate("""a=>{document.querySelector('[aria-label="Reset preview"]').click();startMotion(a)}""",action),
                              local.reload(wait_until='domcontentloaded'))
         await asyncio.gather(*(p.wait_for_function('!!window.motionResult',timeout=opts.duration_ms+35000) for p in pages))
@@ -147,7 +158,9 @@ async def run(browser, slug, opts):
                 if cast[1]:(output/(slug+str(i)+'-cast.jpg')).write_bytes(cast[1][-1])
                 await page.screenshot(path=output/(slug+str(i)+'-page.png'))
                 print(slug,i,len(cast[1]),await page.locator('canvas').last.bounding_box(),flush=True)
-        frames=[crop_frames(cast[1],box,opts.duration_ms,tick) for cast,box in zip(casts,[live_box,[0,0,w,h]])]
+        bounds=[{int(t):rect for t,rect in log.get('bounds',{}).items()} for log in details]
+        frames=[crop_frames(cast[1],box,opts.duration_ms,tick,positions,bounds[0])
+                for cast,box,positions in zip(casts,[live_box,[0,0,w,h]],bounds)]
         if not details[0]['geometry'].get('3') or not details[1]['geometry'].get('3'):
             raise RuntimeError('The component did not mount on both sides')
         target=sorted(frames[1]);pairs=[]
@@ -169,7 +182,7 @@ async def run(browser, slug, opts):
                 strip.paste(Image.fromarray(frm[stamp].astype(np.uint8)),(i*240,row*160))
         strip.save(output/(slug+'.jpg'),quality=91)
         if opts.filmstrip:
-            save_filmstrip(opts.filmstrip,[c[1] for c in casts],[live_box,[0,0,w,h]],pairs,tick,opts.duration_ms)
+            save_filmstrip(opts.filmstrip,[c[1] for c in casts],[live_box,[0,0,w,h]],pairs,tick,opts.duration_ms,bounds,opts.filmstrip_times)
         errors=[p[2] for p in pairs]
         return [slug,len(pairs),round(np.mean(errors),2),round(np.percentile(errors,95),2),
                 round(np.mean([abs(a-b) for a,b,_ in pairs]),1),details[0]['action']['label'] if details[0]['action'] else '',bool(details[1]['action'])]
@@ -203,8 +216,12 @@ async def main(opts):
 if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('slugs',nargs='*');parser.add_argument('--output',required=True,type=Path)
+    parser.add_argument('--track-stage',action='store_true',help='Follow a moving live stage and crop the same extent from the standalone')
     parser.add_argument('--action-label',help='Activate this exact visible control on both previews at one second')
     parser.add_argument('--duration-ms',type=int,default=DURATION);parser.add_argument('--autoplay',action='store_true')
+    parser.add_argument('--every-frame',action='store_true',help='Request every compositor frame during capture')
+    parser.add_argument('--filmstrip-times',nargs=3,type=int,metavar='MS',help='Three elapsed times to show in the filmstrip')
+    parser.add_argument('--touch',action='store_true',help='Emulate a mobile viewport and coarse pointer in both previews')
     parser.add_argument('--filmstrip',type=Path,help='Save a labeled image for a single component')
     parser.add_argument('--width',type=int,default=1470);parser.add_argument('--theme',choices=['light','dark'],default='light')
     parser.add_argument('--debug',action='store_true');parser.add_argument('--jobs',type=int,default=2);parser.add_argument('--gallery',default='http://127.0.0.1:8000')

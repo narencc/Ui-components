@@ -44,6 +44,10 @@
       if(stamp!==lastStamp){
         lastStamp=stamp;
         // Four sync bits followed by a 12-bit clock, in 4 px cells readable in JPEG.
+        if(options.trackStage){
+          const r=root.getBoundingClientRect();
+          (log.bounds??={})[stamp*options.tick]=[r.x,r.y,r.width,r.height].map(Math.round);
+        }
         const word=0xa000|(stamp&0xfff);
         for(let bit=0;bit<16;bit++){pen.fillStyle=(word&(1<<bit))?'white':'black';pen.fillRect(bit*4,0,4,4);}
       }

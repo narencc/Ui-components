@@ -229,6 +229,11 @@ async def delegate(d):
     await expect(d.root.locator("[data-task-id]")).to_have_count(2,timeout=4500)
     await d.root.get_by_role("switch").click()
     await expect(d.root.get_by_role("switch")).not_to_be_checked()
+    task=d.root.locator('[data-task-id]').first
+    task_id=await task.get_attribute("data-task-id")
+    writer=d.root.locator('[data-agent="writer"]')
+    await task.drag_to(writer)
+    await expect(writer.locator(f'[data-chip-id="{task_id}"]')).to_be_visible()
 
 
 async def sensors(d,prefix):

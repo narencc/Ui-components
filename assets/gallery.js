@@ -31,19 +31,54 @@
     }
     $('empty-search').hidden = list.length > 0;
   }
-  function preview(replay = false) {
-    const url = `previews/${current.slug}.html?theme=${theme}${replay ? '&play=1' : ''}`;
-    $('preview').style.height = current.previewHeight ? current.previewHeight+'px' : '';
-    $('preview').src = url; $('preview').title = `${current.title} live preview`;
-    $('download').href = url; $('download').download = current.slug + '.html';
+  const bundle = JSON.parse($('gallery-data').textContent);
+  $('gallery-data').remove();
+  function documentUrl(text, type) {
+    return URL.createObjectURL(new Blob([text], {type}));
+  }
+  for (const [path, text] of [['README.md', bundle.guide], ['LICENSE-components.txt', bundle.licenses]]) {
+    const link = document.querySelector('a[href="' + path + '"]');
+    link.href = documentUrl(text, 'text/plain;charset=utf-8');
+    link.target = '_blank';
+    link.rel = 'noopener';
+  }
+  let cachedSlug, cachedDocument, previewRequest = 0, downloadUrl;
+  function loadDocument(slug) {
+    if (slug !== cachedSlug) {
+      cachedSlug = slug;
+      const bytes = Uint8Array.from(atob(bundle.components[slug].data), char => char.charCodeAt(0));
+      const stream = new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'));
+      cachedDocument = new Response(stream).text().then(html => html.replaceAll(bundle.fontMarker, () => bundle.font));
+    }
+    return cachedDocument;
   }
   async function getSource(type) {
-    const path = `previews/${current.slug}.${type}`;
-    const response = await fetch(path);
-    if (!response.ok) throw new Error(`Cannot load ${path} (${response.status})`);
-    let text = await response.text();
-    if (type === 'html') text = text.replace('data-theme="light"', 'data-theme="'+theme+'"');
-    return {text, path};
+    const slug = current.slug;
+    const selectedTheme = theme;
+    const html = await loadDocument(slug);
+    const text = type === 'html'
+      ? html.replace('data-theme="light"', 'data-theme="' + selectedTheme + '"')
+      : html.slice(...bundle.components[slug][type]);
+    return {text, path: 'previews/' + slug + '.' + type};
+  }
+  async function preview() {
+    const request = ++previewRequest;
+    const item = current;
+    $('download').removeAttribute('href');
+    try {
+      const {text} = await getSource('html');
+      if (request !== previewRequest) return;
+      const frame = $('preview');
+      frame.style.height = item.previewHeight ? item.previewHeight + 'px' : '';
+      frame.title = item.title + ' live preview';
+      frame.srcdoc = text;
+      if (downloadUrl) URL.revokeObjectURL(downloadUrl);
+      downloadUrl = documentUrl(text, 'text/html;charset=utf-8');
+      $('download').href = downloadUrl;
+      $('download').download = item.slug + '.html';
+    } catch (error) {
+      if (request === previewRequest) announce('Could not open ' + item.title + '. ' + error.message);
+    }
   }
   async function showSource() {
     const request = ++sourceRequest; $('source-code').textContent = 'Loading source…';
@@ -53,7 +88,7 @@
       $('source-code').textContent = text.trim() || '// This component uses HTML and CSS only.';
       $('source-path').textContent = path;
     } catch (error) {
-      if (request === sourceRequest) $('source-code').textContent = location.protocol === 'file:' ? 'To view and copy source, serve this folder:\n\npython3 -m http.server 8000\n\nThen open http://localhost:8000' : error.message;
+      if (request === sourceRequest) $('source-code').textContent = error.message;
     }
   }
   function setTab(code) {
@@ -89,7 +124,7 @@
     if (['ArrowLeft','ArrowRight','Home','End'].includes(event.key)) { event.preventDefault(); const code = event.key === 'End' || (event.key !== 'Home' && id === 'preview-tab'); setTab(code); $(code ? 'code-tab' : 'preview-tab').focus(); }
   });
   $('source-type').addEventListener('change', showSource);
-  $('replay').addEventListener('click', () => { preview(true); announce('Demo reset'); });
+  $('replay').addEventListener('click', () => { preview(); announce('Demo reset'); });
   $('theme').addEventListener('click', () => { theme = theme === 'dark' ? 'light' : 'dark'; setTheme(); preview(); if (!$('code-panel').hidden) showSource(); });
   document.querySelectorAll('[data-width]').forEach(button => button.addEventListener('click', () => {
     document.querySelector('.preview-stage').toggleAttribute('data-mobile', button.dataset.width === '390');
@@ -106,14 +141,6 @@
       }
       announce('Source copied');
     } catch { setTab(true); announce('Copy unavailable. Select the source text or download the HTML.'); }
-  });
-  $('download').addEventListener('click', async event => {
-    if (location.protocol === 'file:') return;
-    event.preventDefault();
-    try {
-      const {text} = await getSource('html'); const url = URL.createObjectURL(new Blob([text], {type:'text/html'}));
-      const link = document.createElement('a'); link.href = url; link.download = `${current.slug}.html`; link.click(); setTimeout(() => URL.revokeObjectURL(url), 1000);
-    } catch { announce('Download failed. Please try again.'); }
   });
   $('close-menu').addEventListener('click', () => { $('sidebar').classList.remove('open'); $('menu').setAttribute('aria-expanded','false'); $('menu').focus(); });
   $('menu').addEventListener('click', () => { const open = $('sidebar').classList.toggle('open'); $('menu').setAttribute('aria-expanded', String(open)); });
