@@ -727,6 +727,8 @@ main [data-part~="ui-afc__slot"]{transition:transform 0.52s cubic-bezier(0.22, 1
 main [data-part~="ui-afc__fill"]{transition:width 0.7s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.3s}
 }
 /* End Clean preview motion */
+main [data-part~="ui-afc__feed"] { height: calc(8px + 40px * var(--ui-afc-shown, 1)); }
+
 /* Shared Pro interaction styles */
 main [data-filtered-out],main [hidden]{display:none!important}
 main [data-local-range], main tr[data-local-selected]>td{background-color:color-mix(in srgb,#4c83e6 12%,transparent)}

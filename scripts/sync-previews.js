@@ -36,6 +36,13 @@ for (const slug of slugs) {
       '<main class="component-demo">' + read('scripts/crew/layout.html') + '</main>');
   } else {
     js = read('scripts/preview-player.js');
+    if (['message-actions','tool-call-card'].includes(slug)) {
+      const demo = read('scripts/controls/' + slug + '.js');
+      js = js.replace(/\}\)\(\);\s*$/, () => demo + '\n})();\n');
+    }
+    if (['date-picker','select','time-picker'].includes(slug)) {
+      js += '\n' + read('scripts/controls/anchored-picker.js');
+    }
     if (controls.has(slug)) {
       const behavior = ['checkbox','switch'].includes(slug) ? '' : read('scripts/controls/' + slug + '.js')
         .replace('document.querySelector(".component-demo")','stage.firstElementChild')

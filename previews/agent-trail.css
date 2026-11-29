@@ -705,6 +705,8 @@ main [data-part~="ui-atrc__wire"]{transition:opacity 0.42s cubic-bezier(0.22, 1,
 main [data-part~="ui-atrc__chev"]{transition:rotate 0.2s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.14s}
 }
 /* End Clean preview motion */
+main [data-part~="ui-atrc__meta"] { margin-left: auto; }
+
 /* Shared Pro interaction styles */
 main [data-filtered-out],main [hidden]{display:none!important}
 main [data-local-range], main tr[data-local-selected]>td{background-color:color-mix(in srgb,#4c83e6 12%,transparent)}

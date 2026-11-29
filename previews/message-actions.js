@@ -77,4 +77,13 @@
   if(settings.phases && !matchMedia('(prefers-reduced-motion: reduce)').matches){
     let phase=0;setInterval(()=>{if(running&&!document.hidden){phase=(phase+1)%(settings.phases+1);show(phase?'phase'+phase:'base')}},3200);
   }
+  // Reveal the feedback form during the idle demonstration. Input takes over immediately.
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const feedback = settings.actions.find(action => action.label === 'Bad response');
+    if (feedback) {
+      setTimeout(() => { if (running) show(feedback.view); }, 1700);
+      setTimeout(() => { if (running && state === feedback.view) show('base'); }, 4800);
+    }
+  }
+
 })();

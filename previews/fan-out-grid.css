@@ -740,6 +740,9 @@ main [data-part~="ui-fogc__key"]{transition:background-color 0.16s, color 0.16s,
 main [data-part~="ui-fogc__cell"]{transition:background-color 0.36s, box-shadow 0.2s, opacity 0.22s, transform 0.16s}
 }
 /* End Clean preview motion */
+@media (max-width: 560px) { main [data-part~="ui-fogc__retry"] { margin-left: auto; } }
+@media (min-width: 561px) { main [data-part~="ui-fogc__sum"] { margin-left: auto; } }
+
 /* Shared Pro interaction styles */
 main [data-filtered-out],main [hidden]{display:none!important}
 main [data-local-range], main tr[data-local-selected]>td{background-color:color-mix(in srgb,#4c83e6 12%,transparent)}

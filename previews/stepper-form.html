@@ -563,6 +563,10 @@ main [data-part~="ui-stpc__step-btn"] > [data-part~="ui-stpc__bar"],
 main [data-part~="ui-stpc__step-btn"] > [data-part~="ui-stpc__sr"]{left:auto;right:auto;top:auto;bottom:auto}
 }
 /* End fluid layout constraints */
+main [data-part~="ui-stpc__btn-primary"] { margin-left: auto; }
+main [data-part~="ui-stpc__viewport"] { height: auto; }
+main [data-part~="ui-stpc__pane"][data-pane="current"] { position: relative; }
+
 /* Shared Pro interaction styles */
 main [data-filtered-out],main [hidden]{display:none!important}
 main [data-local-range], main tr[data-local-selected]>td{background-color:color-mix(in srgb,#4c83e6 12%,transparent)}
@@ -616,6 +620,7 @@ main [data-part~="ui-mdpc"][data-open] [data-part~="ui-mdpc__pop"]{visibility:vi
   }
   function go(next){
     step=next;pause();render(model.forms[step]);
+    part('viewport')?.style.removeProperty('height');
     if(step===0){stage.querySelector('input[placeholder="Acme Inc."]').value=workspace;stage.querySelector('input[placeholder=acme]').value=url}
     if(step===1)tags();
     if(step===2)choose(plan);

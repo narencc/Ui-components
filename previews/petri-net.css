@@ -734,6 +734,8 @@ main [data-part~="ui-pnc__shape"]{transition:box-shadow 0.26s, background-color 
 main [data-part~="ui-pnc__progress-arc"]{transition:stroke-dasharray 0.4s cubic-bezier(0.32, 0.72, 0.24, 1)}
 }
 /* End Clean preview motion */
+main [data-part~="ui-pnc__state"] { margin-left: auto; }
+
 /* Shared Pro interaction styles */
 main [data-filtered-out],main [hidden]{display:none!important}
 main [data-local-range], main tr[data-local-selected]>td{background-color:color-mix(in srgb,#4c83e6 12%,transparent)}

@@ -685,6 +685,9 @@ main [data-part~="ui-agfc__meta"] > [data-part~="ui-agfc__count"]{margin-left:au
 }
 /* End fluid layout constraints */
 @media(min-width:700px){main [data-part~="agf-demo"]{display:grid;justify-items:center}main [data-part~="ui-agfc"][data-wide]{margin-inline:auto}}
+main [data-part~="ui-agfc__count"] { margin-left: auto; }
+@media (max-width: 560px) { main [data-part~="ui-agfc__review"] { margin-left: auto; } }
+
 /* Shared Pro interaction styles */
 main [data-filtered-out],main [hidden]{display:none!important}
 main [data-local-range], main tr[data-local-selected]>td{background-color:color-mix(in srgb,#4c83e6 12%,transparent)}

@@ -1581,6 +1581,15 @@ main [data-part~="ui-afgc__block"][data-status="done"]:nth-child(44){transition:
 main [data-part~="ui-afgc__thumb"]{transition:transform 0.32s cubic-bezier(0.32, 0.72, 0, 1)}
 }
 /* End Clean preview motion */
+main [data-part~="ui-afgc__block"] { container-type: inline-size; overflow: hidden; }
+main [data-part~="ui-afgc__in"] { opacity: 1; }
+main [data-part~="ui-afgc__name"] { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+main [data-part~="ui-afgc__val"] { display: block; flex-shrink: 0; }
+@container (max-width: 96px) { main [data-part~="ui-afgc__val"] { display: none; } }
+@container (max-width: 24px) { main [data-part~="ui-afgc__in"] { visibility: hidden; } }
+
+main [data-part~="ui-afgc__val"] { margin-left: auto; }
+
 /* Shared Pro interaction styles */
 main [data-filtered-out],main [hidden]{display:none!important}
 main [data-local-range], main tr[data-local-selected]>td{background-color:color-mix(in srgb,#4c83e6 12%,transparent)}

@@ -697,6 +697,8 @@ main [data-part~="ui-gatec__body"] > [data-part~="ui-gatec__stack"]{margin-left:
 main [data-part~="ui-gatec__card"] > [data-part~="ui-gatec__actions"]{margin-top:auto}
 }
 /* End fluid layout constraints */
+main [data-part~="ui-gatec__pill"] { margin-left: auto; }
+
 /* Shared Pro interaction styles */
 main [data-filtered-out],main [hidden]{display:none!important}
 main [data-local-range], main tr[data-local-selected]>td{background-color:color-mix(in srgb,#4c83e6 12%,transparent)}

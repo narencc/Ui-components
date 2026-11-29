@@ -928,6 +928,9 @@ main [data-part~="ui-asmc__canvas"] > [data-part~="ui-asmc__count"],
 main [data-part~="ui-asmc__canvas"] > [data-part~="ui-asmc__state"]{right:auto;bottom:auto}
 }
 /* End fluid layout constraints */
+main [data-part~="ui-asmc__sum"] { margin-left: auto; }
+main [data-part~="ui-asmc__tiles"] { margin-left: auto; }
+
 /* Shared Pro interaction styles */
 main [data-filtered-out],main [hidden]{display:none!important}
 main [data-local-range], main tr[data-local-selected]>td{background-color:color-mix(in srgb,#4c83e6 12%,transparent)}

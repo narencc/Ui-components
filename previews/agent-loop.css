@@ -1081,6 +1081,8 @@ main [data-part~="ui-alpc__bar"] > i{transition:width 0.6s cubic-bezier(0.32, 0.
 /* Theme colors used by animated SVGs and controls */
 main{--ui-alpc-spark:#0090fe}
 html.dark main{--ui-alpc-spark:#4d8dff}
+main [data-part~="ui-alpc__tiles"] { margin-left: auto; }
+
 /* Shared Pro interaction styles */
 main [data-filtered-out],main [hidden]{display:none!important}
 main [data-local-range], main tr[data-local-selected]>td{background-color:color-mix(in srgb,#4c83e6 12%,transparent)}

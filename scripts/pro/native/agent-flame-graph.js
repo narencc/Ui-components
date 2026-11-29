@@ -1,7 +1,7 @@
 function installNative(api) {
   const {one,all,selector,radio,enter}=componentParts(api,'ui-afgc');
   const blocks=api.model.native.data,t=api.model.native.templates,byKey=new Map(blocks.map(b=>[b.key,b]));
-  let mode,zoom,query,hovered,timer,began;
+  let mode,zoom,query,hovered,timer,began,axisKey,marker,resize;
   const keys=new Map(),duration=seconds=>seconds>=60?Math.floor(seconds/60)+'m '+Math.floor(seconds%60)+'s':seconds>=1?seconds.toFixed(1)+'s':Math.round(seconds*1000)+'ms';
   function ancestry(b){const parents=[];while(b){parents.unshift(b);b=byKey.get(b.parent);}return parents;}
   function tip(node,block) {
@@ -36,7 +36,7 @@ function installNative(api) {
       if(node.hidden)continue;
       const [x,w]=block.metrics[mode];
       const left=parent?0:(x-start)/width, size=parent?1:w/width;
-      Object.assign(node.style,{position:'absolute',transform:'none',left:(100*left)+'%',top:((block.level-1)*22)+'px',width:'calc('+Math.max(.15,100*size)+'% - 1px)',height:'20px',transition:api.quiet.matches?'none':'left .2s ease, width .2s ease'});
+      Object.assign(node.style,{position:'absolute',transform:'none',left:'calc('+100*left+'% * var(--flame-share))',top:((block.level-1)*22)+'px',width:'calc('+Math.max(.15,100*size)+'% * var(--flame-share) - 1px)',height:'20px',transition:api.quiet.matches?'none':'left .2s ease, width .2s ease'});
       node.tabIndex=block===selected||(!selected&&block.level===1)?0:-1;
       node.setAttribute('aria-selected',String(block===selected));node.toggleAttribute('data-ctx',parent);
       const inside=one('in',node);if(inside){inside.style.overflow='hidden';inside.style.whiteSpace='nowrap';}
@@ -51,26 +51,54 @@ function installNative(api) {
       one('crumb-text',button).textContent=b.name;button.dataset.zoom=b.key;
     }
     if(!selected)api.insert(t.hint,crumbs);
-    const grid=one('grid');grid.replaceChildren();
-    const total=mode==='Time'?92:mode==='Tokens'?136400:2.5;
-    for(let i=0;i<=5;i++){
-      const tick=api.insert(t.tick,grid),amount=total*width*i/5;
-      tick.style.transform='none';tick.style.left=20*i+'%';
-      tick.textContent=mode==='Cost'?'$'+amount.toFixed(2):mode==='Tokens'?Math.round(amount/1000)+'K':amount===0?'0':duration(amount);
-    }
+    updateAxis();
     search();
   }
   function choose(key){clearTip();zoom=zoom===key?byKey.get(key)?.parent||null:key;layout();}
+  function updateAxis() {
+    const grid=one('grid'), layer=one('layer'), selected=byKey.get(zoom);
+    const elapsed=Math.max(0,Math.min(16,(performance.now()-began)/1000));
+    const total={Time:92+elapsed,Tokens:136400+elapsed*480,Cost:2.5+elapsed*.002}[mode];
+    const extent=total*(selected?.metrics[mode][1] ?? 1);
+    const unit=mode==='Time'?20:mode==='Tokens'?25000:.5;
+    const quantum=selected?Math.min(unit,10**Math.floor(Math.log10(Math.max(extent,.0001)))):unit;
+    const domain=Math.ceil(extent*1.05/quantum)*quantum;
+    const share=extent/domain;
+    layer.style.setProperty('--flame-share',share);
+    const target=domain*100/Math.max(1,grid.clientWidth);
+    const power=10**Math.floor(Math.log10(target));
+    const steps=mode==='Time'?[.1,.25,.5,1,2,5,10,15,30,60,120]:[1,2,5,10].map(n=>n*power);
+    const step=steps.find(n=>n>=target) || steps.at(-1);
+    const key=[mode,domain,step].join('|');
+    if(key!==axisKey){
+      axisKey=key;grid.replaceChildren();
+      for(let i=0;i*step<domain-1e-8;i++){
+        const amount=i*step,tick=api.insert(t.tick,grid);
+        Object.assign(tick.style,{transform:'none',left:100*amount/domain+'%',right:'auto'});
+        tick.toggleAttribute('data-zero',i===0);
+        const label=tick.firstElementChild || tick;
+        label.textContent=i===0?'0':mode==='Cost'?'$'+amount.toFixed(2):mode==='Tokens'?
+          (amount>=1000?amount/1000+'K':String(amount)):duration(amount).replace('.0s','s').replace(/m 0s$/,'m');
+      }
+      if(marker&&mode==='Time')grid.append(marker);
+    }
+    if(marker)Object.assign(marker.style,{transform:'none',left:100*share+'%',right:'auto'});
+    if(!selected){
+      const value=one('val',keys.get(blocks[0].key));
+      if(value)value.textContent=mode==='Time'?duration(total):mode==='Tokens'?(total/1000).toFixed(1)+'K':'$'+total.toFixed(2);
+    }
+  }
   function tick(){
+    updateAxis();
     const secs=Math.min(16,(performance.now()-began)/1000);
     one('total').textContent=duration(92+secs)+' · '+(136.4+secs*.48).toFixed(1)+'K tokens · $'+(2.5+secs*.002).toFixed(2);
     const live=one('badge');if(secs===16){live.textContent='Done';clearInterval(timer);}
   }
   api.stage.addEventListener('pointerleave',clearTip);
   return {
-    mounted(){clearInterval(timer);mode='Time';zoom=null;query='';hovered=null;began=performance.now();const layer=one('layer');layer.replaceChildren();keys.clear();
+    mounted(){clearInterval(timer);mode='Time';zoom=null;query='';hovered=null;began=performance.now();axisKey=null;marker=one('now');const layer=one('layer');layer.replaceChildren();keys.clear();
       for(const b of blocks){const node=api.insert(t[b.key],layer);keys.set(b.key,node);node.removeAttribute('aria-hidden');}
-      layout();tick();timer=setInterval(tick,350);
+      layout();tick();timer=setInterval(tick,350);resize?.disconnect();resize=new ResizeObserver(updateAxis);resize.observe(layer);
     },
     input(e){if(e.target.type==='search'){query=e.target.value.trim().toLowerCase();search();}},
     pointerover(e){const node=e.target.closest(selector('block'));if(node)tip(node,byKey.get(node.dataset.afgcKey));else clearTip();},

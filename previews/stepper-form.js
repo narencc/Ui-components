@@ -19,6 +19,7 @@ function installStepper({stage,model,render,setAttributes,pause}) {
   }
   function go(next){
     step=next;pause();render(model.forms[step]);
+    part('viewport')?.style.removeProperty('height');
     if(step===0){stage.querySelector('input[placeholder="Acme Inc."]').value=workspace;stage.querySelector('input[placeholder=acme]').value=url}
     if(step===1)tags();
     if(step===2)choose(plan);

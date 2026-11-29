@@ -61,6 +61,31 @@
       : html.slice(...bundle.components[slug][type]);
     return {text, path: 'previews/' + slug + '.' + type};
   }
+  let previewObserver;
+  const frame = $('preview');
+  frame.addEventListener('load', () => {
+    previewObserver?.disconnect();
+    const doc = frame.contentDocument;
+    const main = doc?.querySelector('main');
+    if (!main) return;
+    const floor = current.previewHeight || parseFloat(getComputedStyle(frame).height);
+    // A stage with a 100vh minimum would otherwise keep its expanded height after folding.
+    const stage = main.firstElementChild;
+    main.style.minHeight = floor + 'px';
+    if (stage && Math.abs(parseFloat(doc.defaultView.getComputedStyle(stage).minHeight) - frame.clientHeight) < 1) {
+      const style = doc.createElement('style');
+      style.textContent = 'main > [data-part~="stage__look"] { min-height: ' + floor + 'px; }';
+      doc.head.append(style);
+    }
+    function fit() {
+      if (!frame.clientWidth || frame.contentDocument !== doc) return;
+      const height = Math.ceil(Math.max(floor, main.getBoundingClientRect().height, main.scrollHeight));
+      if (frame.clientHeight !== height) frame.style.height = height + 'px';
+    }
+    previewObserver = new ResizeObserver(() => requestAnimationFrame(fit));
+    previewObserver.observe(main);
+    fit();
+  });
   async function preview() {
     const request = ++previewRequest;
     const item = current;

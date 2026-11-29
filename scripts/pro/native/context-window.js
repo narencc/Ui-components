@@ -2,7 +2,7 @@ function installNative(api){
   const {one,all,enter}=componentParts(api,'ui-cwc');
   const base=[4200,12800,46100,108600,3900],limit=200000;
   const fmt=n=>n>=1000?(n/1000).toFixed(1).replace(/\.0$/,'')+'K':String(n);
-  let amounts,colours,files,open,busy,saved,animation,timers,inspected,latestCaption,pinned;
+  let amounts,colours,files,open,busy,saved,animation,timers,inspected,latestCaption,pinned,reveal;
   function caption(s){
     latestCaption=s;
     const row=all('part')[inspected];
@@ -49,7 +49,7 @@ function installNative(api){
       caption('Saved '+fmt(saved)+' tokens');enter(one('caption'));
     },1450));
   }
-  function stopDemo(){clearTimeout(timers[0]);}
+  function stopDemo(){clearTimeout(reveal);clearTimeout(timers[0]);}
   function inspect(i){
     if(i<0&&pinned>=0)i=pinned;
     if(i===inspected)return;
@@ -63,7 +63,9 @@ function installNative(api){
       colours=all('swatch').map(el=>getComputedStyle(el).backgroundColor);
       colours[5]=getComputedStyle(all('cell').at(-1)).backgroundColor;
       api.stage.onpointerleave=()=>inspect(-1);
-      paint(amounts,false);fold();timers.push(setTimeout(compact,6300));
+      clearTimeout(reveal);paint(amounts,false);fold();
+      if(!api.quiet.matches) reveal=setTimeout(()=>{open=true;fold();},3200);
+      timers.push(setTimeout(compact,6300));
     },
     click(e){
       const b=e.target.closest('button');if(!b)return;stopDemo();

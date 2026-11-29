@@ -45,6 +45,7 @@ function installNative(api){
       if(!one('input')){const input=one('input',api.insert(t.other,row));input.value='';input.ariaLabel='Your own instruction for the '+one('agent').textContent.toLowerCase()+' – Enter sends, Shift+Enter for a new line';input.focus();}
       return;
     }
+    for (const branch of rows) one('sub',branch)?.toggleAttribute('data-live',branch===row);
     const children=all('sopt',row);
     if(!children.length||sub!==null){
       const b=children[sub]||one('opt',row);

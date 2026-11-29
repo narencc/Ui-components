@@ -2,7 +2,7 @@ function installNative(api){
   const {one,all,radio,enter}=componentParts(api,'ui-xcc');
   const metrics=api.model.native.data, visitors=['4,790 visitors · baseline','4,812 visitors · 96% confidence','4,755 visitors · 62% confidence'];
   const letter=i=>'ABC'[i];
-  let metric,selected,open,feedback;
+  let metric,selected,open,feedback,reveal;
   function sync(){
     const rows=all('row'),buttons=all('metric'),dataset=metrics[metric],leader=dataset.lead[0],lead=one('lead');
     const winner=rows['ABC'.indexOf(leader)],name=one('label',winner).textContent;
@@ -36,9 +36,12 @@ function installNative(api){
   }
   function pick(i){selected=i;feedback=false;sync();enter(one('caption'));}
   return {
-    mounted(){metric='Conversion';selected=-1;open=false;feedback=false;sync();},
+    mounted(){
+      clearTimeout(reveal);metric='Conversion';selected=-1;open=false;feedback=false;sync();
+      if(!api.quiet.matches) reveal=setTimeout(()=>{open=true;sync();},700);
+    },
     click(e){
-      const b=e.target.closest('button');if(!b)return;
+      const b=e.target.closest('button');if(!b)return;clearTimeout(reveal);
       if(b===one('toggle'))open=!open;
       else if(all('metric').includes(b)){metric=b.textContent;feedback=false;}
       else if(all('row').includes(b)){pick(all('row').indexOf(b));return true;}

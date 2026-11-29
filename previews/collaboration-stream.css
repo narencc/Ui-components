@@ -1012,6 +1012,8 @@ main [data-part~="ui-crsc__tools"] > [data-part~="ui-crsc__send"]{margin-left:au
 main [data-part~="ui-crsc__msg"] > [data-part~="ui-crsc__more"]{right:auto;bottom:auto}
 }
 /* End fluid layout constraints */
+main [data-part~="ui-crsc__at"] { margin-left: auto; }
+
 /* Shared Pro interaction styles */
 main [data-filtered-out],main [hidden]{display:none!important}
 main [data-local-range], main tr[data-local-selected]>td{background-color:color-mix(in srgb,#4c83e6 12%,transparent)}

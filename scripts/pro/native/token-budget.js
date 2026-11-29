@@ -23,7 +23,13 @@ function installNative(api){
   }
   return {
     mounted(){
-      clearInterval(timer);runs=all('bar').map((bar,i)=>({id:1200+i,model:Number(bar.style.getPropertyValue('--c').match(/c(\d)/)?.[1]||0),tokens:Math.round(parseFloat(bar.style.getPropertyValue('--h'))*3125)}));
+      clearInterval(timer);
+      // Compact markup omits the inline values. Use the same run samples at either width.
+      const samples = api.model.dictionary.filter(node => Array.isArray(node) && node[1]?.p === 'ui-tbgc__bar');
+      runs=all('bar').map((bar,i)=>{
+        if (!bar.style.getPropertyValue('--h')) bar.style.cssText += ';' + samples[i][1].style;
+        return {id:1200+i,model:Number(bar.style.getPropertyValue('--c').match(/c(\d)/)?.[1]||0),tokens:Math.round(parseFloat(bar.style.getPropertyValue('--h'))*3125)};
+      });
       cursor.mount();id=runs.at(-1).id;
       timer=setInterval(()=>{id++;runs.shift();runs.push({id,model:id%4,tokens:Math.round(166000+63900*Math.sin(id*1.7)+(id%17===0?90000:0))});draw();},2200);
     },keydown:cursor.keydown

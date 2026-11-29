@@ -42,6 +42,7 @@ function installDropzone({stage,insert,model,setAttributes,pause}) {
   }
   function start(){
     pause();clearInterval(progressTimer);cancelDemo();files=[];const input=stage.querySelector('input[type=file]'),area=q('area');
+    q('body').style.removeProperty('height');
     q('list').replaceChildren();idle();update();
     area.onclick=()=>{cancelDemo();input.click()};
     input.onchange=()=>{cancelDemo();Array.from(input.files).forEach(f=>add(f.name,f.size));input.value='';idle()};

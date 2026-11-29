@@ -377,6 +377,8 @@ main [data-part~="ui-dzc__bar"] > span{transition:transform 0.2s linear, backgro
 main [data-part~="ui-dzc__sheet"]{transition:transform 0.42s cubic-bezier(0.22, 1, 0.36, 1)}
 }
 /* End Clean preview motion */
+main [data-part~="ui-dzc__body"] { height: auto; }
+
 /* Shared Pro interaction styles */
 main [data-filtered-out],main [hidden]{display:none!important}
 main [data-local-range], main tr[data-local-selected]>td{background-color:color-mix(in srgb,#4c83e6 12%,transparent)}
@@ -453,6 +455,7 @@ main [data-part~="ui-mdpc"][data-open] [data-part~="ui-mdpc__pop"]{visibility:vi
   }
   function start(){
     pause();clearInterval(progressTimer);cancelDemo();files=[];const input=stage.querySelector('input[type=file]'),area=q('area');
+    q('body').style.removeProperty('height');
     q('list').replaceChildren();idle();update();
     area.onclick=()=>{cancelDemo();input.click()};
     input.onchange=()=>{cancelDemo();Array.from(input.files).forEach(f=>add(f.name,f.size));input.value='';idle()};

@@ -307,6 +307,9 @@ main [data-part~="ui-jbc__answer"]{transition:opacity 0.3s}
 main [data-part~="ui-jbc__line"]{transition:stroke 0.3s}
 }
 /* End Clean preview motion */
+main [data-part~="ui-jbc__live"] { margin-left: auto; }
+main [data-part~="ui-jbc__panel-meta"] { margin-left: auto; }
+
 /* Shared Pro interaction styles */
 main [data-filtered-out],main [hidden]{display:none!important}
 main [data-local-range], main tr[data-local-selected]>td{background-color:color-mix(in srgb,#4c83e6 12%,transparent)}

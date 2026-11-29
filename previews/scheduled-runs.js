@@ -45,7 +45,10 @@ function installSchedule(api){
       const used=load(cell);cell.title=used+'% of the session limit booked';
       const bar=one('use',cell)?.querySelector('i');if(bar)bar.style.width=Math.min(100,used)+'%';
     }
-    const count=one('count');if(count)count.textContent=stage.querySelectorAll('[data-card]').length;
+    const remaining = stage.querySelectorAll('[data-card]').length;
+    const count=one('count');if(count)count.textContent=remaining;
+    const empty=one('empty');
+    if (empty) { empty.style.opacity=remaining?'0':'1'; empty.ariaHidden=String(remaining>0); }
     highlight(filter);
   }
   function choose(cell){
@@ -89,7 +92,9 @@ function installSchedule(api){
   }
   return {
     mounted(){
-      release();close();filter=null;ghost=false;
+      api.pause();release();close();filter=null;ghost=false;
+      for (const slot of all('slot')) if (slot.dataset.gone === 'true') slot.remove();
+      refresh();
       for(const tile of tiles())tile.draggable=tile.dataset.movable==='true';
       mode(true);
       stage.ondragstart=e=>{if(pick(e.target.closest('[data-movable=true]')))e.dataTransfer.setData('text/plain',baseId(picked));};

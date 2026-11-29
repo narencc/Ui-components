@@ -851,6 +851,9 @@ main [data-part~="ui-cmtc__chev"],
 main [data-part~="ui-cmtc__fold"] > svg{transition:rotate 0.2s cubic-bezier(0.22, 1, 0.36, 1)}
 }
 /* End Clean preview motion */
+main [data-part~="ui-cmtc__detail"] { margin-left: auto; }
+main [data-part~="ui-cmtc__kind"] { margin-left: auto; }
+
 /* Shared Pro interaction styles */
 main [data-filtered-out],main [hidden]{display:none!important}
 main [data-local-range], main tr[data-local-selected]>td{background-color:color-mix(in srgb,#4c83e6 12%,transparent)}

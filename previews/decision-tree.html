@@ -752,6 +752,12 @@ main [data-part~="ui-dctc__sub"]{transition:opacity 0.28s}
 main [data-part~="ui-dctc__link"]{transition:stroke 0.22s, opacity 0.26s, stroke-width 0.22s}
 }
 /* End Clean preview motion */
+main [data-part~="ui-dctc__hint"] { top: auto; }
+main [data-part~="ui-dctc__sub"][data-live] [data-part~="ui-dctc__subopts"] { display: grid; }
+@media (max-width: 560px) {
+  main [data-part~="ui-dctc__row"] { grid-template-columns: minmax(0, 1fr); }
+}
+
 /* Shared Pro interaction styles */
 main [data-filtered-out],main [hidden]{display:none!important}
 main [data-local-range], main tr[data-local-selected]>td{background-color:color-mix(in srgb,#4c83e6 12%,transparent)}
@@ -850,6 +856,7 @@ function installNative(api){
       if(!one('input')){const input=one('input',api.insert(t.other,row));input.value='';input.ariaLabel='Your own instruction for the '+one('agent').textContent.toLowerCase()+' – Enter sends, Shift+Enter for a new line';input.focus();}
       return;
     }
+    for (const branch of rows) one('sub',branch)?.toggleAttribute('data-live',branch===row);
     const children=all('sopt',row);
     if(!children.length||sub!==null){
       const b=children[sub]||one('opt',row);

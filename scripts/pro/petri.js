@@ -49,7 +49,11 @@ function installPetri({stage,model,render,setAttributes,pause,quiet}) {
     box.append(heading,text,control,dismiss);stage.append(box);dialog=box;const rect=button.getBoundingClientRect();
     box.style.left=Math.max(4,Math.min(rect.left,innerWidth-box.offsetWidth-4))+'px';box.style.top=Math.max(4,Math.min(rect.bottom+5,innerHeight-box.offsetHeight-4))+'px';dismiss.focus();
   }
-  function start(){cancelAnimationFrame(frame);close();pause();render(model.initial);dot=q('dots')?.cloneNode(true);tokens=[1,1,1,0,0,0,0,0,0];done=new Set();playing=true;active=null;last=0;delay=1000;update();frame=requestAnimationFrame(tick)}
+  const scale = new ResizeObserver(() => requestAnimationFrame(() => {
+    const frame = q('frame'), graph = q('stage');
+    if (graph && frame.clientWidth) graph.style.zoom = Math.max(.62, Math.min(1,(frame.clientWidth - 2) / graph.offsetWidth));
+  }));
+  function start(){cancelAnimationFrame(frame);close();pause();render(model.initial);scale.disconnect();scale.observe(q('frame'));dot=q('dots')?.cloneNode(true);tokens=[1,1,1,0,0,0,0,0,0];done=new Set();playing=true;active=null;last=0;delay=1000;update();frame=requestAnimationFrame(tick)}
   return {mounted:start,click(e){
     if(dialog?.contains(e.target))return true;
     const b=e.target.closest('button');if(!b){close();return true}

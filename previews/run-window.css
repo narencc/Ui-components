@@ -283,6 +283,8 @@ main [data-part~="ui-rwnc__block"]{transition:left 0.2s cubic-bezier(0.32, 0.72,
 main [data-part~="ui-rwnc__btn"] > svg{transition:transform 0.2s cubic-bezier(0.32, 0.72, 0.24, 1)}
 }
 /* End Clean preview motion */
+main [data-part~="ui-rwnc__status"] { margin-left: auto; }
+
 /* Shared Pro interaction styles */
 main [data-filtered-out],main [hidden]{display:none!important}
 main [data-local-range], main tr[data-local-selected]>td{background-color:color-mix(in srgb,#4c83e6 12%,transparent)}
